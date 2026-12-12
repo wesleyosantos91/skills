@@ -1,0 +1,49 @@
+# Regras ArchUnit (Java)
+
+Documentação oficial: https://www.archunit.org/userguide/html/000_Index.html
+
+## Exemplo (JUnit 5)
+
+```java
+@AnalyzeClasses(packages = "com.example.app", importOptions = ImportOption.DoNotIncludeTests.class)
+class ArchitectureTest {
+
+    @ArchTest
+    static final ArchRule layers = layeredArchitecture().consideringOnlyDependenciesInLayers()
+            .layer("Api").definedBy("..api..")
+            .layer("Service").definedBy("..service..")
+            .layer("Domain").definedBy("..domain..")
+            .layer("Persistence").definedBy("..persistence..")
+            .whereLayer("Api").mayNotBeAccessedByAnyLayer()
+            .whereLayer("Service").mayOnlyBeAccessedByLayers("Api")
+            .whereLayer("Persistence").mayOnlyBeAccessedByLayers("Service")
+            .allowEmptyShould(true);
+
+    @ArchTest
+    static final ArchRule domainIsolated = noClasses().that().resideInAPackage("..domain..")
+            .should().dependOnClassesThat().resideInAnyPackage(
+                    "org.springframework.web..", "org.springframework.jdbc..", "jakarta.persistence..")
+            .allowEmptyShould(true);
+
+    @ArchTest
+    static final ArchRule noCycles = slices().matching("com.example.app.(*)..")
+            .should().beFreeOfCycles();
+
+    @ArchTest
+    static final ArchRule controllersDoNotUseRepositories = noClasses()
+            .that().areAnnotatedWith(RestController.class)
+            .should().dependOnClassesThat().haveSimpleNameEndingWith("Repository")
+            .allowEmptyShould(true);
+}
+```
+
+Adapte pacotes e camadas às decisões aceitas do projeto; o exemplo não é a arquitetura recomendada.
+
+## Execução
+
+- Roda como teste JUnit comum (`mvn test` / `gradle test`); nome de classe reservado, por exemplo `*ArchitectureTest`.
+- Leia o relatório: regra que passou sem classes avaliadas é N/A.
+
+## Regras com código legado
+
+`FreezingArchRule.freeze(regra)` registra as violações atuais e reprova só as novas. Use para adotar uma regra sem bloquear o time, com plano para reduzir o estoque; nunca para esconder violação nova.
