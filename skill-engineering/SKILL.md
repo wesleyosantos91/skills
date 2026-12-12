@@ -59,7 +59,8 @@ python scripts/validate_structure.py <caminho> --format json
 3. Parta de `templates/skill-template.md`. Inclua só as seções que a Skill precisa (uma Skill simples pode ter apenas objetivo, procedimento e saída).
 4. Mova para fora do corpo: conhecimento extenso → `references/` (indicando no `SKILL.md` **quando** carregar cada arquivo); modelos → `templates/`; operações repetitivas e determinísticas → `scripts/`. Não crie componente vazio nem só para subir maturidade.
 5. Torne a Skill **autossuficiente**: nada de depender ou delegar a outras Skills, nem de citar repositórios do autor; escreva dentro dela o que for necessário. Links externos só para documentação oficial das ferramentas. Arquivos do projeto do usuário entram como entrada opcional, nunca como link relativo para fora da pasta.
-6. Rode o validador até não restar erro. Proponha cenários de avaliação (ver `references/maturity-and-score.md`, seção Evals) para a estrutura externa de evals, nunca dentro da Skill.
+6. **Revise a atualidade na internet** (`references/currency-review.md`): confirme na documentação oficial cada API, opção, versão, imagem e comportamento citado; corrija o que estiver depreciado, removido ou fora de contexto.
+7. Rode o validador até não restar erro. Proponha cenários de avaliação (ver `references/maturity-and-score.md`, seção Evals) para a estrutura externa de evals, nunca dentro da Skill.
 
 ### 3. Modo `assess`
 
@@ -75,14 +76,16 @@ python scripts/validate_structure.py <caminho> --format json
 5. Classifique a maturidade: o maior nível **integralmente** comprovado. Gate 1 em FAIL implica `Non-compliant`.
 6. Avalie a segurança com `references/security-checklist.md` quando a Skill tiver `scripts/`, comandos de shell, acesso externo ou operações destrutivas.
 7. Avalie o idioma com `references/language-standard.md`.
-8. Preencha `templates/assessment-report.md`.
+8. Revise a atualidade na internet com `references/currency-review.md`; afirmação depreciada, removida ou fora de contexto é finding (High quando o exemplo não funciona).
+9. Preencha `templates/assessment-report.md`.
 
 ### 4. Modo `refactor`
 
 1. Só altere arquivos com autorização explícita para aquela Skill e aquele destino.
 2. Em merges, escolha uma Skill-base, absorva de cada variante apenas o que agrega (templates, checklists, regras de decisão) e registre a origem de cada parte no relatório. Corrija erros factuais antes de absorver conteúdo.
-3. Meça antes e depois: linhas, tokens estimados (bytes/4, declarados como estimativa) e o resultado do validador.
-4. Se a Skill pertencer a um catálogo com gerador ou sincronizador (por exemplo, `sync-skills.sh`) ou com índice, atualize pelos mecanismos existentes, sem editar cópias geradas à mão.
+3. Revise a atualidade na internet (`references/currency-review.md`) de todo conteúdo absorvido ou alterado.
+4. Meça antes e depois: linhas, tokens estimados (bytes/4, declarados como estimativa) e o resultado do validador.
+5. Se a Skill pertencer a um catálogo com gerador ou sincronizador (por exemplo, `sync-skills.sh`) ou com índice, atualize pelos mecanismos existentes, sem editar cópias geradas à mão.
 
 ### 5. Modo `package`
 
@@ -96,6 +99,7 @@ python scripts/validate_structure.py <caminho> --format json
 - Skill × outro componente: procedimento reutilizável com gatilho próprio → Skill; ponto de entrada que só delega → command; operação determinística → script; política obrigatória → hook ou rule.
 - Uma tecnologia não justifica uma Skill: conhecimento de framework vai em `references/` de uma Skill de procedimento.
 - Description acima de ~700 caracteres, ou `SKILL.md` acima de 500 linhas: mova conteúdo, não corte gatilhos.
+- Conhecimento de treino não é fonte: toda afirmação sensível a versão é confirmada online na documentação oficial antes da entrega.
 - Conflito entre a especificação oficial e uma convenção interna: siga a especificação e registre a convenção como decisão.
 
 ## Restrições
@@ -114,6 +118,7 @@ python scripts/validate_structure.py <caminho> --format json
 ## Critérios de aceite
 
 - O validador termina com exit `0` na Skill entregue.
+- A revisão de atualidade foi feita online, com fonte oficial e data, e nenhuma afirmação depreciada ou removida permanece sem aviso.
 - Toda nota tem evidência ou status `NOT_VERIFIED`/`NOT_APPLICABLE` justificado.
 - Nenhuma afirmação de conformidade, maturidade ou benefício sem evidência correspondente.
 
@@ -123,6 +128,7 @@ python scripts/validate_structure.py <caminho> --format json
 | --- | --- |
 | `references/structural-contract.md` | Modos `create`, `refactor`, `package`, ou ao interpretar um erro do validador |
 | `references/maturity-and-score.md` | Modo `assess`, ou ao propor evals |
+| `references/currency-review.md` | Modos `create`, `refactor` e `assess`: verificar na internet APIs, versões e comportamentos citados |
 | `references/language-standard.md` | Ao escrever ou revisar description e conteúdo |
 | `references/security-checklist.md` | Skill com `scripts/`, shell, acesso externo ou operações destrutivas |
 | `templates/skill-template.md` | Modo `create` |

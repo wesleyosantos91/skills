@@ -67,6 +67,11 @@ Evidências faltantes e testes necessários: <lista>
 
 Nível: <Non-compliant | L1–L5>. Justificativa: <critério do próximo nível que falta comprovar>.
 
+## Revisão de atualidade (online)
+
+| Afirmação | Arquivo:linha | Estado (OK / DEPRECATED / REMOVED / CHANGED / CONTEXT-ERROR / NOT_VERIFIED) | Fonte oficial | Consultado em |
+| --- | --- | --- | --- | --- |
+
 ## Findings
 
 | # | Severidade | Finding | Evidência | Impacto | Recomendação |
