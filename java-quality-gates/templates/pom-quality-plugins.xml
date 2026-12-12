@@ -1,0 +1,113 @@
+<!--
+  Template de plugins de qualidade para o <build><plugins> de um pom.xml.
+  Não aplicar sem validar versões e compatibilidade com o JDK e o framework do projeto.
+  Substitua cada __VERSION__ pela versão estável conferida no Maven Central e
+  __BASE_PACKAGE__ pelo pacote base. Valide com: ./mvnw -q -DskipTests verify
+
+  Metas: use as do projeto. Os valores 0.90 / 90 abaixo são o padrão proposto
+  pela Skill java-quality-gates quando o projeto não declara metas.
+
+  Arquivos de apoio desta Skill: checkstyle-java25.xml, checkstyle-suppressions.xml,
+  eclipse-java-formatter.xml (copie para config/ do projeto).
+-->
+<plugins>
+
+  <!-- Spotless: formatação determinística.
+       Eclipse JDT não depende de internals do javac; o kit original registrou falha
+       do google-java-format com JDK 25 (reavalie a cada versão). -->
+  <plugin>
+    <groupId>com.diffplug.spotless</groupId>
+    <artifactId>spotless-maven-plugin</artifactId>
+    <version>__VERSION__</version>
+    <configuration>
+      <java>
+        <eclipse>
+          <file>${project.basedir}/config/spotless/eclipse-java-formatter.xml</file>
+        </eclipse>
+        <removeUnusedImports/>
+        <trimTrailingWhitespace/>
+        <endWithNewline/>
+        <importOrder/>
+      </java>
+    </configuration>
+    <executions>
+      <execution><goals><goal>check</goal></goals><phase>verify</phase></execution>
+    </executions>
+  </plugin>
+
+  <!-- Checkstyle -->
+  <plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-checkstyle-plugin</artifactId>
+    <version>__VERSION__</version>
+    <configuration>
+      <configLocation>config/checkstyle/checkstyle-java25.xml</configLocation>
+      <suppressionsLocation>config/checkstyle/checkstyle-suppressions.xml</suppressionsLocation>
+      <consoleOutput>true</consoleOutput>
+      <failsOnError>true</failsOnError>
+      <violationSeverity>error</violationSeverity>
+      <includeTestSourceDirectory>true</includeTestSourceDirectory>
+    </configuration>
+    <executions>
+      <execution><id>checkstyle</id><phase>validate</phase><goals><goal>check</goal></goals></execution>
+    </executions>
+  </plugin>
+
+  <!-- JaCoCo: cobertura de linhas e branches -->
+  <plugin>
+    <groupId>org.jacoco</groupId>
+    <artifactId>jacoco-maven-plugin</artifactId>
+    <version>__VERSION__</version>
+    <executions>
+      <execution><id>prepare-agent</id><goals><goal>prepare-agent</goal></goals></execution>
+      <execution><id>report</id><phase>verify</phase><goals><goal>report</goal></goals></execution>
+      <execution>
+        <id>check</id><phase>verify</phase><goals><goal>check</goal></goals>
+        <configuration>
+          <rules>
+            <rule>
+              <element>BUNDLE</element>
+              <limits>
+                <limit><counter>LINE</counter><value>COVEREDRATIO</value><minimum>0.90</minimum></limit>
+                <limit><counter>BRANCH</counter><value>COVEREDRATIO</value><minimum>0.90</minimum></limit>
+              </limits>
+            </rule>
+          </rules>
+          <!-- Toda exclusão precisa de justificativa registrada. -->
+          <excludes>
+            <exclude>**/*Application.*</exclude>
+          </excludes>
+        </configuration>
+      </execution>
+    </executions>
+  </plugin>
+
+  <!-- PIT: mutation testing (execução explícita: ./mvnw pitest:mutationCoverage) -->
+  <plugin>
+    <groupId>org.pitest</groupId>
+    <artifactId>pitest-maven</artifactId>
+    <version>__VERSION__</version>
+    <dependencies>
+      <dependency>
+        <groupId>org.pitest</groupId>
+        <artifactId>pitest-junit5-plugin</artifactId>
+        <version>__VERSION__</version>
+      </dependency>
+    </dependencies>
+    <configuration>
+      <targetClasses><param>__BASE_PACKAGE__.*</param></targetClasses>
+      <mutationThreshold>90</mutationThreshold>
+      <outputFormats><outputFormat>XML</outputFormat><outputFormat>HTML</outputFormat></outputFormats>
+      <excludedClasses>
+        <param>**.*Application</param>
+      </excludedClasses>
+    </configuration>
+  </plugin>
+
+</plugins>
+
+<!--
+  Dependência de teste para regras de arquitetura (scope test):
+  com.tngtech.archunit:archunit-junit5:__VERSION__
+  Teste inicial: ArchitectureTest.java (template desta Skill).
+-->
