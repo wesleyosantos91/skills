@@ -1,7 +1,7 @@
 ---
 name: local-environment
 description: >-
-  Independente de stack; referência para emuladores de AWS (LocalStack, Floci).
+  Independente de stack; referência para emuladores de AWS (AWS Emulator, LocalStack).
   Monta e revisa o ambiente local de desenvolvimento com Docker Compose: serviços
   de apoio (banco, broker, cache, emuladores de nuvem) com imagens fixadas,
   healthchecks, dados iniciais, variáveis de ambiente sem segredos reais,
