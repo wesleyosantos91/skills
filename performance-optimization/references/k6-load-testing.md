@@ -46,4 +46,4 @@ export default function () {
 k6 run -e BASE_URL=http://localhost:8080 --summary-export=target/performance/stress.json k6/stress.js
 ```
 
-Guarde o resumo e, para análise detalhada, exporte as métricas (`--out json=...` ou para o backend de métricas do projeto).
+Guarde o resumo (para formato próprio, a documentação do k6 recomenda `handleSummary()`) e, para análise detalhada, exporte as métricas (`--out json=...` ou para o backend de métricas do projeto).

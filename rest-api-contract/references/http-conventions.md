@@ -46,4 +46,4 @@ Erros de validação com lista de campos (`"errors": [{"field": "name", "message
 
 ## Versionamento
 
-Versão no caminho (`/api/v1`) é a forma mais visível; mude a versão maior só em breaking change. Descontinuação com cabeçalhos `Deprecation` e `Sunset` e prazo comunicado.
+Versão no caminho (`/api/v1`) é a forma mais visível; mude a versão maior só em breaking change. Descontinuação com os cabeçalhos `Deprecation` (RFC 9745) e `Sunset` (RFC 8594) e prazo comunicado.

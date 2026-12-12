@@ -8,7 +8,7 @@
 | Client Credentials | Serviço a serviço (M2M) |
 | Device Authorization | CLI, TV, dispositivos sem navegador |
 
-Não use Implicit nem Resource Owner Password Credentials (desaconselhados pelo OAuth 2.0 Security BCP).
+Não use Implicit nem Resource Owner Password Credentials (desaconselhados pelo OAuth 2.0 Security BCP, RFC 9700: https://www.rfc-editor.org/rfc/rfc9700).
 
 ## Validação de JWT
 
