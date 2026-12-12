@@ -5,8 +5,7 @@ description: >-
   aderência ao contrato, arquitetura, testes, segurança e manutenibilidade, com
   achados priorizados e verificáveis. Use ao revisar mudanças próprias ou de
   terceiros, analisar a qualidade de um código existente ou revisar um pipeline de
-  CI/CD. Não use para corrigir sem autorização nem como checklist de abertura de PR
-  (git-delivery).
+  CI/CD. Não use para corrigir sem autorização nem como checklist de abertura de PR.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -40,11 +39,11 @@ Encontrar defeitos reais antes da integração, com evidência e correção prop
 1. Obtenha o diff completo (`git diff`, `git diff --cached`, `git diff <base>...HEAD`) e a lista de arquivos, inclusive novos não rastreados.
 2. Confira se o escopo bate com a intenção; arquivo inesperado é achado.
 3. Leia o requisito e o código ao redor das linhas alteradas, não só o trecho modificado.
-4. Aplique o checklist. Acione Skills especializadas pelo nome quando o diff tocar a área:
-   - fronteiras e dependências → `architecture-guard`;
-   - SQL, migrações → `database-migration`;
-   - entrada externa, autenticação, segredos, dependências → `security-review`;
-   - caminho quente, consultas, pools → `performance-optimization`.
+4. Aplique o checklist e aprofunde quando o diff tocar a área:
+   - fronteiras entre módulos: dependência proibida, ciclo, camada de domínio importando infraestrutura;
+   - SQL e migrações: lock longo em tabela grande, migração não reversível, índice ausente, mudança incompatível com a versão anterior da aplicação em execução;
+   - entrada externa, autenticação, segredos, dependências novas: validação, autorização por recurso, segredo no código, licença e vulnerabilidades conhecidas;
+   - caminho quente: N+1, consulta sem paginação, I/O em laço, pool ou timeout ausente.
 5. Confirme cada achado lendo o código ou executando um teste. Diferencie **confirmado** de **suspeita**.
 6. Classifique pela `references/severity-matrix.md` e emita o veredito.
 

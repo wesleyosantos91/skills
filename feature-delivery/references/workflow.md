@@ -34,7 +34,7 @@ Antes de implementar, confira: escopo aprovado, critérios de aceitação verifi
 ## Fase 4 — Planejamento técnico
 
 - Siga a organização de código, a persistência e a stack adotadas pelo projeto e pelos ADRs aceitos. Não imponha padrões (Ports/Adapters, Use Cases) que o projeto não usa.
-- Trocar tecnologia de persistência, fazer upgrade de runtime/framework ou introduzir framework estrutural exige `architecture-decision` e aprovação humana.
+- Trocar tecnologia de persistência, fazer upgrade de runtime/framework ou introduzir framework estrutural exige decisão registrada em ADR e aprovação humana.
 - Defina só os arquivos e componentes necessários, com responsabilidades, transações, riscos e verificações.
 
 ## Fase 5 — Implementação
@@ -53,18 +53,18 @@ Antes de implementar, confira: escopo aprovado, critérios de aceitação verifi
 - Omitir uma etapa (por exemplo, testes de integração) só com autorização ou justificativa comunicada; o resultado é parcial.
 - Para mudança só documental: revise o diff completo, links e exemplos; rode `git diff --check`.
 
-Estados das verificações e regras de registro: Skill `verification-before-completion`.
+Estados das verificações: PASS (executou e passou), FAIL (executou e falhou), SKIP (sem código elegível ou dependência ausente declarada), NOT RUN (não executado, com motivo). Só PASS comprova.
 
 ## Fase 7 — Documentação
 
-Atualize especificação, catálogo e páginas técnicas impactadas, distinguindo planejado de disponível. Procedimento editorial: Skill `project-documentation`.
+Atualize especificação, catálogo e páginas técnicas impactadas, distinguindo planejado de disponível. Descreva só o que existe e foi verificado; o que é planejado fica marcado como tal.
 
 ## Fase 8 — Revisão e entrega
 
 - Revise o diff completo, inclusive arquivos novos não rastreados.
 - Relacione cada critério de aceitação à evidência; liste falhas, omissões, riscos e pendências com impacto.
 - "Pronto para revisão" é diferente de **Concluída**.
-- Commit, push, merge, rebase destrutivo e force-push só com autorização explícita. Antes de uma operação Git autorizada, confirme branch, escopo e diff preparado (Skill `git-delivery`).
+- Commit, push, merge, rebase destrutivo e force-push só com autorização explícita. Antes de uma operação Git autorizada, confirme branch, escopo e diff preparado.
 
 ## Fase 9 — Transições de estado
 

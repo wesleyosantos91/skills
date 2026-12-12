@@ -42,7 +42,7 @@ DefaultErrorHandler errorHandler(KafkaTemplate<Object, Object> template) {
 
 ## Schema
 
-Com Avro e Schema Registry: defina a subject naming strategy, a compatibilidade (por exemplo, `BACKWARD_TRANSITIVE`) e verifique a compatibilidade antes de registrar. Desabilite o auto-registro de schemas pelo produtor. Processo completo e checagem: Skill `kafka-avro-schema-evolution`.
+Com Avro e Schema Registry: defina a subject naming strategy, a compatibilidade (por exemplo, `BACKWARD_TRANSITIVE`) e verifique a compatibilidade antes de registrar. Desabilite o auto-registro de schemas pelo produtor. Consulta de compatibilidade no registry: `POST /compatibility/subjects/{subject}/versions` (https://docs.confluent.io/platform/current/schema-registry/develop/api.html).
 
 ## Testes
 

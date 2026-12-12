@@ -5,8 +5,7 @@ description: >-
   verificações pertinentes e apresentar evidência real (comandos, ambiente, exit
   codes, testes executados e não executados, limitações) com os estados PASS, FAIL,
   SKIP, NOT RUN e PARCIAL. Use antes de qualquer relatório final, pedido de revisão
-  ou mudança de estado de uma entrega. Não use para planejar a estratégia de testes
-  (implementation-planning).
+  ou mudança de estado de uma entrega. Não use para planejar a estratégia de testes.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -69,7 +68,7 @@ Um gate obrigatório em SKIP ou NOT RUN impede o resultado geral PASS. Respeite 
 
 | Situação | Comportamento |
 | --- | --- |
-| Falha inesperada | Investigue antes de declarar prontidão (Skill `systematic-debugging`); falhas não investigadas aparecem no relatório com impacto |
+| Falha inesperada | Investigue a causa antes de declarar prontidão; falhas não investigadas aparecem no relatório com impacto |
 | Ferramenta ou ambiente ausente | NOT RUN com o pré-requisito que falta e como obtê-lo |
 | Saída truncada ou ilegível | FAIL ou NOT RUN, nunca PASS |
 
@@ -81,7 +80,7 @@ Tabela curta para tarefas pequenas:
 | --- | --- | --- | --- | --- | --- | --- |
 | Build e testes | `<comando real>` | SO, runtime, versões | 0 | PASS | 59 testes, 0 falhas | — |
 
-Para entregas relevantes, use `templates/evidence-report.md`. Ao final, se a tarefa revelou algo não óbvio (falha de ambiente, comportamento de ferramenta), aplique a Skill `lessons-learned`.
+Para entregas relevantes, use `templates/evidence-report.md`. Ao final, se a tarefa revelou algo não óbvio (falha de ambiente, comportamento de ferramenta), registre-o onde o projeto guarda esse conhecimento.
 
 ## Referências
 

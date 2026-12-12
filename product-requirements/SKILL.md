@@ -63,12 +63,12 @@ No modo `auto`, diga em uma frase por que escolheu o formato.
 
 - Não invente números, métricas, metas, personas, regras regulatórias, sistemas, áreas ou volumetria.
 - Não complete lacunas como se fossem fatos.
-- Não registre dados pessoais, segredos ou credenciais; dados sensíveis viram requisito de privacidade (Skill `security-review`, modo privacy).
-- Não crie backlog técnico, código nem arquitetura (para decisões técnicas, Skill `architecture-decision`).
+- Não registre dados pessoais, segredos ou credenciais; dados sensíveis viram requisito de privacidade (finalidade, base legal, minimização, retenção).
+- Não crie backlog técnico, código nem arquitetura; restrições técnicas só quando forem requisito de produto, negócio ou compliance.
 
 ## Contrato de saída
 
-O artefato do modo escolhido, mais: premissas, perguntas abertas, riscos, critérios de aceite quando aplicável e o caminho sugerido ou usado para salvar. A entrega da funcionalidade depois do PRD é conduzida pela Skill `feature-delivery`.
+O artefato do modo escolhido, mais: premissas, perguntas abertas, riscos, critérios de aceite quando aplicável e o caminho sugerido ou usado para salvar.
 
 ## Exemplo
 

@@ -6,8 +6,7 @@ description: >-
   Idempotency-Key: escopo da chave, hash do payload, replay da resposta, 409 para
   conteúdo divergente, requisição concorrente em andamento, expiração e testes.
   Use ao criar ou revisar POST ou PATCH que não pode duplicar efeito (pagamento,
-  pedido, proposta). Não use para consumidores de mensagens
-  (transactional-outbox-inbox).
+  pedido, proposta). Não use para consumidores de mensagens.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -57,7 +56,7 @@ A chave: 1 a 128 caracteres ASCII visíveis, gerada pelo cliente (UUID recomenda
 - Não deduplique pelo conteúdo de negócio (dois pedidos iguais podem ser legítimos); a chave expressa a intenção.
 - Respostas de erro 4xx de validação não precisam ser persistidas; 5xx não devem virar replay permanente.
 - Cache em memória não serve como fonte da decisão (restart e réplicas).
-- Se a requisição publica evento, combine com Outbox (Skill `transactional-outbox-inbox`).
+- Se a requisição publica evento, grave a intenção de publicação na mesma transação (padrão Transactional Outbox) em vez de publicar direto no broker.
 
 ## Restrições
 

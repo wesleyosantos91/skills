@@ -6,7 +6,7 @@ description: >-
   desenho de eventos, publicação confiável, consumidor idempotente, retry, DLQ,
   ordenação, evolução de schema e observabilidade. Use ao criar ou alterar
   produtor ou consumidor de mensagens, tópicos, filas ou fan-out. Não use para
-  APIs síncronas (rest-api-contract).
+  APIs síncronas.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -22,7 +22,7 @@ Garantir que mensagens não sejam perdidas nem produzam efeito duplicado, que fa
 
 | Entrada | Se ausente |
 | --- | --- |
-| Broker e bibliotecas já usados no projeto | Descubra pelo build e pela configuração; escolha de broker novo é Skill `architecture-decision` |
+| Broker e bibliotecas já usados no projeto | Descubra pelo build e pela configuração; broker novo é decisão arquitetural, registrada em ADR |
 | Requisitos de ordenação, volume, latência e retenção | Pergunte; sem resposta, registre como hipótese |
 | Contratos de evento existentes (Avro, JSON Schema, Protobuf) | Proponha formato e versionamento |
 
@@ -30,13 +30,13 @@ Garantir que mensagens não sejam perdidas nem produzam efeito duplicado, que fa
 
 1. **Broker:** use o do projeto. Para escolha nova, compare com a tabela de `references/broker-selection.md` e registre ADR.
 2. **Evento:** fato imutável no passado (`order.created`), com `eventId` único, `eventType`, versão do schema, `occurredAt`, `correlationId` e payload sem dados sensíveis desnecessários.
-3. **Publicação confiável:** nunca grave no banco e publique no broker como duas operações independentes (dual-write). Use Outbox transacional (Skill `transactional-outbox-inbox`) ou um mecanismo equivalente do broker.
+3. **Publicação confiável:** nunca grave no banco e publique no broker como duas operações independentes (dual-write). Use Outbox transacional (intenção gravada na mesma transação do estado e publicada por um relay) ou Change Data Capture.
 4. **Consumidor idempotente:** registre o `eventId` processado **na mesma transação do efeito**, ou use controle de estado com expiração quando o efeito não for transacional. Padrões corretos e incorretos: `references/idempotent-consumer.md`.
 5. **Confirmação:** confirme (ACK, commit de offset, delete da mensagem) só depois que o efeito foi persistido.
 6. **Falhas:** distinga erro transitório (retry com backoff e jitter) de mensagem inválida (direto para DLQ/DLT, sem retry). Toda DLQ tem alarme, retenção e procedimento de reprocessamento.
 7. **Ordenação:** só onde o domínio exige; use chave de partição (Kafka) ou message group (SQS FIFO) pela entidade.
-8. **Schema:** mudanças aditivas e compatíveis; breaking change exige novo tipo ou versão e período de convivência (com Avro e Schema Registry, Skill `kafka-avro-schema-evolution`).
-9. **Observabilidade:** contadores de recebidas, processadas por resultado, duplicadas e enviadas à DLQ; lag ou idade da mensagem mais antiga; propagação de trace pelo header (Skill `observability-design`).
+8. **Schema:** mudanças aditivas e compatíveis; breaking change exige novo tipo ou versão e período de convivência; com schema registry, verifique a compatibilidade antes de registrar.
+9. **Observabilidade:** contadores de recebidas, processadas por resultado, duplicadas e enviadas à DLQ; lag ou idade da mensagem mais antiga; propagação de trace pelo header.
 10. **Teste:** cenários de duplicata, falha após o efeito e antes do ACK, mensagem inválida e broker indisponível, com broker real (Testcontainers ou emulador local).
 
 ## Regras de decisão

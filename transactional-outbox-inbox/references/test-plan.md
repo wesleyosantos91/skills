@@ -17,4 +17,4 @@ Rode com banco e broker reais (Testcontainers ou ambiente isolado), com pelo men
 
 Injete falhas só no ambiente isolado de teste (por exemplo, constraint temporária no banco do teste), nunca por endpoint de produção.
 
-Registre o resultado de cada cenário com a Skill `verification-before-completion`.
+Registre o resultado de cada cenário: comando, estado (PASS, FAIL, NOT RUN) e saída resumida.

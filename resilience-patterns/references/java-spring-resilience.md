@@ -19,7 +19,7 @@ public ChargeResult charge(ChargeRequest request, String idempotencyKey) { ... }
 - Envie a chave de idempotência quando a operação remota cria efeito (cobrança, pedido).
 - Para uso programático, `RetryTemplate` com `RetryPolicy`.
 
-Exemplo de laboratório: `wos-lab-retry-exponential-backoff-jitter` (`PaymentGatewayClient`). Na adaptação, não retente 4xx genéricos como o laboratório faz: restrinja a erros transitórios.
+Restrinja a exceção incluída a erros transitórios; um `@Retryable` que cobre qualquer 4xx repete chamadas que nunca vão passar.
 
 ## Resilience4j
 

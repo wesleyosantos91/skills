@@ -6,8 +6,7 @@ description: >-
   Transactional Outbox (publicação confiável sem dual-write) e Inbox (consumo
   idempotente), com relay por lease e fencing, retry com backoff e jitter, e
   testes de falha. Use ao publicar eventos a partir de uma transação de banco ou ao
-  garantir efeito único no consumidor. Não use para escolher broker
-  (messaging-integration).
+  garantir efeito único no consumidor. Não use para escolher broker.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -33,7 +32,7 @@ Tornar a publicação de eventos consistente com o estado do banco e o consumo i
 | Entrada | Se ausente |
 | --- | --- |
 | Banco e ferramenta de migração do projeto | Descubra pelo build; os exemplos usam PostgreSQL e Flyway |
-| Broker e serializador (Kafka/Avro, SQS) | Pergunte; a decisão é da Skill `messaging-integration` |
+| Broker e serializador (Kafka/Avro, SQS) | Pergunte; os exemplos usam Kafka |
 | Número de réplicas do relay e do consumidor | Assuma mais de uma (o desenho precisa ser seguro com concorrência) |
 | Efeitos do consumidor fora do banco (e-mail, API externa) | Registre: a Inbox não os protege; exigem desenho próprio |
 
@@ -46,7 +45,7 @@ Tornar a publicação de eventos consistente com o estado do banco e o consumo i
    - publicar fora de transação, com timeout explícito menor que o lease;
    - confirmar `published_at` **só se o token ainda for o dono** (fencing); em falha, reagendar com backoff e jitter.
 4. **Consumidor:** insira na Inbox (`event_id` como chave primária e fingerprint do conteúdo) e aplique o efeito na mesma transação; duplicata idêntica retorna sem efeito.
-5. **Observabilidade:** pendentes, idade da mais antiga, tentativas por resultado, duplicatas na Inbox (Skill `observability-design`).
+5. **Observabilidade:** pendentes, idade da mais antiga, tentativas por resultado, duplicatas na Inbox.
 6. **Testes** com banco e broker reais: `references/test-plan.md`.
 7. **Retenção:** defina com o negócio quando limpar Outbox publicada e Inbox antiga; sem política, registre como pendência.
 
@@ -55,7 +54,7 @@ Tornar a publicação de eventos consistente com o estado do banco e o consumo i
 - Lease maior que o timeout de publicação, com margem para serialização e consulta ao schema registry.
 - Backoff: teto `min(máximo, base × 2^(n−1))` com equal jitter (uniforme entre metade do teto e o teto), instante persistido pelo relógio do banco.
 - Um processo pausado além do lease pode publicar uma cópia física: aceito, porque a Inbox deduplica.
-- Change Data Capture (Debezium) é alternativa ao relay por polling: decisão com ADR (Skill `architecture-decision`).
+- Change Data Capture (Debezium) é alternativa ao relay por polling: decisão registrada em ADR.
 - Transações do Kafka não tornam banco e Kafka atômicos; não as use como substituto da Outbox.
 
 ## Restrições

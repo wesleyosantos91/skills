@@ -5,7 +5,7 @@ description: >-
   commits pequenos em Conventional Commits, descrição de Pull Request com evidências
   e operações Git de apoio (conflitos, cherry-pick, bisect, recuperação). Use ao
   pedir mensagem de commit, commitar, abrir ou atualizar um PR, ou perguntar
-  "posso abrir o PR?". Não use para revisar o código em si (code-review).
+  "posso abrir o PR?". Não use para revisar o código em si.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -23,7 +23,7 @@ Publicar mudanças de forma segura e rastreável. Gerar textos (mensagem de comm
 | --- | --- |
 | Regras Git do projeto (`AGENTS.md`, `CONTRIBUTING.md`, hooks, commitlint) | Use as regras desta Skill |
 | Branch base | Descubra a padrão (`git symbolic-ref refs/remotes/origin/HEAD`); não presuma `main` |
-| Resultado da verificação | Exija a Skill `verification-before-completion` antes de GO |
+| Resultado da verificação | Sem evidência de testes e gates executados (PASS), o veredito é NO-GO |
 | Template de PR do projeto (`.github/pull_request_template.md`) | Use `templates/pr-description.md` |
 
 ## Fluxo de execução
@@ -39,7 +39,7 @@ Publicar mudanças de forma segura e rastreável. Gerar textos (mensagem de comm
 | Segredos | Credencial no diff (use o scanner do projeto, se houver; senão, busca por padrões como `password`, `token`, `secret`, `api_key`, `BEGIN PRIVATE KEY`) |
 | Contrato público | Breaking change não versionado nem documentado |
 | Documentação | Comportamento novo sem documentação impactada atualizada |
-| Code review | Achado Critical ou High sem plano (Skill `code-review`) |
+| Code review | Achado Critical ou High da revisão do diff sem plano |
 | Higiene | `git diff --check` com erro; artefatos de build ou IDE preparados |
 
 ### 2. Commit (com autorização)
@@ -48,7 +48,7 @@ Publicar mudanças de forma segura e rastreável. Gerar textos (mensagem de comm
 2. Revise `git status`, `git diff` e `git diff --cached`.
 3. Agrupe por objetivo: mudanças independentes viram commits separados.
 4. Prepare os arquivos **pelo caminho**, nunca `git add -A` às cegas.
-5. Escreva e valide a mensagem com a Skill `semantic-commit` (Conventional Commits, texto em português).
+5. Mensagem em Conventional Commits: `<tipo>(<escopo>): <descrição>`, tipos `feat`, `fix`, `perf`, `refactor`, `test`, `docs`, `style`, `build`, `ci`, `chore`, `revert`; descrição no imperativo ou presente, minúscula, sem ponto final, até 72 caracteres; corpo explica o porquê; breaking change com `!` e rodapé `BREAKING CHANGE:`. Siga o idioma e as regras do projeto (commitlint, CONTRIBUTING). Especificação: https://www.conventionalcommits.org/.
 6. Deixe os hooks rodarem. Nunca use `--no-verify`.
 
 ### 3. Pull Request (com autorização)

@@ -10,7 +10,7 @@
 
 ## Projetos multi-módulo
 
-- Cobertura agregada: módulo dedicado com dependência de todos os módulos e o goal `jacoco:report-aggregate` na fase `verify`. Evidência: `poc-multi-module-arch-hexagonal-springboot` (`infrastructure/coverage/pom.xml`).
+- Cobertura agregada: módulo dedicado com dependência de todos os módulos e o goal `jacoco:report-aggregate` na fase `verify`. Documentação: https://www.jacoco.org/jacoco/trunk/doc/report-aggregate-mojo.html.
 - Política recomendada: meta **por módulo**, sem compensação entre módulos. O agregado serve para visão geral, não para aprovação. Código gerado fica fora da meta, com exclusão declarada.
 - PIT em multi-módulo: rode por módulo (ou com o plugin agregador) e registre o escopo de cada execução.
 

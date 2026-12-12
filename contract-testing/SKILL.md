@@ -7,7 +7,7 @@ description: >-
   gerados para consumidores, validação por JSON Schema ou OpenAPI e approval
   testing de respostas. Use ao expor ou consumir API entre times, ao mudar
   resposta ou evento publicado, ou quando o contrato só existe em documento. Não
-  use para desenhar a API (rest-api-contract).
+  use para desenhar a API.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -27,9 +27,9 @@ Detectar em teste, antes do deploy, qualquer quebra entre o que o provider entre
 | Vários consumidores com necessidades diferentes, times independentes | Consumer-driven (Pact) com broker de contratos e `can-i-deploy` |
 | Contrato fonte é um OpenAPI (API-first) | Validação de requisições e respostas contra o OpenAPI nos testes do provider |
 | Resposta grande ou estável, risco de mudança acidental | Approval testing (snapshot) do JSON, com campos voláteis normalizados |
-| Eventos assíncronos | Contrato de mensagem (Spring Cloud Contract messaging, Pact message) ou compatibilidade de schema (Skill `kafka-avro-schema-evolution`) |
+| Eventos assíncronos | Contrato de mensagem (Spring Cloud Contract messaging, Pact message) ou checagem de compatibilidade de schema no registry (Avro, Protobuf, JSON Schema) |
 
-Mudança de técnica ou adoção de broker de contratos é decisão da Skill `architecture-decision`.
+Mudança de técnica ou adoção de broker de contratos é decisão arquitetural: registre em ADR com alternativas.
 
 ## Contrato de entrada
 
@@ -47,7 +47,7 @@ Mudança de técnica ou adoção de broker de contratos é decisão da Skill `ar
 4. Publique stubs ou contratos versionados com o artefato.
 5. No consumidor, teste contra os stubs gerados, não contra mocks escritos à mão.
 6. Em approval testing, normalize campos voláteis e revise o diff do arquivo aprovado no PR.
-7. Na CI, quebra de contrato reprova o build; registre a evidência (Skill `verification-before-completion`).
+7. Na CI, quebra de contrato reprova o build; registre comando, resultado (PASS, FAIL, SKIP, NOT RUN) e saída resumida.
 
 ## Regras de decisão
 

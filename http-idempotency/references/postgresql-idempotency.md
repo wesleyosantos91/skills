@@ -1,6 +1,6 @@
 # Idempotência HTTP com PostgreSQL
 
-Baseado em `wos-lab-transactional-outbox-inbox-pattern-with-idempotency` (`V1__create_tb_idempotency.sql`) e `insurance-business-observability` (`docs/idempotency-testing.md`).
+Documentação oficial: `INSERT ... ON CONFLICT` (https://www.postgresql.org/docs/current/sql-insert.html); Problem Details, RFC 9457 (https://www.rfc-editor.org/rfc/rfc9457).
 
 ## Tabela
 

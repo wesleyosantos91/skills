@@ -5,7 +5,7 @@ description: >-
   (Conventional Commits) com descrição, corpo e rodapé sempre em português do
   Brasil; tipo e escopo seguem os tokens da especificação. Use ao criar, sugerir,
   revisar ou corrigir mensagem de commit, ou ao dividir mudanças em commits. Não
-  use para abrir Pull Request nem operar branches (git-delivery).
+  use para abrir Pull Request nem operar branches.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"

@@ -6,7 +6,7 @@ description: >-
   negócio, SLIs, SLOs, alertas, runbooks, prontidão para incidentes e custo de
   telemetria, preservando a solução já usada no projeto. Use ao criar ou alterar
   fluxo crítico, definir SLO ou alerta, preparar um serviço para produção ou quando
-  faltou sinal num incidente. Não use para medir desempenho (performance-optimization).
+  faltou sinal num incidente. Não use para medir desempenho.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -16,7 +16,7 @@ metadata:
 
 ## Objetivo
 
-Garantir que um fluxo possa ser operado: saber se está saudável, por que degradou e quem foi afetado. Neutra quanto a fornecedor: **preserve o backend e a instrumentação que o projeto já usa**. Ferramenta nova (Datadog, Prometheus, agente, biblioteca) é decisão da Skill `architecture-decision`.
+Garantir que um fluxo possa ser operado: saber se está saudável, por que degradou e quem foi afetado. Neutra quanto a fornecedor: **preserve o backend e a instrumentação que o projeto já usa**. Ferramenta nova (Datadog, Prometheus, agente, biblioteca) é decisão arquitetural, registrada em ADR.
 
 ## Modos
 
@@ -31,7 +31,7 @@ Garantir que um fluxo possa ser operado: saber se está saudável, por que degra
 
 | Entrada | Se ausente |
 | --- | --- |
-| Instrumentação e backend existentes (OpenTelemetry, formato de log; em Java/Spring: Actuator e Micrometer) | Descubra pelo build e pela configuração (Skill `project-discovery`) |
+| Instrumentação e backend existentes (OpenTelemetry, formato de log; em Java/Spring: Actuator e Micrometer) | Descubra pelo build e pela configuração |
 | Descrição do fluxo e de quem é afetado | Pergunte |
 | Metas de negócio (disponibilidade, latência) | SLO fica **a definir com o negócio**; nunca invente a meta |
 
@@ -46,7 +46,7 @@ Garantir que um fluxo possa ser operado: saber se está saudável, por que degra
 7. **SLI e SLO:** SLI calculável a partir de um sinal existente; SLO com janela e meta acordadas; error budget.
 8. **Alertas:** sobre sintomas do SLO (burn rate), não sobre causas isoladas; cada alerta com ação esperada e runbook.
 9. **Custo:** volume de séries, logs e spans; retenção; o que amostrar.
-10. **Verificação:** teste que prova a emissão de métricas e a correlação (receptor OTLP de teste; em Java/Micrometer, `SimpleMeterRegistry`) e o resultado do harness (Skill `verification-before-completion`).
+10. **Verificação:** teste que prova a emissão de métricas e a correlação (receptor OTLP de teste; em Java/Micrometer, `SimpleMeterRegistry`), com comando e resultado registrados.
 
 ## Regras de decisão
 

@@ -22,4 +22,4 @@
 
 ## Saída
 
-Liste testes faltantes com o risco que cada um cobriria e a severidade correspondente (ver `severity-matrix.md`). Para executar e medir cobertura e mutação em projetos Java, use a Skill `java-quality-gates`; em outras stacks, use as ferramentas do projeto.
+Liste testes faltantes com o risco que cada um cobriria e a severidade correspondente (ver `severity-matrix.md`). Para números de cobertura e mutação, execute as ferramentas do projeto (em Java: JaCoCo e PIT) e leia os relatórios.

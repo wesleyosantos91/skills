@@ -19,7 +19,7 @@ Use quando o projeto não tiver DoD própria. Se tiver, a do projeto prevalece. 
 - [ ] Testes relevantes implementados e executados com PASS.
 - [ ] Testes de integração executados quando aplicáveis.
 - [ ] Nenhum teste desabilitado sem justificativa.
-- [ ] Quality Gates do projeto (cobertura, mutação, regras de arquitetura) executados e aprovados (em Java, Skill `java-quality-gates`).
+- [ ] Quality Gates do projeto (cobertura, mutação, regras de arquitetura) executados e aprovados.
 
 Critério de teste obrigatório só é atendido por PASS com evidência. FAIL, SKIP e NOT RUN não satisfazem a obrigação. Ausência de código elegível dá SKIP e não comprova o gate. Documentar a falha é obrigatório, mas não é aprovação.
 

@@ -23,7 +23,7 @@ public SQSBatchResponse handleRequest(SQSEvent event, Context context) {
 
 ## Fan-out com SNS e filter policy (Terraform)
 
-Padrão do repositório `messaging-fanout-pattern`: um tópico, uma fila por interesse e filter policy por atributo.
+Um tópico, uma fila por interesse e filter policy por atributo (https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html).
 
 ```hcl
 resource "aws_sns_topic_subscription" "pessoa_fisica" {
@@ -60,6 +60,6 @@ resource "aws_sqs_queue_policy" "pessoa_fisica" {
 
 ## Retry no produtor
 
-Para chamadas de publicação, use retry com backoff exponencial e jitter (o SDK da AWS já faz retry padrão; não empilhe outro sem limite). Ver também a Skill `resilience-patterns`.
+Para chamadas de publicação, use retry com backoff exponencial e jitter (o SDK da AWS já faz retry padrão; não empilhe outro sem limite).
 
 Confirme limites e recomendações na documentação da AWS na data da implementação.

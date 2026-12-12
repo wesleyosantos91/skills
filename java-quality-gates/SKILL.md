@@ -52,14 +52,14 @@ Se o projeto tiver scripts de harness, prefira-os: eles podem combinar etapas e 
 4. Classifique cada gate: PASS, FAIL, SKIP (sem código elegível), NOT RUN ou ausente.
 5. Para FAIL, identifique causa e correção (`references/java-toolchain.md`).
 6. Mutantes sobreviventes: `references/mutation-policy.md`.
-7. Emita o veredito. Estados e evidência seguem a Skill `verification-before-completion`.
+7. Emita o veredito com comando, estado e saída resumida de cada gate.
 
 ## Regras de decisão
 
 - **GO** só com todos os gates obrigatórios em PASS. Gate obrigatório em FAIL, SKIP ou NOT RUN é **NO-GO**.
 - Gate ausente não é falha da mudança: relate e recomende adoção.
 - SKIP por ausência de código elegível não comprova o gate. ArchUnit com `allowEmptyShould(true)` sem classes é N/A, não aprovação.
-- Violação ArchUnit é defeito: corrija o código ou peça decisão (Skill `architecture-decision`).
+- Violação ArchUnit é defeito: corrija o código ou peça decisão arquitetural registrada em ADR.
 - Multi-módulo: meta por módulo; a cobertura agregada não compensa um módulo abaixo da meta.
 - Cobertura alta não prova bons testes; o mutation score mede a força das asserções.
 

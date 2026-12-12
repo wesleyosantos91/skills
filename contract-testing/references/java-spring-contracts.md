@@ -1,6 +1,6 @@
 # Contratos em Java/Spring
 
-Baseado em `polyglot-dojo/01-desafio/api-person-spring` (Spring Cloud Contract com WebTestClient) e nas PoCs API-first. Confirme versões e opções na documentação da versão em uso.
+Documentação oficial: Spring Cloud Contract (https://docs.spring.io/spring-cloud-contract/reference/), WireMock (https://wiremock.org/docs/), Pact (https://docs.pact.io/). Confirme versões e opções na documentação da versão em uso.
 
 ## Spring Cloud Contract (provider)
 

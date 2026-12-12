@@ -1,6 +1,6 @@
 # Esquema e relay (PostgreSQL)
 
-Baseado em projetos reais (`insurance-business-observability`, ADRs 0003 e 0008; `wos-lab-transactional-outbox-inbox-pattern-with-idempotency`). Ajuste nomes ao domínio.
+Documentação oficial: `SELECT ... FOR UPDATE SKIP LOCKED` (https://www.postgresql.org/docs/current/sql-select.html), `UPDATE ... RETURNING` (https://www.postgresql.org/docs/current/sql-update.html), transações programáticas do Spring (https://docs.spring.io/spring-framework/reference/data-access/transaction/programmatic.html).
 
 ## Outbox
 

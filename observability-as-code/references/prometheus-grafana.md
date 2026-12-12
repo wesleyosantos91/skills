@@ -1,6 +1,6 @@
 # Prometheus, Alertmanager e Grafana como código
 
-Baseado em `wos-lab-transactional-outbox-inbox-pattern-with-idempotency/observability/` e `polyglot-dojo` (dashboards de golden signals e de troubleshooting).
+Documentação oficial: regras de alerta (https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/), teste de regras (https://prometheus.io/docs/prometheus/latest/configuration/unit_testing_rules/), Alertmanager (https://prometheus.io/docs/alerting/latest/configuration/), provisioning do Grafana (https://grafana.com/docs/grafana/latest/administration/provisioning/).
 
 ## Estrutura de arquivos
 

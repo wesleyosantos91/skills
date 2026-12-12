@@ -7,7 +7,7 @@ description: >-
   breaker, bulkhead e limite de concorrência, fallback e orçamento de retries,
   decidindo o que é retentável e exigindo idempotência. Use ao integrar serviço
   externo, investigar tempestade de retries ou cascata de falhas. Não use para
-  mensageria (messaging-integration).
+  mensageria.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -23,7 +23,7 @@ Conter falhas de dependências remotas sem amplificá-las: cada chamada tem limi
 
 | Entrada | Se ausente |
 | --- | --- |
-| Biblioteca de resiliência do projeto | Descubra pelo build; adoção de nova biblioteca é Skill `architecture-decision` |
+| Biblioteca de resiliência do projeto | Descubra pelo build; nova biblioteca é decisão registrada em ADR |
 | Idempotência da operação remota | Pergunte; sem garantia, a operação **não** é retentável |
 | SLO ou orçamento de latência do chamador | Pergunte; sem ele, registre os tempos como hipóteses |
 | Contrato de erro da dependência (status, `Retry-After`) | Leia a documentação ou o cliente gerado |
@@ -37,7 +37,7 @@ Conter falhas de dependências remotas sem amplificá-las: cada chamada tem limi
 5. **Circuit breaker** quando a dependência pode ficar indisponível por períodos: abre por taxa de falha ou de lentidão, com half-open controlado.
 6. **Bulkhead ou limite de concorrência** quando uma dependência lenta pode ocupar todas as threads ou conexões.
 7. **Fallback** só com semântica de negócio aceita (valor em cache, resposta degradada); nunca "sucesso" falso.
-8. **Observabilidade:** tentativas, esgotamentos, estado do circuito e rejeições por bulkhead (Skill `observability-design`).
+8. **Observabilidade:** tentativas, esgotamentos, estado do circuito e rejeições por bulkhead.
 9. **Testes** com dependência simulada (WireMock, Toxiproxy ou simulador): falha transitória, falha permanente, lentidão e recuperação.
 
 ## O que é retentável
@@ -48,7 +48,7 @@ Conter falhas de dependências remotas sem amplificá-las: cada chamada tem limi
 | `503`, `502`, `504` | Sim, se idempotente |
 | `429` | Sim, respeitando `Retry-After` |
 | `408` | Sim, se idempotente |
-| Timeout de leitura em operação **não** idempotente | Não (o efeito pode ter ocorrido); use chave de idempotência (Skill `http-idempotency`) |
+| Timeout de leitura em operação **não** idempotente | Não (o efeito pode ter ocorrido); use chave de idempotência (`Idempotency-Key`) aceita pela dependência |
 | Outros `4xx` (400, 401, 403, 404, 409, 422) | **Não**: repetir não muda o resultado |
 | `500` | Só se a dependência documentar como transitório |
 

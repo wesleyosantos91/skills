@@ -19,4 +19,4 @@ Valores de latência, cotas e preço mudam: confirme na documentação oficial n
 - **Log de eventos:** Kafka com retenção, permitindo novos consumidores reprocessarem o histórico.
 - **Roteamento por conteúdo entre contas ou SaaS:** EventBridge.
 
-Mudança de broker ou adoção de um novo é decisão arquitetural (Skill `architecture-decision`).
+Mudança de broker ou adoção de um novo é decisão arquitetural: registre em ADR com alternativas e trade-offs.

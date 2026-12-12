@@ -1,6 +1,6 @@
 # Datadog como código
 
-Baseado em `insurance-business-observability` (`infrastructure/datadog/resources/`, ADR-0013).
+Documentação oficial: API (https://docs.datadoghq.com/api/latest/), provider Terraform (https://registry.terraform.io/providers/DataDog/datadog/latest/docs), servidor MCP (https://docs.datadoghq.com/bits_ai/mcp_server/).
 
 ## Estrutura de arquivos
 

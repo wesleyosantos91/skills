@@ -45,18 +45,18 @@ Evoluir contratos de evento sem quebrar produtores nem consumidores: o `.avsc` v
 4. Incompatível: torne a mudança aditiva (campo com default, alias em vez de renomear) ou siga o processo de breaking change.
 5. Gere o código (por exemplo, `avro-maven-plugin` na fase `generate-sources`) e rode os testes de serialização com o schema novo e os antigos.
 6. Registre o schema pelo pipeline e só depois faça o deploy das aplicações.
-7. Registre a evidência (comandos e saídas) com a Skill `verification-before-completion`.
+7. Registre a evidência: comandos, saídas e estado (PASS, FAIL, NOT RUN).
 
 ## Breaking change
 
-Novo tipo de evento ou novo tópico versionado (`orders.events.v2`), período de convivência com publicação dupla ou tradução, migração dos consumidores, e só depois a desativação do antigo. Decisão com ADR (Skill `architecture-decision`). Versão do evento, versão do schema no subject, versão do tópico e versão da API HTTP são eixos diferentes.
+Novo tipo de evento ou novo tópico versionado (`orders.events.v2`), período de convivência com publicação dupla ou tradução, migração dos consumidores, e só depois a desativação do antigo. Decisão registrada em ADR. Versão do evento, versão do schema no subject, versão do tópico e versão da API HTTP são eixos diferentes.
 
 ## Restrições
 
 - Não registre schema incompatível no subject principal para testar; use um subject temporário e remova-o.
 - Não troque a política de compatibilidade para aceitar uma mudança.
 - Não fixe o schema ID no código; o serializer resolve.
-- Não coloque dados pessoais no evento sem necessidade (Skill `security-review`, modo privacy).
+- Não coloque dados pessoais no evento sem necessidade; se houver, justifique a finalidade e minimize.
 
 ## Contrato de saída
 

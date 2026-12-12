@@ -7,7 +7,7 @@ Classifique cada achado como Critical, High, Medium ou Low, com evidência (`arq
 - Responsabilidades dos módulos e serviços claras; dependências apontam para dentro (domínio não depende de infraestrutura).
 - Contratos entre serviços explícitos e versionados (OpenAPI, Avro, Protobuf).
 - Sem acoplamento por banco compartilhado entre serviços.
-- Decisões relevantes registradas em ADR e respeitadas no código (Skill `architecture-guard`).
+- Decisões relevantes registradas em ADR e respeitadas no código; verificadas por testes de arquitetura (por exemplo, ArchUnit em Java) quando possível.
 
 ## Dados e consistência
 
@@ -33,8 +33,8 @@ Classifique cada achado como Critical, High, Medium ou Low, com evidência (`arq
 
 ## Observabilidade e segurança
 
-- SLIs e SLOs para fluxos críticos; métricas, logs e traces correlacionados (Skill `observability-design`).
-- Autenticação e autorização nas bordas; menor privilégio entre serviços (Skill `security-review`).
+- SLIs e SLOs para fluxos críticos; métricas, logs e traces correlacionados, com alertas por sintoma e runbook.
+- Autenticação e autorização nas bordas; menor privilégio entre serviços, segredos fora do código e dados pessoais minimizados.
 
 ## Custo e evolução
 

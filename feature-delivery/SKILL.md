@@ -5,7 +5,7 @@ description: >-
   às evidências e à revisão humana. Use para criar ou evoluir uma feature,
   implementar um requisito, corrigir o comportamento de uma funcionalidade ou
   validar critérios de aceitação de ponta a ponta. Não use para tarefas só
-  documentais (project-documentation) nem para revisar um diff isolado (code-review).
+  documentais nem para revisar um diff isolado.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -27,25 +27,25 @@ Antes de começar, procure no repositório. Use o que existir como fonte de verd
 | Requisitos aprovados | PRD, issue, especificação da feature | Trate o pedido atual como contrato; ambiguidade material → pergunte |
 | Catálogo de features e estados | `docs/features/README.md` | Use `references/feature-lifecycle.md` |
 | Definition of Done | `docs/engineering/definition-of-done.md` | Use `references/definition-of-done.md` |
-| Decisões arquiteturais | ADRs com status Aceita | Escolha técnica relevante → Skill `architecture-decision` |
+| Decisões arquiteturais | ADRs com status Aceita | Escolha técnica relevante → peça decisão com alternativas |
 | Harness de verificação | script de verify do projeto, `mvn verify`, `make test`, CI | Descubra pelo build; informe o que não pôde ser executado |
 
 As regras do projeto prevalecem sobre os padrões desta Skill quando forem mais restritivas.
 
 ## Fluxo de execução
 
-Cada etapa aciona a Skill responsável **pelo nome**, sem copiar seu conteúdo. Se a Skill citada não estiver instalada, informe a ausência e aplique o passo com o critério descrito aqui.
+Cada etapa é proporcional ao risco: mudança trivial registra a dispensa da etapa em uma linha.
 
-1. **Intake:** classifique a demanda (nova funcionalidade, evolução, correção, refatoração, só documentação). Localize contrato, restrições, dependências e o escopo autorizado, inclusive permissões de escrita e de Git. Só documentação → encerre aqui e use `project-documentation`.
-2. **Descoberta:** sem mapa técnico confiável do projeto → `project-discovery`.
-3. **Requisitos:** demanda vaga ou regra de negócio indefinida → `requirements-discovery`; especificação a redigir → `spec-driven-development`.
-4. **Impacto:** mudança em contrato, dados, eventos, transações, infraestrutura ou fluxo crítico → `change-impact-analysis`. Mudança trivial: registre a dispensa em uma linha.
-5. **Decisão:** escolha técnica sem decisão vigente, ou conflito com ADR → `architecture-decision`. Não implemente com base em decisão não aceita.
-6. **Plano:** `implementation-planning`, com estratégia de testes proporcional ao risco. Riscos apontados no impacto acionam `security-review`, `performance-optimization`, `observability-design` ou `database-migration`.
-7. **Implementação:** só o trabalho autorizado (`plan-execution`, `tdd-workflow`). Menor solução que satisfaz o contrato; nada especulativo.
-8. **Verificação:** `verification-before-completion` com o harness real do projeto.
-9. **Revisão e entrega:** relacione evidências aos critérios de aceitação e à DoD, revise o diff (`code-review`), atualize a documentação impactada (`project-documentation`) e prepare a revisão humana. Commit e PR só com autorização explícita (`git-delivery`).
-10. **Aprendizado:** aprendizados não óbvios → `lessons-learned`.
+1. **Intake:** classifique a demanda (nova funcionalidade, evolução, correção, refatoração, só documentação). Localize contrato, restrições, dependências e o escopo autorizado, inclusive permissões de escrita e de Git.
+2. **Descoberta:** sem conhecimento confiável do projeto, leia build, estrutura de módulos, testes existentes, configuração e ADRs; registre fatos com evidência (arquivo e linha) e o que ficou como incógnita.
+3. **Requisitos:** regra de negócio ou critério de aceite indefinido → pergunte, com as alternativas e o impacto de cada uma; não invente regra.
+4. **Impacto:** liste o que a mudança toca (contratos de API e eventos, esquema de dados, transações, infraestrutura, fluxos críticos, consumidores) e o risco de cada item.
+5. **Decisão:** escolha técnica sem decisão vigente, ou conflito com ADR → apresente alternativas com trade-offs e peça decisão; não implemente com base em decisão não aceita.
+6. **Plano:** passos pequenos e verificáveis, com a estratégia de testes por critério de aceite. Riscos de segurança, desempenho, observabilidade ou migração de dados entram no plano como itens explícitos.
+7. **Implementação:** só o trabalho autorizado, de preferência teste primeiro (teste que falha pelo motivo certo, código mínimo, refatoração com testes verdes). Menor solução que satisfaz o contrato; nada especulativo.
+8. **Verificação:** rode o harness real do projeto (testes, build, gates) e registre cada verificação como PASS, FAIL, SKIP ou NOT RUN, com comando e saída resumida. Nada de "deve funcionar".
+9. **Revisão e entrega:** ligue cada critério de aceite e item da DoD à evidência, revise o próprio diff (correção, segurança, testes, escopo), atualize a documentação impactada e prepare a revisão humana. Commit e PR só com autorização explícita.
+10. **Aprendizado:** registre o que foi não óbvio (comportamento de ferramenta, falha de ambiente, decisão tomada) onde o projeto guarda esse conhecimento.
 
 ## Regras de decisão
 
@@ -67,7 +67,7 @@ Cada etapa aciona a Skill responsável **pelo nome**, sem copiar seu conteúdo. 
 | Situação | Comportamento |
 | --- | --- |
 | Falta decisão de produto, autorização ou resolução de conflito | Descreva o impedimento, o impacto e o que precisa ser decidido; avance só no que é independente |
-| Verificação reprovada | Investigue (`systematic-debugging`); preserve o FAIL no histórico mesmo após corrigir |
+| Verificação reprovada | Investigue a causa raiz (reproduzir, isolar, hipótese, confirmar) antes de corrigir; preserve o FAIL no histórico mesmo após corrigir |
 | Ambiente indisponível (Docker, banco, rede) | Registre como NOT RUN com o motivo; nunca omita em silêncio |
 
 ## Contrato de saída

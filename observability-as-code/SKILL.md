@@ -6,7 +6,7 @@ description: >-
   pipelines de log como arquivos, com manifest de IDs reais, validação antes de
   aplicar, leitura de volta e monitores novos como rascunho. Use ao criar, mudar ou
   aplicar recursos de observabilidade por arquivo, API, Terraform ou MCP. Não use
-  para decidir quais sinais medir (observability-design).
+  para decidir quais sinais medir.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -22,8 +22,8 @@ Tornar dashboards, alertas e pipelines reprodutíveis e revisáveis: o arquivo n
 
 | Entrada | Se ausente |
 | --- | --- |
-| Desenho dos sinais, SLOs e alertas | Peça; o desenho é da Skill `observability-design` |
-| Ferramenta e forma de aplicação (Terraform, API, provisioning de arquivos, MCP) | Descubra no repositório; não introduza uma nova sem decisão (Skill `architecture-decision`) |
+| Desenho dos sinais, SLOs e alertas | Peça a pergunta operacional de cada painel e alerta; sem ela, não crie o recurso |
+| Ferramenta e forma de aplicação (Terraform, API, provisioning de arquivos, MCP) | Descubra no repositório; não introduza uma nova sem decisão registrada |
 | Permissão de escrita no backend | Sem permissão comprovada, entregue só os arquivos e marque a aplicação como NOT RUN |
 | Manifest de recursos já criados | Crie um; antes, descubra recursos existentes por título e escopo |
 
@@ -35,7 +35,7 @@ Tornar dashboards, alertas e pipelines reprodutíveis e revisáveis: o arquivo n
 4. **Aplicação:** criar ou atualizar pelo ID do manifest; atualização usa a revisão mais recente lida (evita sobrescrever mudança alheia).
 5. **Leitura de volta:** busque o recurso criado e grave ID, URL e data no manifest. Query aceita ou arquivo gerado **não** é recurso criado.
 6. **Prova de dados:** execute as queries dos widgets e alertas; registre quais retornam pontos. Sem dados, não preencha com zeros artificiais.
-7. **Evidência** com a Skill `verification-before-completion`.
+7. **Evidência:** comando ou chamada, resultado e estado (PASS, FAIL, NOT RUN) de cada passo.
 
 ## Regras de decisão
 

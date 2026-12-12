@@ -28,7 +28,7 @@ Classifique cada lacuna como Critical, High, Medium ou Low.
 - [ ] Runbooks para os alertas, exercitados por alguém que não os escreveu.
 - [ ] Rollback documentado e testado; feature toggles para desligar o fluxo novo.
 - [ ] Dashboards com a jornada de ponta a ponta.
-- [ ] Postmortem sem culpa previsto, com ações rastreadas (Skill `systematic-debugging` para a análise).
+- [ ] Postmortem sem culpa previsto, com ações rastreadas.
 
 ## Custo
 

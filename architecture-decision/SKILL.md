@@ -5,8 +5,7 @@ description: >-
   reversibilidade, evidências) e as registra em ADR ou documento de system design,
   com diagramas C4 quando úteis. Use quando uma mudança exigir escolher tecnologia,
   padrão ou estrutura, contrariar um ADR, desenhar um sistema novo ou revisar uma
-  arquitetura. Não use para checar conformidade com decisões já aceitas
-  (architecture-guard).
+  arquitetura. Não use para checar conformidade com decisões já aceitas.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -31,7 +30,7 @@ Chegar a uma decisão contextual, justificada por requisitos e evidências, nunc
 
 | Entrada | Se ausente |
 | --- | --- |
-| Mapa técnico do projeto | Skill `project-discovery`; a tecnologia já usada é sempre uma alternativa |
+| Mapa técnico do projeto | Leia build, módulos, configuração e ADRs existentes; a tecnologia já usada é sempre uma alternativa |
 | Requisitos e metas não funcionais (latência, throughput, volume, disponibilidade) | Pergunte; sem resposta, marque cada número como hipótese |
 | ADRs vigentes e seu template | Use `templates/adr.md` e numeração sequencial `ADR-NNNN` |
 | Restrições (time, plataforma, licença, custo, operação) | Registre como não informadas |
@@ -43,7 +42,7 @@ Chegar a uma decisão contextual, justificada por requisitos e evidências, nunc
 3. **Alternativas:** no mínimo "manter como está" e duas opções viáveis. Descarte o inviável com motivo.
 4. **Avaliação:** cada alternativa contra cada critério, com evidência (documentação oficial com data da consulta, medição, PoC, histórico do projeto). Sem evidência, marque como **hipótese**.
 5. **Reversibilidade:** decisão barata de desfazer admite experimento; decisão cara ou irreversível exige evidência mais forte e aprovação explícita.
-6. **Evidência adicional:** se a decisão depende de desempenho ou de comportamento não documentado, proponha PoC ou benchmark com protocolo (pergunta, ambiente, carga, critério de aceite definido antes) via Skill `performance-optimization`.
+6. **Evidência adicional:** se a decisão depende de desempenho ou de comportamento não documentado, proponha PoC ou benchmark com protocolo (pergunta, ambiente, carga, critério de aceite definido antes); meça no ambiente e volume representativos e compare com o mesmo protocolo para cada alternativa.
 7. **Recomendação:** alternativa recomendada, riscos residuais, condições para revisitar e regras automatizadas que mudariam (por exemplo, uma regra de arquitetura que só entra depois do ADR aceito).
 8. **Registro:** com autorização, redija o ADR com status **Proposta** (template do projeto ou `templates/adr.md`) e peça a aprovação.
 

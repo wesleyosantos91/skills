@@ -1,6 +1,6 @@
 # Contrato de telemetria de negócio
 
-Padrão extraído de um projeto real de propostas com Outbox, Inbox, Kafka e OpenTelemetry (`insurance-business-observability`, ADR-0012). Adapte nomes ao domínio.
+Padrão para fluxos com Outbox, Inbox, mensageria e OpenTelemetry. Adapte nomes ao domínio. Referência oficial: W3C Trace Context (https://www.w3.org/TR/trace-context/), convenções semânticas do OpenTelemetry (https://opentelemetry.io/docs/specs/semconv/).
 
 ## Princípios
 
