@@ -1,0 +1,24 @@
+{
+  "project": "<nome do projeto>",
+  "backend": "<datadog | grafana | outro>",
+  "site": "<endereço do backend, sem credenciais>",
+  "environment": "<env>",
+  "validated_on": "<AAAA-MM-DD da última leitura de volta>",
+  "resources": [
+    {
+      "type": "<dashboard | monitor | alert_rule | log_pipeline>",
+      "file": "<caminho do arquivo de definição>",
+      "id": "<ID retornado pelo backend; vazio se não criado>",
+      "url": "<URL lida de volta; vazio se não criado>",
+      "status": "<created | updated | draft | not_applied>",
+      "read_back_on": "<AAAA-MM-DD>",
+      "notes": "<pendências, por exemplo publicação manual>"
+    }
+  ],
+  "queries": {
+    "with_data": 0,
+    "without_data": 0,
+    "not_executed": 0
+  },
+  "pending": []
+}
