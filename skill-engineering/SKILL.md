@@ -58,7 +58,7 @@ python scripts/validate_structure.py <caminho> --format json
 2. Defina `name` em inglês, kebab-case, igual ao diretório. Skill específica de uma stack leva o prefixo da stack no nome (`java-quality-gates`, `python-testing`) e diz isso no início da description ("Exclusiva para projetos Java"); Skill de processo sem stack não leva prefixo e começa a description com "Independente de stack". Escreva a `description` em pt-BR com: o que faz, **quando usar** (gatilhos concretos, em termos que o usuário diria) e **quando não usar**. Mire em até ~400 caracteres.
 3. Parta de `templates/skill-template.md`. Inclua só as seções que a Skill precisa (uma Skill simples pode ter apenas objetivo, procedimento e saída).
 4. Mova para fora do corpo: conhecimento extenso → `references/` (indicando no `SKILL.md` **quando** carregar cada arquivo); modelos → `templates/`; operações repetitivas e determinísticas → `scripts/`. Não crie componente vazio nem só para subir maturidade.
-5. Referencie outras Skills pelo **nome**, nunca por caminho. Dependência de arquivos do projeto do usuário deve ser declarada como entrada opcional, nunca como link relativo para fora da pasta.
+5. Torne a Skill **autossuficiente**: nada de depender ou delegar a outras Skills, nem de citar repositórios do autor; escreva dentro dela o que for necessário. Links externos só para documentação oficial das ferramentas. Arquivos do projeto do usuário entram como entrada opcional, nunca como link relativo para fora da pasta.
 6. Rode o validador até não restar erro. Proponha cenários de avaliação (ver `references/maturity-and-score.md`, seção Evals) para a estrutura externa de evals, nunca dentro da Skill.
 
 ### 3. Modo `assess`

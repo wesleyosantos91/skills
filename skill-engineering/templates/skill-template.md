@@ -2,7 +2,7 @@
 name: skill-name
 description: >-
   <O que a Skill faz, em uma frase>. Use quando <gatilhos concretos, nas palavras
-  que o usuário usaria>. Não use para <casos parecidos que pertencem a outra Skill>.
+  que o usuário usaria>. Não use para <casos parecidos fora do escopo>.
 metadata:
   version: "0.1.0"
   author: "wesleyosantos91"
@@ -26,7 +26,7 @@ Fluxo de execução e Contrato de saída. Remova este comentário e as seções 
 
 ## Quando não utilizar
 
-- <Caso parecido> → use a Skill `<outra-skill>`.
+- <Caso parecido que fica fora do escopo, descrito pelo assunto>.
 
 ## Contrato de entrada
 

@@ -75,11 +75,13 @@ Campos como `when_to_use`, `disable-model-invocation`, `user-invocable`, `contex
 
 ## Dependências externas
 
-Uma Skill precisa funcionar copiada sozinha para outro lugar.
+Uma Skill é **autossuficiente**: funciona copiada sozinha para outro lugar, sem nenhuma outra Skill instalada e sem acesso a repositórios do autor.
 
-- Outra Skill: cite pelo **nome** ("aplique a Skill `security-review`"), nunca por caminho.
-- Arquivo do projeto do usuário (por exemplo, `AGENTS.md` ou uma DoD): declare como entrada opcional, com comportamento definido quando ausente.
-- Conhecimento estável hoje em `docs/` de um repositório: copie para `references/` da Skill dona e mantenha uma única fonte.
+- **Outras Skills:** não dependa nem delegue a elas. O que a Skill precisa saber está no próprio `SKILL.md`, em `references/`, `templates/` ou `scripts/`. A description pode delimitar o que fica de fora ("Não use para medir desempenho") sem nomear outra Skill.
+- **Repositórios do autor ou de terceiros:** não cite como fonte nem como exemplo a consultar; o padrão útil é escrito na própria Skill.
+- **Links externos:** só para documentação oficial da ferramenta, especificação ou norma (por exemplo, docs.spring.io, postgresql.org, RFCs).
+- **Arquivos do projeto do usuário** (por exemplo, `AGENTS.md` ou uma DoD): entrada opcional, com comportamento definido quando ausente.
+- **Conhecimento hoje em `docs/` de um repositório:** copie para `references/` da Skill.
 
 ## Códigos do validador
 
@@ -91,8 +93,9 @@ Uma Skill precisa funcionar copiada sozinha para outro lugar.
 | `STRUCT-COHERENCE` | alerta | 1 | Conferir se o arquivo está no diretório da sua responsabilidade |
 | `FM-*` | erro | 1 | Corrigir o frontmatter conforme a tabela acima |
 | `FM-UNKNOWN-KEY`, `PORT-*` | alerta | 1 | Remover o campo ou restringir o pacote ao Claude Code |
-| `REF-ESCAPE`, `REF-ABSOLUTE`, `REF-BROKEN` | erro | 1 | Internalizar o conteúdo, citar a Skill pelo nome ou corrigir o caminho |
+| `REF-ESCAPE`, `REF-ABSOLUTE`, `REF-BROKEN` | erro | 1 | Internalizar o conteúdo ou corrigir o caminho |
 | `REF-PROJECT-DEPENDENCY`, `REF-PLACEHOLDER` | alerta | 1 | Script do projeto citado sem declaração como entrada, ou link com destino placeholder: declarar ou corrigir |
+| `DEP-SKILL-REF` | erro | 1 | Texto que delega a outra Skill: internalizar o conhecimento necessário |
 | `REF-ESCAPE-MENTION` | alerta | 1 | Caminho relativo para fora da pasta citado em código inline: confirmar se é dependência real ou só um exemplo |
 | `LANG-PATH`, `LANG-ENCODING` | erro | 2 | Renomear para inglês ASCII; salvar em UTF-8 |
 | `LANG-NAME`, `LANG-DESC` | alerta | 2 | Heurística: confirmar e corrigir o idioma |

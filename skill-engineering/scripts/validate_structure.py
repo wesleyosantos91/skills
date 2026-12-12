@@ -289,6 +289,9 @@ def check_frontmatter(res, skill_dir, text, desc_warn):
     return fm, body_start
 
 
+SKILL_REF_RE = re.compile(r"\bSkills?\s+`([a-z0-9]+(?:-[a-z0-9]+)*)`")
+
+
 def check_references(res, skill_dir):
     for rel in res.tree:
         if not rel.endswith(".md"):
@@ -303,7 +306,12 @@ def check_references(res, skill_dir):
             continue
         if "�" in text:
             res.add("LANG-ENCODING", "warning", 2, "arquivo contém caractere de substituição U+FFFD (encoding corrompido)", rel)
+        own_name = os.path.basename(os.path.normpath(skill_dir))
         for no, line in prose_lines(text):
+            for other in SKILL_REF_RE.findall(line):
+                if other != own_name:
+                    res.add("DEP-SKILL-REF", "error", 1,
+                            f"depende de outra Skill ({other}); a Skill deve ser autossuficiente", rel, no)
             for target in LINK_RE.findall(line):
                 if re.match(r"^[A-Za-z][A-Za-z0-9+.-]*:", target) and not re.match(r"^[A-Za-z]:[\\/]", target):
                     continue  # URL (http:, mailto: ...)
