@@ -1,0 +1,68 @@
+# Idempotência HTTP com PostgreSQL
+
+Baseado em `wos-lab-transactional-outbox-inbox-pattern-with-idempotency` (`V1__create_tb_idempotency.sql`) e `insurance-business-observability` (`docs/idempotency-testing.md`).
+
+## Tabela
+
+```sql
+CREATE TABLE idempotency_record (
+    id              UUID PRIMARY KEY,
+    client_id       VARCHAR(100) NOT NULL,
+    operation       VARCHAR(100) NOT NULL,             -- ex.: 'POST:/v1/payments'
+    key_hash        CHAR(64) NOT NULL,                 -- SHA-256 da Idempotency-Key
+    request_hash    CHAR(64) NOT NULL,                 -- SHA-256 do payload canônico
+    status          VARCHAR(20) NOT NULL DEFAULT 'PROCESSING',
+    resource_id     UUID,
+    http_status     SMALLINT,
+    response_body   JSONB,
+    created_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    updated_at      TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    expires_at      TIMESTAMPTZ NOT NULL,
+    CONSTRAINT uk_idempotency UNIQUE (client_id, operation, key_hash),
+    CONSTRAINT ck_idempotency_status CHECK (status IN ('PROCESSING', 'COMPLETED', 'FAILED')),
+    CONSTRAINT ck_idempotency_completed CHECK (
+        status <> 'COMPLETED' OR (http_status IS NOT NULL AND response_body IS NOT NULL))
+);
+CREATE INDEX idx_idempotency_expires_at ON idempotency_record (expires_at);
+```
+
+## Reserva
+
+```sql
+INSERT INTO idempotency_record (id, client_id, operation, key_hash, request_hash, expires_at)
+VALUES (:id, :clientId, :operation, :keyHash, :requestHash, CURRENT_TIMESTAMP + :ttl)
+ON CONFLICT (client_id, operation, key_hash) DO NOTHING;
+```
+
+- 1 linha: dono da chave; processe.
+- 0 linhas: `SELECT` do registro existente (READ COMMITTED) e decida: hash diferente → 409; `COMPLETED` → replay; `PROCESSING` → espera limitada (poll com intervalo curto) e depois 409 ou 503 com `Retry-After`; `FAILED` → regra do projeto (reprocessar ou repetir o erro).
+
+Dentro de uma transação maior, a violação de unicidade aborta a transação no PostgreSQL. Use `ON CONFLICT DO NOTHING` ou um `SAVEPOINT` antes do insert.
+
+## Conclusão
+
+Na mesma transação do efeito de negócio:
+
+```sql
+UPDATE idempotency_record
+SET status = 'COMPLETED', resource_id = :resourceId, http_status = :status,
+    response_body = :body, updated_at = CURRENT_TIMESTAMP
+WHERE id = :id AND status = 'PROCESSING';
+```
+
+Se o efeito precisa de confirmação externa (por exemplo, publicação no broker antes de responder 202), grave a intenção durável (Outbox) e responda 504 em caso de timeout; o retry com a mesma chave reencontra a mesma intenção.
+
+## Testes
+
+| # | Cenário | Esperado |
+| --- | --- | --- |
+| 1 | Mesma chave e mesmo payload, duas vezes | Mesma resposta, um recurso |
+| 2 | Mesma chave e payload diferente | 409, nenhum recurso novo |
+| 3 | N requisições concorrentes com a mesma chave em duas réplicas | Um recurso; as demais recebem replay ou resposta de "em processamento" |
+| 4 | Restart das instâncias entre as tentativas | Replay com os mesmos IDs (decisão vem do banco) |
+| 5 | Falha transitória durante o processamento | Chave não fica presa; retry posterior conclui |
+| 6 | Chave ausente ou inválida | 400 sem persistência |
+| 7 | Mesma chave em operações diferentes | Tratadas como independentes |
+| 8 | Registro expirado | Comportamento documentado (nova criação permitida) |
+
+Use banco real (Testcontainers) nos cenários 3 a 5.
