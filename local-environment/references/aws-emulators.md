@@ -9,11 +9,13 @@ Documentação oficial: LocalStack (https://docs.localstack.cloud/), Floci (http
 | Projeto já usa um emulador | Preserve |
 | Serviços necessários | Confira se o emulador cobre cada serviço e cada operação usada |
 | Licença e autenticação | Verifique se a imagem exige conta ou token e se isso é aceitável na CI |
-| Testes automatizados | Testcontainers tem módulo para LocalStack (`org.testcontainers:localstack`) |
+| Testes automatizados | Testcontainers tem módulo para LocalStack (`org.testcontainers:testcontainers-localstack` no 2.x; `org.testcontainers:localstack` no 1.x) |
 
 Escolha **um** emulador por projeto; misturar emuladores diferentes gera comportamentos divergentes.
 
 ## Compose (LocalStack)
+
+Desde 23/03/2026 o LocalStack distribui uma imagem única que **exige token de autenticação** (`LOCALSTACK_AUTH_TOKEN`, obtido com uma conta, inclusive no plano gratuito); a antiga imagem Community sem conta deixou de receber versões novas. Na CI, o token vem de segredo; sem conta aceitável, use outro emulador.
 
 ```yaml
 services:
@@ -23,6 +25,7 @@ services:
       - "127.0.0.1:4566:4566"
     environment:
       SERVICES: sqs,sns,s3,dynamodb
+      LOCALSTACK_AUTH_TOKEN: ${LOCALSTACK_AUTH_TOKEN:?defina no .env}
     volumes:
       - ./infra/local/aws-init:/etc/localstack/init/ready.d:ro
     healthcheck:
@@ -35,14 +38,16 @@ Scripts em `/etc/localstack/init/ready.d` rodam quando o emulador está pronto (
 
 ## Compose (Floci)
 
+Projeto open source recente, sem exigência de conta; confirme imagem, caminho de health e modos de armazenamento no README oficial (https://github.com/floci-io/floci).
+
 ```yaml
 services:
   floci:
-    image: hectorvent/floci:<versão fixa>
+    image: floci/floci:<versão fixa>
     ports:
       - "127.0.0.1:4566:4566"
     environment:
-      FLOCI_STORAGE_MODE: memory     # sem persistência; use hybrid para manter dados no desenvolvimento
+      FLOCI_STORAGE_MODE: memory     # sem persistência; persistent, hybrid ou wal mantêm dados
       FLOCI_DEFAULT_REGION: us-east-1
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:4566/_floci/health"]

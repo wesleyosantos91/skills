@@ -1,9 +1,11 @@
 # Imagens Go, Python e Node
 
+Versões dos exemplos conferidas em 12/2026 (Go 1.27, Python 3.14, Node 24 LTS, uv 0.13, distroless Debian 13). Use a versão do projeto e confira o suporte em https://go.dev/doc/devel/release, https://devguide.python.org/versions/ e https://nodejs.org/en/about/previous-releases.
+
 ## Go (binário estático)
 
 ```dockerfile
-FROM golang:1.24-alpine AS build
+FROM golang:1.27-alpine AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN --mount=type=cache,target=/go/pkg/mod go mod download
@@ -11,7 +13,7 @@ COPY . .
 RUN --mount=type=cache,target=/go/pkg/mod --mount=type=cache,target=/root/.cache/go-build \
     CGO_ENABLED=0 go build -trimpath -ldflags="-s -w" -o /out/server ./cmd/server
 
-FROM gcr.io/distroless/static-debian12:nonroot
+FROM gcr.io/distroless/static-debian13:nonroot
 COPY --from=build /out/server /server
 EXPOSE 8080
 ENTRYPOINT ["/server"]
@@ -22,15 +24,15 @@ ENTRYPOINT ["/server"]
 ## Python
 
 ```dockerfile
-FROM python:3.13-slim AS build
+FROM python:3.14-slim AS build
 WORKDIR /app
-COPY --from=ghcr.io/astral-sh/uv:0.8 /uv /usr/local/bin/uv
+COPY --from=ghcr.io/astral-sh/uv:0.13 /uv /usr/local/bin/uv
 COPY pyproject.toml uv.lock ./
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev --no-install-project
 COPY src ./src
 RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen --no-dev
 
-FROM python:3.13-slim
+FROM python:3.14-slim
 WORKDIR /app
 RUN useradd --uid 10001 --no-create-home app
 COPY --from=build --chown=10001:10001 /app /app
@@ -45,14 +47,14 @@ O virtualenv aponta para o interpretador da imagem de build: use a **mesma** ima
 ## Node
 
 ```dockerfile
-FROM node:22-alpine AS build
+FROM node:24-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 COPY . .
 RUN npm run build && npm prune --omit=dev
 
-FROM node:22-alpine
+FROM node:24-alpine
 WORKDIR /app
 ENV NODE_ENV=production
 COPY --from=build --chown=node:node /app/dist ./dist

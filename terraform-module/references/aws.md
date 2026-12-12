@@ -6,13 +6,13 @@ Documentação oficial: provider AWS (https://registry.terraform.io/providers/ha
 
 ```hcl
 terraform {
-  required_version = ">= 1.10"
+  required_version = ">= 1.11"
   backend "s3" {
     bucket       = "acme-terraform-state"
     key          = "orders/prod/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true
-    use_lockfile = true   # lock no próprio S3 (Terraform 1.10+); dispensa tabela DynamoDB
+    use_lockfile = true   # lock no próprio S3 (GA no Terraform 1.11); dispensa tabela DynamoDB
   }
   required_providers {
     aws = { source = "hashicorp/aws", version = "~> 6.0" }

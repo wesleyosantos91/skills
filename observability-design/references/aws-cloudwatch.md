@@ -37,6 +37,6 @@ Cada alarme com `alarm_description` apontando o runbook, `ok_actions` e `treat_m
 
 ## Tracing
 
-Prefira OpenTelemetry (AWS Distro for OpenTelemetry) a SDKs proprietários: mantém a instrumentação portável e exporta para X-Ray ou outro backend. Em Lambda, use a layer do ADOT ou o tracing ativo da função.
+Use OpenTelemetry (AWS Distro for OpenTelemetry ou o SDK do OpenTelemetry): os SDKs e o daemon do X-Ray entraram em modo de manutenção em 25/02/2026, com fim de suporte em 25/02/2027 (https://docs.aws.amazon.com/xray/latest/devguide/xray-sdk-migration.html). O OpenTelemetry mantém a instrumentação portável e exporta para X-Ray ou outro backend. Em Lambda, use a layer do ADOT ou o tracing ativo da função.
 
 Confirme nomes de métricas, estatísticas e limites na documentação da AWS da data da consulta.
