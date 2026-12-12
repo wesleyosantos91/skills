@@ -4,7 +4,7 @@ Cobertura diz o que foi executado; mutation testing diz se os testes **detectari
 
 ## Meta
 
-Use a meta do projeto. Sem meta declarada, proponha mutation score mínimo de 90% e registre como proposta. Nos repositórios de origem havia metas divergentes (90%, 80% e 70%); a decisão de qual vale é do responsável pelo projeto.
+Use a meta do projeto. Sem meta declarada, proponha mutation score mínimo de 90% e registre como proposta. A decisão da meta é do responsável técnico, registrada; nunca a reduza para aprovar uma mudança.
 
 ## Triagem de mutantes sobreviventes
 

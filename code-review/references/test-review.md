@@ -14,7 +14,7 @@
 
 | Stack | Unidade | Integração | Mutação | Arquitetura |
 | --- | --- | --- | --- | --- |
-| Java | JUnit 5 | Testcontainers | PIT | ArchUnit |
+| Java | JUnit (Jupiter 5 ou 6) | Testcontainers | PIT | ArchUnit |
 | Python | pytest | pytest + Testcontainers | mutmut | import-linter |
 | Go | `testing` (com `-race`) | Testcontainers for Go | — | — |
 | Frontend | Jest / Vitest | Testing Library | Stryker | — |

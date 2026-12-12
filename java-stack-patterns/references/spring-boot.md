@@ -72,8 +72,12 @@ O Spring Boot configura um `ThreadPoolTaskExecutor` (ou Virtual Threads com `spr
 
 ## Observabilidade
 
-Actuator com health de liveness e readiness separados (`management.endpoint.health.probes.enabled=true`), Micrometer para métricas e tracing via Micrometer Tracing ou agente OpenTelemetry.
+Actuator com health de liveness e readiness separados (grupos de probes ativos por padrão no Spring Boot 4; no 3.x, `management.endpoint.health.probes.enabled=true` fora do Kubernetes), Micrometer para métricas e tracing via Micrometer Tracing ou agente OpenTelemetry.
 
 ## Testes
 
-`@WebMvcTest`, `@DataJdbcTest` / `@DataJpaTest` com Testcontainers e `@ServiceConnection`, `@SpringBootTest` só quando necessário; reutilize configuração para aproveitar o cache de contexto.
+`@WebMvcTest`, `@DataJdbcTest` / `@DataJpaTest` com Testcontainers e `@ServiceConnection`, `@SpringBootTest` só quando necessário; reutilize configuração para aproveitar o cache de contexto. Dublês com `@MockitoBean` (o `@MockBean` foi removido no Spring Boot 4).
+
+## Spring Boot 4
+
+Auto-configuração modular: tecnologias como Flyway exigem o starter próprio (`spring-boot-starter-flyway`), e os testes usam starters `-test` por tecnologia. Jackson 3 substitui o Jackson 2. Confira o guia de migração (https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide) e os prazos de suporte de cada linha em https://spring.io/projects/spring-boot#support.

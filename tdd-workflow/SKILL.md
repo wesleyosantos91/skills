@@ -1,7 +1,7 @@
 ---
 name: tdd-workflow
 description: >-
-  Independente de stack; referência de convenções para Java (JUnit 5, Surefire,
+  Independente de stack; referência de convenções para Java (JUnit, Surefire,
   Failsafe, Testcontainers). Conduz o ciclo Red, Green e Refactor com evidência de
   cada fase, escolhe o nível de teste de cada comportamento e gera testes a partir
   de critérios de aceite. Use ao implementar regra de negócio, critério BDD,

@@ -39,4 +39,4 @@ Documentação oficial: Jakarta EE (https://jakarta.ee/specifications/), MicroPr
 
 ## Testes
 
-Arquillian ou o modo de teste do servidor (por exemplo, MicroShed/Testcontainers com a imagem do servidor) para integração; regra de negócio em testes unitários sem contêiner.
+Arquillian ou o modo de teste do servidor (por exemplo, Testcontainers com a imagem do servidor) para integração; regra de negócio em testes unitários sem contêiner.

@@ -56,7 +56,7 @@ Plano (inventário, saltos, incompatibilidades com fonte, testes, rollback, risc
 
 ## Exemplo
 
-> Spring Boot 3.3.x → 3.5.x por fim de suporte. Passo 1: última 3.3.x; passo 2: 3.5.x. Notas de versão apontam propriedades renomeadas no Actuator. Testes: suítes existentes e teste do endpoint de health. Rollback: revert por passo. Java preservado (upgrade de Java é outra decisão).
+> Spring Boot 3.5.x → 4.0.x por fim do suporte OSS da linha 3.5 (30/06/2026). Passo 1: última 3.5.x sem avisos de depreciação; passo 2: 4.0.x; passo 3: linha 4.x com suporte OSS vigente (confira em https://spring.io/projects/spring-boot#support). O guia de migração aponta starters modulares (por exemplo, Flyway), Jackson 3 e a remoção de `@MockBean`. Testes: suítes existentes e teste do endpoint de health. Rollback: revert por passo. Java preservado (upgrade de Java é outra decisão).
 
 ## Referências
 

@@ -2,7 +2,9 @@
 
 Documentação oficial: https://www.archunit.org/userguide/html/000_Index.html
 
-## Exemplo (JUnit 5)
+## Exemplo (JUnit 5 ou 6)
+
+Dependência: `com.tngtech.archunit:archunit-junit5` (JUnit 5) ou `archunit-junit6` (JUnit 6, a partir do ArchUnit 1.5).
 
 ```java
 @AnalyzeClasses(packages = "com.example.app", importOptions = ImportOption.DoNotIncludeTests.class)

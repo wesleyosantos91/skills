@@ -5,7 +5,7 @@
   __BASE_PACKAGE__ pelo pacote base. Valide com: ./mvnw -q -DskipTests verify
 
   Metas: use as do projeto. Os valores 0.90 / 90 abaixo são o padrão proposto
-  pela Skill java-quality-gates quando o projeto não declara metas.
+  quando o projeto não declara metas.
 
   Arquivos de apoio desta Skill: checkstyle-java25.xml, checkstyle-suppressions.xml,
   eclipse-java-formatter.xml (copie para config/ do projeto).
@@ -13,8 +13,8 @@
 <plugins>
 
   <!-- Spotless: formatação determinística.
-       Eclipse JDT não depende de internals do javac; o kit original registrou falha
-       do google-java-format com JDK 25 (reavalie a cada versão). -->
+       Eclipse JDT não depende de APIs internas do javac (google-java-format depende;
+       confira o suporte dele à versão do JDK antes de adotá-lo). -->
   <plugin>
     <groupId>com.diffplug.spotless</groupId>
     <artifactId>spotless-maven-plugin</artifactId>
@@ -24,7 +24,11 @@
         <eclipse>
           <file>${project.basedir}/config/spotless/eclipse-java-formatter.xml</file>
         </eclipse>
-        <removeUnusedImports/>
+        <!-- O engine padrão do removeUnusedImports é o google-java-format;
+             o cleanthat não depende do javac. -->
+        <removeUnusedImports>
+          <engine>cleanthat-javaparser-unnecessaryimport</engine>
+        </removeUnusedImports>
         <trimTrailingWhitespace/>
         <endWithNewline/>
         <importOrder/>
@@ -40,6 +44,16 @@
     <groupId>org.apache.maven.plugins</groupId>
     <artifactId>maven-checkstyle-plugin</artifactId>
     <version>__VERSION__</version>
+    <dependencies>
+      <!-- O plugin traz um Checkstyle antigo (9.3 no plugin 3.6.0), que não entende
+           sintaxe recente do Java (records, pattern matching, switch exaustivo).
+           Fixe uma versão atual do Checkstyle compatível com o JDK do build. -->
+      <dependency>
+        <groupId>com.puppycrawl.tools</groupId>
+        <artifactId>checkstyle</artifactId>
+        <version>__VERSION__</version>
+      </dependency>
+    </dependencies>
     <configuration>
       <configLocation>config/checkstyle/checkstyle-java25.xml</configLocation>
       <suppressionsLocation>config/checkstyle/checkstyle-suppressions.xml</suppressionsLocation>
@@ -101,6 +115,11 @@
       <excludedClasses>
         <param>**.*Application</param>
       </excludedClasses>
+      <!-- PIT não distingue testes de integração: sem este filtro, *IT que
+           casarem com targetTests também rodam. O filtro casa nomes de classe. -->
+      <excludedTestClasses>
+        <param>**.*IT</param>
+      </excludedTestClasses>
     </configuration>
   </plugin>
 
@@ -108,6 +127,7 @@
 
 <!--
   Dependência de teste para regras de arquitetura (scope test):
-  com.tngtech.archunit:archunit-junit5:__VERSION__
+  com.tngtech.archunit:archunit-junit5:__VERSION__  (JUnit 5)
+  com.tngtech.archunit:archunit-junit6:__VERSION__  (JUnit 6, ArchUnit 1.5+)
   Teste inicial: ArchitectureTest.java (template desta Skill).
 -->

@@ -29,6 +29,8 @@ Documentação oficial: requisitos de sistema e notas de versão do Spring Boot 
 - Toolchains: o JDK que compila pode diferir do JDK no PATH; registre o efetivo.
 - `spring-boot-properties-migrator` (dependência temporária de runtime) reporta propriedades renomeadas na inicialização; remova depois.
 - Spring Boot 2 → 3: `javax.*` → `jakarta.*`; Spring Security 6 muda a configuração; siga o guia de migração oficial.
+- Spring Boot 3 → 4: auto-configuração modular (tecnologias como Flyway exigem o starter próprio, `spring-boot-starter-flyway`), Jackson 3, `@MockBean`/`@SpyBean` removidos em favor de `@MockitoBean`/`@MockitoSpyBean`; siga o guia de migração do 4.0 (https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide).
+- Testcontainers 2: artefatos com prefixo `testcontainers-` (`org.testcontainers:testcontainers-postgresql`) e fim do suporte a JUnit 4.
 - OpenRewrite automatiza receitas de migração (Spring Boot, JUnit, Jakarta): revise o diff gerado como qualquer outro código.
 - Virtual Threads e outras capacidades novas da plataforma são decisões separadas, não efeito automático do upgrade.
 

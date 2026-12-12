@@ -3,7 +3,8 @@
 ## Interpretação
 
 - **JaCoCo sem `.exec`:** os testes não rodaram com o agente na mesma execução. Rode `verify`, não só `report`.
-- **PIT `NO_COVERAGE`:** código não exercitado pelos testes unitários. O PIT, por padrão, não executa testes de integração (`*IT`).
+- **PIT `NO_COVERAGE`:** código não exercitado pelos testes que o PIT executou. O PIT não distingue testes de integração: roda todo teste que casar com `targetTests`. Para tirá-los, use `excludedTestClasses` com padrão de nome de classe (`**.*IT`), não de caminho de arquivo.
+- **Checkstyle falha ao analisar sintaxe nova** (records, pattern matching): o `maven-checkstyle-plugin` traz uma versão antiga do Checkstyle; declare `com.puppycrawl.tools:checkstyle` atual como dependência do plugin (https://maven.apache.org/plugins/maven-checkstyle-plugin/examples/upgrading-checkstyle.html).
 - **ArchUnit com `allowEmptyShould(true)`:** sem classes elegíveis, a regra passa vazia. Relate como N/A ("8 regras, 3 N/A"), nunca como aprovação.
 - **ArchUnit sem nenhuma regra aplicável executada:** trate como SKIP e investigue.
 - **Checkstyle em código gerado:** suprima por caminho (`generated/`, `target/`), não por regra global.
@@ -16,7 +17,11 @@
 
 ## Formatação com JDK recente
 
-O kit de origem registrou que `google-java-format` e Palantir quebravam no JDK 25 por depender de internals do javac, e adotou o formatter Eclipse JDT (`templates/eclipse-java-formatter.xml`). Reavalie a cada versão do formatter. Escolha um formatter e mantenha-o: misturar gera ruído de diff.
+`google-java-format` e `palantir-java-format` usam APIs internas do javac e podem quebrar numa versão nova do JDK; confirme o suporte na página de releases de cada um antes de adotá-los. O formatter Eclipse JDT (`templates/eclipse-java-formatter.xml`) não depende do javac. No Spotless, o `removeUnusedImports` usa o google-java-format por padrão: troque o engine para `cleanthat-javaparser-unnecessaryimport` (https://github.com/diffplug/spotless/tree/main/plugin-maven).
+
+## JUnit 6
+
+JUnit 6 foi lançado em 2025. ArchUnit tem módulo próprio (`archunit-junit6`, a partir da 1.5). Para o PIT, confirme na página do `pitest-junit5-plugin` o suporte à versão do JUnit do projeto antes de declarar o gate compatível.
 
 ## Manutenção
 
