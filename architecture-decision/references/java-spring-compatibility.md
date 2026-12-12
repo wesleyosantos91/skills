@@ -8,7 +8,7 @@ Os valores abaixo são um ponto de partida para a conversa, **não** a fonte da 
 |---|---|
 | Projeto novo | Java 25 (LTS) como baseline |
 | Projeto existente com Java 25 | Preservar |
-| Projeto existente com Java 17 ou 21 (LTS) | Preservar; avaliar migração com `dependency-upgrade`, só com aprovação |
+| Projeto existente com Java 17 ou 21 (LTS) | Preservar; avaliar a migração por um plano de upgrade, só com aprovação |
 | Projeto com Java não LTS | Identificar o risco (suporte curto) e recomendar avaliação; não alterar |
 | Upgrade de Java ou de Spring Boot | Sempre com aprovação explícita, plano e testes de regressão |
 
