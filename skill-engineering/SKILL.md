@@ -1,7 +1,7 @@
 ---
 name: skill-engineering
 description: >-
-  Cria, avalia, refatora e prepara para empacotamento Agent Skills (SKILL.md),
+  Independente de stack. Cria, avalia, refatora e prepara para empacotamento Agent Skills (SKILL.md),
   aplicando o contrato estrutural por allowlist, o padrão de idiomas, a maturidade
   L1–L5, o Quality Score e os Quality Gates. Use ao criar uma Skill, revisar ou
   auditar Skills existentes, consolidar Skills duplicadas, ajustar description ou
@@ -55,7 +55,7 @@ python scripts/validate_structure.py <caminho> --format json
 ### 2. Modo `create`
 
 1. Confirme que a responsabilidade é nova: procure Skills existentes com o mesmo gatilho. Se houver sobreposição, evolua a existente (modo `refactor`) ou crie uma referência nela.
-2. Defina `name` em inglês, kebab-case, igual ao diretório. Escreva a `description` em pt-BR com: o que faz, **quando usar** (gatilhos concretos, em termos que o usuário diria) e **quando não usar**. Mire em até ~400 caracteres.
+2. Defina `name` em inglês, kebab-case, igual ao diretório. Skill específica de uma stack leva o prefixo da stack no nome (`java-quality-gates`, `python-testing`) e diz isso no início da description ("Exclusiva para projetos Java"); Skill de processo sem stack não leva prefixo e começa a description com "Independente de stack". Escreva a `description` em pt-BR com: o que faz, **quando usar** (gatilhos concretos, em termos que o usuário diria) e **quando não usar**. Mire em até ~400 caracteres.
 3. Parta de `templates/skill-template.md`. Inclua só as seções que a Skill precisa (uma Skill simples pode ter apenas objetivo, procedimento e saída).
 4. Mova para fora do corpo: conhecimento extenso → `references/` (indicando no `SKILL.md` **quando** carregar cada arquivo); modelos → `templates/`; operações repetitivas e determinísticas → `scripts/`. Não crie componente vazio nem só para subir maturidade.
 5. Referencie outras Skills pelo **nome**, nunca por caminho. Dependência de arquivos do projeto do usuário deve ser declarada como entrada opcional, nunca como link relativo para fora da pasta.

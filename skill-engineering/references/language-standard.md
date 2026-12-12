@@ -23,6 +23,14 @@ Pull Request, Code Review, Clean Architecture, Domain-Driven Design, Event-Drive
 - Não presuma que um idioma economiza tokens sem medir.
 - Valide o acionamento com pedidos em português e em inglês.
 
+## Nomes que revelam a especialização
+
+- Skill específica de uma stack: prefixo da stack (`java-quality-gates`, `java-spring-patterns`, `go-testing`), e a description começa por "Exclusiva para projetos <stack>".
+- Skill de processo, válida para qualquer stack: sem prefixo (`code-review`, `git-delivery`), e a description começa por "Independente de stack".
+- Skill de processo com referências de uma stack: sem prefixo, e a description diz quais stacks as referências cobrem.
+- Arquivo de `references/` específico de stack ou plataforma também leva o prefixo (`java-spring-persistence.md`, `aws-cloudwatch.md`), e a tabela de referências do SKILL.md diz quando carregá-lo.
+- Termo de uma stack dentro de Skill independente aparece rotulado ("em Java/Spring: Actuator").
+
 ## Sinais de não conformidade
 
 - `name` com palavra em português (`analise-de-codigo` → `code-analysis`; `prd-produto` → `product-requirements`).
