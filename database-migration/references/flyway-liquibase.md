@@ -27,3 +27,12 @@ Documentação oficial: Flyway (https://documentation.red-gate.com/flyway), Liqu
 
 - Testcontainers com a mesma imagem e versão de produção.
 - Teste de migração a partir da última versão de produção com dados representativos, não só do banco vazio.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Comandos, configuração e script config files do Flyway | https://documentation.red-gate.com/flyway |
+| Changesets, preconditions e rollback do Liquibase | https://docs.liquibase.com/ |
+| Integração com Spring Boot (propriedades `spring.flyway.*`, `spring.liquibase.*`) | https://docs.spring.io/spring-boot/how-to/data-initialization.html |
+| Banco real em teste | https://java.testcontainers.org/ |

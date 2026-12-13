@@ -32,3 +32,11 @@ Para cada mutante `SURVIVED`:
 
 | Classe:linha | Mutador | Estado | Teste proposto ou justificativa |
 | --- | --- | --- | --- |
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Mutadores, estados (`SURVIVED`, `NO_COVERAGE`, `TIMED_OUT`) e opções | https://pitest.org/quickstart/mutators/ e https://pitest.org/quickstart/maven/ |
+| Plugin JUnit 5/6 | https://github.com/pitest/pitest-junit5-plugin |
+| Contadores do JaCoCo (linha × branch) | https://www.jacoco.org/jacoco/trunk/doc/counters.html |

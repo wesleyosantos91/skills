@@ -60,3 +60,11 @@ SmallRye Health (`@Liveness`, `@Readiness`), Micrometer e OpenTelemetry pelas ex
 ## Testes
 
 `@QuarkusTest` com Dev Services (contêineres automáticos para banco e broker em teste), `@QuarkusIntegrationTest` contra o artefato empacotado (inclusive nativo).
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Guias por extensão | https://quarkus.io/guides/ |
+| Referência de configuração | https://quarkus.io/guides/all-config |
+| Guias de migração por versão | https://github.com/quarkusio/quarkus/wiki/Migration-Guides |

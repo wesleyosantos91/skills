@@ -69,3 +69,13 @@ Se o efeito precisa de confirmação externa (por exemplo, publicação no broke
 | 9 | Instância cai depois de reservar e antes de concluir | A chave não fica presa: rollback (mesma transação) ou retomada após o lease |
 
 Use banco real (Testcontainers) nos cenários 3 a 5.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Status e semântica do header | Draft do IETF (ainda não é RFC): https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/ |
+| Sintaxe do valor (Structured Field String) | RFC 9651: https://www.rfc-editor.org/rfc/rfc9651 |
+| Métodos idempotentes por definição | RFC 9110, seção 9.2.2: https://www.rfc-editor.org/rfc/rfc9110 |
+| `ON CONFLICT`, isolamento e locks de índice único | https://www.postgresql.org/docs/current/sql-insert.html e https://www.postgresql.org/docs/current/transaction-iso.html |
+| Corpo de erro | RFC 9457: https://www.rfc-editor.org/rfc/rfc9457 |

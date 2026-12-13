@@ -99,3 +99,13 @@ Ordem padrão de decoradores no Resilience4j com Spring: Retry envolve CircuitBr
 - Verifique que 400 e 422 não geram retry.
 - Teste o circuito: falhas até abrir, resposta rápida com o circuito aberto, half-open e fechamento.
 - Não meça jitter com asserções de tempo exato; verifique limites (mínimo e máximo).
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| `@Retryable`, `@ConcurrencyLimit`, `RetryTemplate` | https://docs.spring.io/spring-framework/reference/core/resilience.html |
+| Resilience4j (circuit breaker, retry, bulkhead, ordem dos aspectos) | https://resilience4j.readme.io/docs |
+| Timeouts dos clientes HTTP do Spring | https://docs.spring.io/spring-framework/reference/integration/rest-clients.html |
+| `Retry-After` e semântica de `429`/`503` | RFC 9110, seção 10.2.3, e RFC 6585, seção 4 |
+| Fundamento de backoff com jitter, timeouts e retries em camadas | AWS Builders' Library: https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/ |

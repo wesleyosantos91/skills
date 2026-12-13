@@ -63,3 +63,10 @@ Micronaut Data JDBC (`@JdbcRepository(dialect = Dialect.POSTGRES)`) gera as cons
 ## Testes
 
 `@MicronautTest` com Test Resources (contêineres automáticos) e o cliente HTTP declarativo para testar a API.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Guia do framework | https://docs.micronaut.io/latest/guide/ |
+| Micronaut Data | https://micronaut-projects.github.io/micronaut-data/latest/guide/ |

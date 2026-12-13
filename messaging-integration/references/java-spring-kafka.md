@@ -47,3 +47,11 @@ Com Avro e Schema Registry: defina a subject naming strategy, a compatibilidade 
 ## Testes
 
 Testcontainers com Kafka real (e Schema Registry, se houver). Cenários: duplicata, falha antes do ACK, registro inválido indo para a DLT, broker pausado e retomado.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Listener, ack modes, error handler, DLT, `@RetryableTopic` | https://docs.spring.io/spring-kafka/reference/ |
+| Configurações de produtor e consumidor | https://kafka.apache.org/documentation/#configuration |
+| Schema Registry e serializers | https://docs.confluent.io/platform/current/schema-registry/ |

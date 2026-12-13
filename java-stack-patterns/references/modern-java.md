@@ -66,3 +66,10 @@ OrderDetail detail(String orderId) throws InterruptedException {
 ```
 
 Como é preview, a API muda entre versões (o JDK 26 trouxe nova rodada de preview): confira o JEP da versão do projeto antes de usar. Em produção sem `--enable-preview`, use `ExecutorService` de Virtual Threads com `try-with-resources`.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Recursos por versão e estado (final, preview) | JEPs: https://openjdk.org/jeps/0 e a página de cada JDK em https://openjdk.org/projects/jdk/ |
+| API do JDK | https://docs.oracle.com/en/java/javase/ |

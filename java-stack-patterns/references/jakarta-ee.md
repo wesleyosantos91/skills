@@ -40,3 +40,11 @@ Documentação oficial: Jakarta EE (https://jakarta.ee/specifications/), MicroPr
 ## Testes
 
 Arquillian ou o modo de teste do servidor (por exemplo, Testcontainers com a imagem do servidor) para integração; regra de negócio em testes unitários sem contêiner.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Especificações e versões da plataforma | https://jakarta.ee/specifications/ |
+| MicroProfile | https://microprofile.io/specifications/ |
+| Servidores compatíveis por versão | https://jakarta.ee/compatibility/ |

@@ -26,3 +26,13 @@
 ## Checagem local versus Registry
 
 `scripts/check_avro_compat.py diff` cobre as regras acima de forma heurística (campos, aliases, enums, uniões, promoções). A resposta autoritativa é a do Schema Registry, que aplica a política configurada no subject; trate a checagem local como filtro rápido no desenvolvimento e na CI.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Regras de resolução de schema (o que é compatível) | Especificação Avro, seção "Schema Resolution": https://avro.apache.org/docs/++version++/specification/ (escolha a versão em uso) |
+| Tipos de compatibilidade e ordem de deploy | https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html |
+| Subject naming strategies e configuração dos serializers | https://docs.confluent.io/platform/current/schema-registry/fundamentals/serdes-develop/index.html |
+| API REST do Registry | https://docs.confluent.io/platform/current/schema-registry/develop/api.html |
+| Geração de código Java | https://avro.apache.org/docs/++version++/getting-started-java/ |

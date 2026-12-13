@@ -81,3 +81,11 @@ Actuator com health de liveness e readiness separados (grupos de probes ativos p
 ## Spring Boot 4
 
 Auto-configuração modular: tecnologias como Flyway exigem o starter próprio (`spring-boot-starter-flyway`), e os testes usam starters `-test` por tecnologia. Jackson 3 substitui o Jackson 2. Confira o guia de migração (https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide) e os prazos de suporte de cada linha em https://spring.io/projects/spring-boot#support.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Referência e propriedades | https://docs.spring.io/spring-boot/reference/ e https://docs.spring.io/spring-boot/appendix/application-properties/ |
+| Guia de migração do 4.0 | https://github.com/spring-projects/spring-boot/wiki/Spring-Boot-4.0-Migration-Guide |
+| Spring Security | https://docs.spring.io/spring-security/reference/ |

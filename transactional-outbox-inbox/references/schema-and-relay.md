@@ -105,3 +105,13 @@ Zero linhas inseridas: leia o fingerprint gravado; igual → duplicata (retorne 
 - Agendamento pela infraestrutura do Spring (`@Scheduled` ou `TaskScheduler`), sem executor manual.
 - Consumidor: método `@Transactional` que faz a reserva na Inbox e o efeito; `Acknowledgment.acknowledge()` chamado depois que o proxy transacional retorna.
 - Virtual Threads não corrigem atomicidade nem o limite de partições; não as adote sem medição.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| `FOR UPDATE SKIP LOCKED`, níveis de lock | https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE e https://www.postgresql.org/docs/current/explicit-locking.html |
+| Garantias do produtor Kafka (`acks`, idempotência, retries) | https://kafka.apache.org/documentation/#producerconfigs |
+| Outbox por CDC | Debezium Outbox Event Router: https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html |
+| Propagação de contexto (`traceparent`) | W3C Trace Context: https://www.w3.org/TR/trace-context/ |
+| Transações e listeners no Spring | https://docs.spring.io/spring-framework/reference/data-access/transaction.html e https://docs.spring.io/spring-kafka/reference/ |

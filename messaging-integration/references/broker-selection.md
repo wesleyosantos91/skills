@@ -20,3 +20,18 @@ Valores de latência, cotas e preço mudam: confirme na documentação oficial n
 - **Roteamento por conteúdo entre contas ou SaaS:** EventBridge.
 
 Mudança de broker ou adoção de um novo é decisão arquitetural: registre em ADR com alternativas e trade-offs.
+
+## Envelope do evento
+
+O padrão aberto para metadados de evento é o **CloudEvents** (CNCF): `id`, `source`, `type`, `specversion`, `time`, `subject`, `datacontenttype`, com bindings para Kafka, AMQP e HTTP. Se o projeto não tem envelope próprio, use-o: `id` faz o papel do `eventId` e `type`, do `eventType`. A combinação `source` + `id` identifica o evento de forma única.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Envelope padrão de eventos | CloudEvents: https://github.com/cloudevents/spec |
+| Kafka (partições, retenção, consumer groups) | https://kafka.apache.org/documentation/ |
+| SQS (padrão × FIFO, limites) | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/ |
+| SNS (fan-out, filtros, FIFO) | https://docs.aws.amazon.com/sns/latest/dg/ |
+| EventBridge (regras, archive, replay, cotas) | https://docs.aws.amazon.com/eventbridge/latest/userguide/ |
+| Descrição de APIs assíncronas | AsyncAPI: https://www.asyncapi.com/docs/reference/specification/latest |

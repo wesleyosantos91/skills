@@ -31,3 +31,10 @@ WHERE id IN (
 ```
 
 Repita até zero linhas; idempotente (o filtro `full_name IS NULL` permite retomar) e com transações curtas.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Operações que reescrevem ou bloqueiam | `postgresql-locks.md` desta Skill e https://www.postgresql.org/docs/current/sql-altertable.html |
+| Constraints `NOT VALID` | https://www.postgresql.org/docs/current/sql-altertable.html |

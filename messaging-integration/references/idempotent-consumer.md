@@ -59,3 +59,12 @@ Operações como "definir status = PAGO onde id = X" ou UPSERT com versão podem
 - Falha durante o efeito → nova entrega aplica o efeito.
 - Falha depois do commit e antes do ACK → reentrega não duplica.
 - Duas réplicas consumindo a mesma mensagem ao mesmo tempo → um efeito.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Semântica de entrega do Kafka (at-least-once, commit de offset) | https://kafka.apache.org/documentation/#semantics |
+| Reentrega e visibility timeout no SQS | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html |
+| Idempotência em Lambda (Powertools) | https://docs.powertools.aws.dev/lambda/python/latest/utilities/idempotency/ |
+| `ON CONFLICT` | https://www.postgresql.org/docs/current/sql-insert.html |

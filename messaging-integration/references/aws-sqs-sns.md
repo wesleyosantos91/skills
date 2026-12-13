@@ -63,3 +63,13 @@ resource "aws_sqs_queue_policy" "pessoa_fisica" {
 Para chamadas de publicação, use retry com backoff exponencial e jitter (o SDK da AWS já faz retry padrão; não empilhe outro sem limite).
 
 Confirme limites e recomendações na documentação da AWS na data da implementação.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Lambda com SQS (batch item failures, visibility timeout, escala) | https://docs.aws.amazon.com/lambda/latest/dg/with-sqs.html |
+| DLQ e redrive | https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html |
+| Filtros de assinatura do SNS | https://docs.aws.amazon.com/sns/latest/dg/sns-message-filtering.html |
+| Retry do SDK | https://docs.aws.amazon.com/sdkref/latest/guide/feature-retry-behavior.html |
+| Recursos Terraform | https://registry.terraform.io/providers/hashicorp/aws/latest/docs |

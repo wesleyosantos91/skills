@@ -23,3 +23,32 @@ Documentação oficial: modos de lock (https://www.postgresql.org/docs/current/e
 ## Medição
 
 Rode a migração numa cópia com volume realista e registre tempo e locks (`pg_locks`, `pg_stat_activity`). Sem medição, declare "a medir"; não estime números.
+
+## Lock por comando (PostgreSQL)
+
+Fonte: tabela de modos de lock e a seção de cada subcomando em `ALTER TABLE`. Confira na versão em uso.
+
+| Comando | Lock na tabela | Bloqueia leitura? | Bloqueia escrita? | Observação |
+| --- | --- | --- | --- | --- |
+| `CREATE INDEX` | `SHARE` | Não | **Sim**, durante toda a criação | Use `CONCURRENTLY` em tabela com escrita |
+| `CREATE INDEX CONCURRENTLY` | `SHARE UPDATE EXCLUSIVE` | Não | Não | Duas varreduras; mais lento; fora de transação |
+| `REINDEX CONCURRENTLY` (PG12+) | `SHARE UPDATE EXCLUSIVE` | Não | Não | Reconstrói índice inchado ou `INVALID` |
+| `ALTER TABLE ... ADD COLUMN` (sem reescrita) | `ACCESS EXCLUSIVE`, curto | **Sim**, enquanto espera e executa | **Sim** | Rápido, mas espera transações longas: use `lock_timeout` |
+| `ALTER TABLE ... DROP COLUMN` | `ACCESS EXCLUSIVE`, curto | Sim | Sim | Só marca a coluna; espaço volta com reescrita futura |
+| `ALTER COLUMN TYPE` com reescrita | `ACCESS EXCLUSIVE`, longo | Sim | Sim | Expand/contract; algumas mudanças (aumentar `varchar(n)`) não reescrevem |
+| `ADD CONSTRAINT ... NOT VALID` | `ACCESS EXCLUSIVE` (CHECK) ou `SHARE ROW EXCLUSIVE` (FK), curto | Depende | Sim, curto | Não valida linhas existentes |
+| `VALIDATE CONSTRAINT` | `SHARE UPDATE EXCLUSIVE` | Não | Não | Varre a tabela sem bloquear escrita |
+| `ADD PRIMARY KEY USING INDEX` / `ADD UNIQUE USING INDEX` | `ACCESS EXCLUSIVE`, curto | Sim, curto | Sim, curto | Crie antes o índice único com `CONCURRENTLY` |
+| `ALTER TABLE ... DETACH PARTITION ... CONCURRENTLY` (PG14+) | `SHARE UPDATE EXCLUSIVE` | Não | Não | Fora de transação |
+| `VACUUM FULL`, `CLUSTER` | `ACCESS EXCLUSIVE`, longo | Sim | Sim | Evite em produção; avalie `pg_repack` (extensão externa) com aprovação |
+
+Armadilha comum: um `ACCESS EXCLUSIVE` curto que espera uma transação longa bloqueia **todas** as consultas que chegam depois dele. Por isso `SET lock_timeout` (por exemplo, `'5s'`) com retry da migração.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Qual lock cada subcomando toma | https://www.postgresql.org/docs/current/sql-altertable.html (seção de cada forma) e https://www.postgresql.org/docs/current/explicit-locking.html |
+| Índices concorrentes e falhas | https://www.postgresql.org/docs/current/sql-createindex.html#SQL-CREATEINDEX-CONCURRENTLY |
+| `lock_timeout`, `statement_timeout` | https://www.postgresql.org/docs/current/runtime-config-client.html |
+| Novidades e mudanças por versão | Release notes: https://www.postgresql.org/docs/release/ |
