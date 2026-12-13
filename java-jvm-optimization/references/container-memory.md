@@ -13,6 +13,8 @@ limite do container ≥ heap máximo
                      + folga para picos
 ```
 
+Arquivos mapeados em memória (`FileChannel.map`) e bibliotecas JNI também contam no RSS. Com vários processos compartilhando páginas, o RSS soma páginas compartilhadas; PSS (`/proc/<pid>/smaps_rollup`) as divide entre os processos.
+
 Meça cada parcela com Native Memory Tracking (`-XX:NativeMemoryTracking=summary` na inicialização, `jcmd <pid> VM.native_memory summary`) e o RSS do processo. NMT não vê alocações nativas de bibliotecas fora da JVM: compare o total do NMT com o RSS.
 
 | Evento | Quem gera | Evidência |
@@ -53,3 +55,4 @@ Fargate aceita também ARM64 (Graviton): compare arquitetura com o mesmo JDK, me
 | Requests, limits, throttling e OOM no Kubernetes | https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/ |
 | `cpu.max` e `cpu.stat` (cgroup v2) | https://docs.kernel.org/admin-guide/cgroup-v2.html |
 | Native Memory Tracking | https://docs.oracle.com/en/java/javase/25/troubleshoot/diagnostic-tools.html |
+| RSS, PSS e `smaps_rollup` | https://docs.kernel.org/filesystems/proc.html |

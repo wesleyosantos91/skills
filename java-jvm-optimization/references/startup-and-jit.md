@@ -11,6 +11,8 @@
 | CRaC | Checkpoint e restore de um processo aquecido | Exige JDK com suporte a CRaC e tratamento de recursos (conexões, segredos) no checkpoint |
 | GraalVM Native Image | Executável nativo, mundo fechado | Startup e memória menores; sem JIT do HotSpot (pico pode ser menor), build lento, reflexão exige metadados. Decisão arquitetural |
 
+Project Leyden é o projeto da OpenJDK que entrega esses recursos de AOT por JEPs (483, 514, 515); use só o que está em JEP entregue na versão em uso.
+
 ## JIT
 
 - Warm-up é o tempo até o código quente chegar ao C2: meça latência por janela desde o início, não só no regime.
@@ -27,5 +29,6 @@
 | Spring AOT | https://docs.spring.io/spring-boot/reference/packaging/aot.html |
 | Quarkus (desempenho e medição) | https://quarkus.io/performance/ e https://quarkus.io/guides/performance-measure |
 | Mudanças de propriedades no Quarkus 4 | https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.0 |
+| Project Leyden | https://openjdk.org/projects/leyden/ |
 | CRaC | https://openjdk.org/projects/crac/ e https://docs.spring.io/spring-framework/reference/integration/checkpoint-restore.html |
 | Native Image | https://www.graalvm.org/latest/reference-manual/native-image/ |

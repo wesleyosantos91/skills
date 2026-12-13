@@ -68,4 +68,5 @@ Tabela por mudança proposta ou testada: problema, evidência, alteração, ganh
 | `references/jvm-flags.md` | Avaliar ou propor qualquer flag da JVM |
 | `references/container-memory.md` | Dimensionar memória e CPU em Docker, ECS Fargate, EKS ou Kubernetes; cenários de Fargate |
 | `references/startup-and-jit.md` | Startup, warm-up, JIT, CDS, AOT cache, Spring AOT, Quarkus, CRaC, Native Image |
+| `references/workloads.md` | Otimizar REST síncrona ou reativa, consumidores Kafka ou SQS, batch, CPU-bound, I/O-bound, DynamoDB, PostgreSQL |
 | `references/finops.md` | Calcular custo por requisição ou evento e densidade |

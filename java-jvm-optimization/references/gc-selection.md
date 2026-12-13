@@ -19,6 +19,7 @@ Shenandoah (`-XX:+UseShenandoahGC`) não aparece no guia da Oracle; existe em bu
 | Sinal | Onde medir | Leitura |
 | --- | --- | --- |
 | Taxa de alocação | JFR (`allocation-by-site`, `thread-allocation`), log de GC | Alocação alta aumenta frequência de young GC; reduzir alocação costuma ganhar mais que trocar coletor |
+| Taxa de promoção (young → old) | Log de GC (ocupação da old antes e depois de cada young GC) | Promoção alta enche a old e antecipa ciclos concorrentes ou Full GC |
 | Live set (ocupação após GC completo ou marcação) | Log de GC | Define o heap mínimo viável; heap pouco acima do live set causa GC contínuo |
 | Pausas por percentil | `-Xlog:gc*`, `jfr view gc-pauses` | Compare com o SLO, não com média |
 | CPU do GC concorrente | `jfr view gc-cpu-time` (JDK 25), threads de GC no profiler | Coletores concorrentes trocam pausa por CPU: em container com pouca CPU, isso compete com a aplicação |
