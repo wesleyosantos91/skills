@@ -18,6 +18,7 @@
 | Qualidade | Spotless, Checkstyle, JaCoCo, PIT |
 | Observabilidade | Actuator, Micrometer, OpenTelemetry (agente ou starter) |
 | Runtime | Virtual Threads (`spring.threads.virtual.enabled`), GraalVM native, AOT / CDS no Dockerfile |
+| Sinais de Spring Boot 4 (confirme pela versão do parent) | Starters `spring-boot-starter-webmvc` e `*-test` por tecnologia; Jackson 3 com group `tools.jackson` (exceto `jackson-annotations`, que continua em `com.fasterxml.jackson.core`); `@MockitoBean` no lugar de `@MockBean` |
 
 ## Onde buscar quando esta referência não cobre
 

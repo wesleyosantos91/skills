@@ -37,3 +37,4 @@ Preserve a estrutura existente do projeto; use as categorias para decidir onde c
 | Estilo de escrita técnica | Google developer documentation style guide: https://developers.google.com/style |
 | Changelog | Keep a Changelog: https://keepachangelog.com/ |
 | Versionamento | Semantic Versioning: https://semver.org/ |
+| Diagramas Mermaid renderizados no GitHub | https://docs.github.com/en/get-started/writing-on-github/working-with-advanced-formatting/creating-diagrams e https://mermaid.js.org/ |

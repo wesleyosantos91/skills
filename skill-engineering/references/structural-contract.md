@@ -65,7 +65,7 @@ java-quality-gate/
 | Campo | Regra | Origem |
 | --- | --- | --- |
 | `name` | 1–64 caracteres, `a-z0-9` e hífen, sem hífen no início/fim nem `--`, igual ao diretório | Obrigatório pela especificação |
-| `description` | 1–1024 caracteres; o que faz e quando usar | Obrigatório pela especificação |
+| `description` | 1–1024 caracteres; o que faz e quando usar | Obrigatório pela especificação (que também recomenda `SKILL.md` abaixo de 500 linhas, com o detalhe em arquivos separados). No Claude Code, `description` + `when_to_use` são cortados em 1.536 caracteres na listagem (recomendação oficial: caso de uso principal primeiro) e `<`/`>` aparecem escapados |
 | `license` | Nome ou arquivo de licença | Opcional |
 | `compatibility` | Até 500 caracteres; requisitos de ambiente | Opcional |
 | `metadata` | Mapa string → string (por exemplo, `version` e `author`) | Opcional |

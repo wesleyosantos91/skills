@@ -11,6 +11,7 @@ Use quando o projeto não tiver DoD própria. Se tiver, a do projeto prevalece. 
 ## Arquitetura e código
 
 - [ ] Decisões arquiteturais vigentes respeitadas.
+- [ ] Contratos públicos (API, eventos, esquema) com compatibilidade classificada; mudança incompatível versionada ou com convivência acordada.
 - [ ] Sem abstrações ou dependências desnecessárias; novas dependências justificadas.
 - [ ] Código legível, com nomes expressivos.
 
@@ -26,11 +27,14 @@ Critério de teste obrigatório só é atendido por PASS com evidência. FAIL, S
 ## Persistência (quando houver mudança de dados)
 
 - [ ] Mudanças de esquema versionadas pela ferramenta de migração do projeto e testadas.
+- [ ] Migração compatível com a versão da aplicação ainda em execução durante o deploy (expand/contract) e caminho de rollback conhecido.
 - [ ] Transações e desempenho das consultas avaliados.
 
 ## Segurança e observabilidade
 
 - [ ] Dados sensíveis fora dos logs; nenhuma credencial no código.
+- [ ] Dependências novas sem vulnerabilidade conhecida sem tratamento (scanner do projeto ou base de advisories).
+- [ ] Dado pessoal novo com finalidade, base legal e retenção registradas (LGPD).
 - [ ] Erros tratados; logs, métricas e traces avaliados quando aplicáveis.
 
 ## Performance (quando houver impacto relevante)

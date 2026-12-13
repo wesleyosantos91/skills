@@ -37,7 +37,7 @@ Nenhuma correção sem causa raiz identificada e evidenciada. Tentativas aleató
 ## Fluxo de execução (modo `investigate`)
 
 1. **Reproduzir:** comando, teste ou requisição determinística; registre a saída real.
-2. **Isolar:** leia a mensagem e o stack trace completos; reduza o escopo por camada (entrada HTTP ou mensageria, serviço, domínio, persistência, configuração, ambiente), por mudança recente (`git log`, `git bisect`) e por dado de entrada.
+2. **Isolar:** leia a mensagem e o stack trace completos; reduza o escopo por camada (entrada HTTP ou mensageria, serviço, domínio, persistência, configuração, ambiente), por mudança recente (`git log`, `git bisect`) e por dado de entrada (ferramentas por sintoma em `references/diagnostic-toolkit.md`).
 3. **Hipótese:** uma por vez, falsificável: "falha porque X; se for verdade, Y acontece".
 4. **Confirmar:** com a menor intervenção (log temporário, teste focado, consulta); registre hipóteses refutadas.
 5. **Corrigir:** primeiro um teste que reproduz o defeito (Red), depois a correção mínima (Green); veja o teste falhar antes da correção e passar depois.
@@ -66,4 +66,5 @@ Sintoma, reprodução, causa raiz (ou causa provável com confiança), evidênci
 | Arquivo | Carregar quando |
 | --- | --- |
 | `references/incident-analysis.md` | Modos `incident` e `hotfix` |
+| `references/diagnostic-toolkit.md` | Escolher a ferramenta de isolamento pelo sintoma (bisect, teste intermitente, thread dump, lock no banco) |
 | `templates/postmortem.md` | Registrar o postmortem |
