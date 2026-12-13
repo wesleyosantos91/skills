@@ -1,12 +1,12 @@
 # Emuladores de AWS
 
-Documentação oficial: AWS Emulator (https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html), LocalStack (https://docs.localstack.cloud/). Licença, serviços cobertos, forma de instalação e exigência de conta mudam entre versões: confirme na documentação na data da adoção. Informações abaixo verificadas em 12/12/2026.
+Documentação oficial: AWS Emulator (https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html; anúncio de GA: https://aws.amazon.com/about-aws/whats-new/2026/11/aws-emulator-now-available/), LocalStack (https://docs.localstack.cloud/). Licença, serviços cobertos, forma de instalação e exigência de conta mudam entre versões: confirme na documentação na data da adoção. Informações abaixo verificadas em 12/12/2026.
 
 ## Escolha
 
 | Critério | AWS Emulator | LocalStack |
 | --- | --- | --- |
-| Mantenedor e licença | AWS; CC0 1.0 (exceto `vendor/`, Apache 2.0) | LocalStack; exige conta e `LOCALSTACK_AUTH_TOKEN` desde 23/03/2026 (há plano gratuito) |
+| Mantenedor e licença | AWS, em disponibilidade geral (GA) desde 11/11/2026; CC0 1.0 (exceto `vendor/`, Apache 2.0) | LocalStack; exige conta e `LOCALSTACK_AUTH_TOKEN` desde 23/03/2026 (há plano gratuito) |
 | Execução | Binário nativo só em Linux (x86_64 e aarch64); em macOS e Windows, imagem Docker **construída localmente** (não há imagem publicada) | Imagem Docker publicada |
 | Endpoint | HTTPS em `127.0.0.1:9297`, certificado autoassinado novo a cada início | HTTP em `localhost:4566` |
 | Credenciais | Geradas a cada execução (conta `000000000000`) | Fictícias e fixas |
@@ -53,7 +53,7 @@ aws sts get-caller-identity        # deve mostrar a conta 000000000000
 - **Health:** `curl --cacert ~/.aws/emulator/9297/ca.pem https://127.0.0.1:9297/__admin/health` responde `200 ok`. É a única rota de controle: não há reset por API nem readiness de recursos; crie filas, tópicos e tabelas depois do health e espere o estado do recurso quando a API tiver estados (por exemplo, tabela DynamoDB em `CREATING`).
 - **Estado:** só em memória; parar o processo apaga tudo. Bom para testes isolados; não serve para manter dados entre sessões.
 - **Telemetria:** ligada por padrão; desligue com `--telemetry off` ou `EMULATOR_TELEMETRY=off` se a política do projeto exigir.
-- **Fora do escopo:** testes de carga e uso de longa duração não são testados pela AWS.
+- **Fora do escopo:** testes de carga e uso de longa duração não são testados pela AWS. GA vale para o emulador como ferramenta de desenvolvimento; ele nunca substitui teste na AWS nem serve para produção.
 
 ## LocalStack
 
