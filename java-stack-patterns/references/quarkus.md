@@ -2,6 +2,8 @@
 
 Documentação oficial: https://quarkus.io/guides/
 
+Versão de referência: Quarkus 4.x (Java 21 mínimo, 25 recomendado). Nomes antigos de propriedades realocadas deixaram de ser aceitos no 4.0: confira o guia de migração (https://github.com/quarkusio/quarkus/wiki/Migration-Guide-4.0).
+
 ## Princípios
 
 - Trabalho em tempo de build: evite reflexão dinâmica e descoberta em runtime; em imagem nativa, registre classes para reflexão (`@RegisterForReflection`) quando necessário.

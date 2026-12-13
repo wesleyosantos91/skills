@@ -6,7 +6,8 @@ description: >-
   separando evidência, hipótese e causa demonstrada; tem modos para hotfix
   emergencial e para análise de incidente com postmortem sem culpa. Use quando uma
   verificação der FAIL, um bug for reportado ou houver incidente. Não use para
-  implementar funcionalidade nova.
+  implementar funcionalidade nova nem para diagnóstico de runtime da JVM (OOM,
+  GC, threads, JFR, heap dump).
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"

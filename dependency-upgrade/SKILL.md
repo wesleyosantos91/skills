@@ -6,7 +6,8 @@ description: >-
   dependências e plugins: inventário, notas de versão, mudanças incompatíveis,
   saltos incrementais, testes de regressão, rollback e comunicação. Use quando
   pedirem upgrade, houver vulnerabilidade conhecida ou fim de suporte. Não use para
-  atualizar versões sem pedido nem "de carona" em outra tarefa.
+  atualizar versões sem pedido, "de carona" em outra tarefa, nem para migração
+  de versão maior do JDK, Spring Boot, Quarkus ou Jakarta EE.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"

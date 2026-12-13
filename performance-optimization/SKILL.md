@@ -7,7 +7,8 @@ description: >-
   concorrência, pools, SQL, índices, lotes e I/O; inclui modo de benchmark
   comparativo justo entre tecnologias. Use quando houver problema ou requisito de
   desempenho, mudança em caminho quente ou decisão que dependa de desempenho. Não
-  use para otimizar sem medição nem para inventar metas.
+  use para otimizar sem medição, inventar metas, nem para tuning específico da
+  JVM (coletor, flags, heap em container) ou microbenchmark JMH.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"

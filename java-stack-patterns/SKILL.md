@@ -7,7 +7,8 @@ description: >-
   MicroProfile: injeção, configuração tipada, REST, persistência, mensageria,
   agendamento, cache, segurança e testes, com antipadrões a evitar. Use ao
   escrever ou revisar código Java nesses frameworks ou iniciar um projeto Java.
-  Não use em projetos de outras linguagens.
+  Não use em projetos de outras linguagens, para tuning da JVM nem para migração
+  de versão ou de framework.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
