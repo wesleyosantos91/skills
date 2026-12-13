@@ -89,3 +89,12 @@ services:
 - **IAM não é avaliado como na AWS:** o AWS Emulator nunca nega requisição assinada com a própria chave e não aplica políticas de recurso, de KMS nem de bucket. Política permissiva passa localmente e falha na nuvem. Não use emulador para provar segurança; valide permissões em conta de desenvolvimento real.
 - **Região e conta:** o AWS Emulator aceita qualquer região e conta, mas não separa recursos por elas.
 - Throttling, cotas e falhas regionais não devem ser presumidos como simulados; teste-os na AWS.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Serviços e operações suportados, instalação, variáveis | AWS Emulator User Guide: https://docs.aws.amazon.com/emulator/latest/userguide/what-is-service.html |
+| Cobertura e configuração do LocalStack, token e planos | https://docs.localstack.cloud/ |
+| Endpoint customizado por SDK (`AWS_ENDPOINT_URL`, por serviço) | https://docs.aws.amazon.com/sdkref/latest/guide/feature-ss-endpoints.html |
+| Comportamento real do serviço (para comparar com o emulador) | Developer Guide do serviço em https://docs.aws.amazon.com/ |
