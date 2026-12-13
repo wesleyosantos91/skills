@@ -1,11 +1,16 @@
 ---
 name: code-review
 description: >-
-  Independente de stack. Revisa um diff, branch, Pull Request, arquivo ou diretório quanto a correção,
-  aderência ao contrato, arquitetura, testes, segurança e manutenibilidade, com
-  achados priorizados e verificáveis. Use ao revisar mudanças próprias ou de
-  terceiros, analisar a qualidade de um código existente ou revisar um pipeline de
-  CI/CD. Não use para corrigir sem autorização nem como checklist de abertura de PR.
+  Independente de stack. Revisa código em qualquer linguagem (diff, commit,
+  branch, Pull Request, trecho colado, arquivo ou diretório, incluindo testes,
+  Dockerfile, compose, Terraform e pipelines de CI/CD) quanto a correção, bugs,
+  aderência ao contrato, concorrência, arquitetura, testes, segurança e
+  manutenibilidade, com achados priorizados e verificáveis. Use sempre que
+  pedirem revisão, review, segunda opinião ou avaliação de qualidade de código,
+  inclusive em perguntas informais como "o que acha desse código?", "tem bug
+  aqui?", "o que está errado?", "isso está bom?", "quebra o contrato?" ou "está
+  pronto para merge ou produção?". Não use para corrigir sem autorização,
+  escrever código ou testes novos, nem como checklist de abertura de PR.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
