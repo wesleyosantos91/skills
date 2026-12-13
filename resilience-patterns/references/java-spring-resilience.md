@@ -54,6 +54,35 @@ resilience4j:
         maxWaitDuration: 0
 ```
 
+Backoff exponencial e espera aleatória podem ser ligados juntos: com `enableExponentialBackoff` e `enableRandomizedWait` verdadeiros, a configuração usa `IntervalFunction.ofExponentialRandomBackoff` (verificado no código-fonte de `CommonRetryConfigurationProperties` em 12/12/2026). Propriedades relacionadas: `randomizedWaitFactor` (no intervalo [0, 1)) e `exponentialMaxWaitDuration` (teto do atraso). Ambas só têm efeito com `waitDuration` definido.
+
+```yaml
+resilience4j:
+  retry:
+    instances:
+      paymentGateway:
+        maxAttempts: 3
+        waitDuration: 200ms
+        enableExponentialBackoff: true
+        exponentialBackoffMultiplier: 2
+        enableRandomizedWait: true
+        randomizedWaitFactor: 0.5
+        exponentialMaxWaitDuration: 3s
+```
+
+Equivalente programático:
+
+```java
+RetryConfig config = RetryConfig.custom()
+        .maxAttempts(3)                                   // inclui a chamada original
+        .intervalFunction(IntervalFunction.ofExponentialRandomBackoff(
+                Duration.ofMillis(200), 2.0, 0.5, Duration.ofSeconds(3)))
+        .retryExceptions(TransientGatewayException.class)
+        .build();
+```
+
+Antes de adotar: a operação é idempotente (ou leva chave de idempotência), o tempo total (tentativas × timeout + atrasos até o teto) cabe no timeout do chamador, e há orçamento de retries contra tempestade. Confirme o comportamento na versão do Resilience4j do projeto, com um teste que conte as tentativas e verifique os limites do atraso.
+
 Ordem padrão de decoradores no Resilience4j com Spring: Retry envolve CircuitBreaker, que envolve RateLimiter, TimeLimiter e Bulkhead. Com o retry por fora, cada tentativa conta no circuito.
 
 ## Timeouts do cliente HTTP
