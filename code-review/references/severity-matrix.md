@@ -15,7 +15,7 @@
 | COMMENT | Sem bloqueio, mas há Medium relevante |
 | APPROVE | Só Low, ou nenhum achado |
 
-## Equivalências com rótulos usados em outros repositórios
+## Equivalências com rótulos usados por outras ferramentas e times
 
 | Esta matriz | BLOCKER / WARNING / SUGGESTION | CRÍTICO / ALTO / MÉDIO / BAIXO |
 | --- | --- | --- |
@@ -35,3 +35,4 @@
 | --- | --- |
 | Severidade de vulnerabilidade | CVSS v4.0: https://www.first.org/cvss/ |
 | Práticas de code review | Google Engineering Practices: https://google.github.io/eng-practices/review/ |
+| O que verificar em segurança | OWASP Code Review Guide: https://owasp.org/www-project-code-review-guide/ ; ASVS: https://owasp.org/www-project-application-security-verification-standard/ ; Cheat Sheets: https://cheatsheetseries.owasp.org/ |

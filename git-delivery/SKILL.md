@@ -54,7 +54,7 @@ Publicar mudanças de forma segura e rastreável. Gerar textos (mensagem de comm
 ### 3. Pull Request (com autorização)
 
 1. Revise os commits (`git log <base>..HEAD --oneline`) e o diff completo.
-2. PR com mais de ~500 linhas alteradas ou ~10 arquivos de áreas diferentes: proponha dividir antes de abrir.
+2. PR com mais de ~500 linhas alteradas ou ~10 arquivos de áreas diferentes: proponha dividir antes de abrir (limiar de convenção; o princípio de mudanças pequenas vem das práticas de revisão do Google).
 3. Preencha o template do projeto ou `templates/pr-description.md`, com verificações reais e resultados.
 
 ### 4. Operações de apoio
@@ -65,7 +65,7 @@ Conflitos, cherry-pick, bisect, recuperação de trabalho e limpeza de branches:
 
 - **Coautoria e atribuição:** siga a regra do projeto. Há projetos que proíbem `Co-Authored-By` (o hook rejeita) e clientes de agente que pedem atribuição. Se as duas regras conflitarem, a do projeto prevalece; informe o conflito.
 - Commits já publicados: prefira `revert` a `reset`.
-- Idioma da mensagem de commit e da descrição do PR: o do projeto. Sem regra, commit em inglês e descrição do PR em pt-BR.
+- Idioma da mensagem de commit e da descrição do PR: o do projeto. Sem regra escrita, siga o idioma dominante nos commits e PRs recentes (`git log -20 --format=%s`); repositório novo, pergunte.
 
 ## Restrições
 

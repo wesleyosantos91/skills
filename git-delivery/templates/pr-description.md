@@ -4,7 +4,8 @@
 
 ## Contexto
 
-<!-- Requisito, especificação ou issue: link e ID. Decisões relevantes (ADR). -->
+<!-- Requisito, especificação ou issue: link e ID. Decisões relevantes (ADR).
+     No GitHub, "Closes #123" (ou close/fix/resolve e variações) fecha a issue no merge, mas só quando o PR mira a branch padrão; para outra branch, use "Refs #123". -->
 
 ## Alterações
 

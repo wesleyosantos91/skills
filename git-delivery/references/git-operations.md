@@ -41,6 +41,10 @@ Antes de qualquer operação: confirme a branch atual (`git branch --show-curren
 - `git branch --merged <base>` lista branches já integradas.
 - Sugira a lista para exclusão; exclua só após confirmação, nunca a branch base nem branches remotas sem autorização.
 
+## Vincular issue ao PR (GitHub)
+
+Palavras-chave `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, `resolved` seguidas de `#número` (ou `dono/repo#número`) na descrição ou na mensagem de commit fecham a issue no merge. Só valem quando o PR mira a branch padrão do repositório; em outra branch são ignoradas.
+
 ## Regras
 
 - Commit já publicado: prefira `git revert`.
@@ -55,3 +59,4 @@ Antes de qualquer operação: confirme a branch atual (`git branch --show-curren
 | `rebase --autosquash`, `cherry-pick -x`, `bisect run`, `reflog` | Página de cada comando em https://git-scm.com/docs |
 | Trailers (`Co-Authored-By`, `Refs`) | https://git-scm.com/docs/git-interpret-trailers |
 | Pull requests no GitHub | https://docs.github.com/en/pull-requests |
+| Palavras-chave que fecham issues | https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue |

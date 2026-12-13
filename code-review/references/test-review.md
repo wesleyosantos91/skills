@@ -31,3 +31,6 @@ Liste testes faltantes com o risco que cada um cobriria e a severidade correspon
 | Recursos de teste (JUnit, parametrizados, extensões) | https://docs.junit.org/current/user-guide/ |
 | Mutation testing | https://pitest.org/ |
 | Testes no Spring | https://docs.spring.io/spring-boot/reference/testing/ |
+| Python | pytest: https://docs.pytest.org/ ; mutmut: https://mutmut.readthedocs.io/ ; import-linter: https://import-linter.readthedocs.io/ |
+| Go | Detector de corrida: https://go.dev/doc/articles/race_detector ; Testcontainers: https://golang.testcontainers.org/ |
+| Frontend e E2E | Vitest: https://vitest.dev/ ; Testing Library: https://testing-library.com/ ; Stryker: https://stryker-mutator.io/ ; Playwright: https://playwright.dev/ |
