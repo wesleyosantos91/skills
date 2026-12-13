@@ -1,11 +1,16 @@
 ---
 name: semantic-commit
 description: >-
-  Independente de stack. Escreve e valida mensagens de commit semântico
+  Independente de stack. Escreve, valida e explica mensagens de commit semântico
   (Conventional Commits) com descrição, corpo e rodapé sempre em português do
-  Brasil; tipo e escopo seguem os tokens da especificação. Use ao criar, sugerir,
-  revisar ou corrigir mensagem de commit, ou ao dividir mudanças em commits. Não
-  use para abrir Pull Request nem operar branches.
+  Brasil; tipo e escopo seguem os tokens da especificação. Use sempre que for
+  commitar ou o pedido for "commite", "faz o commit" ou "commita isso"; ao criar,
+  sugerir, revisar, validar, encurtar, traduzir ou corrigir mensagem de commit;
+  ao escolher o tipo (feat, fix, perf, refactor, chore, build, ci, docs, test),
+  o escopo ou breaking change, mesmo quando a palavra "commit" não aparece; ao
+  explicar a convenção de commits; ou ao dividir mudanças em commits. Não use
+  para abrir Pull Request, operar branches nem configurar ferramentas como
+  husky, commitlint ou semantic-release.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
