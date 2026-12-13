@@ -101,6 +101,9 @@ python scripts/validate_structure.py <caminho> --format json
 - Description acima de ~700 caracteres, ou `SKILL.md` acima de 500 linhas: mova conteúdo, não corte gatilhos.
 - Conhecimento de treino não é fonte: toda afirmação sensível a versão é confirmada online na documentação oficial antes da entrega.
 - Conflito entre a especificação oficial e uma convenção interna: siga a especificação e registre a convenção como decisão.
+- **Profundidade com pouco token:** o `SKILL.md` traz fluxo, regras de decisão e restrições; o detalhe normativo (cada caso, status, opção, armadilha) fica em `references/` focadas, carregadas só quando a tarefa pede. Uma referência por pergunta típica, não um arquivo-enciclopédia.
+- **Nível de exigência explícito:** distinga requisito normativo (MUST/SHOULD da RFC ou da especificação, com a seção), recomendação oficial (documentação do fornecedor) e convenção do catálogo. Convenção nunca é apresentada como requisito.
+- **Onde buscar:** toda referência técnica termina com a seção "Onde buscar quando esta referência não cobre", com a fonte oficial de cada tema (RFC, registro da IANA, especificação, documentação do fornecedor). Draft e preview aparecem marcados como tais.
 
 ## Restrições
 
@@ -119,6 +122,7 @@ python scripts/validate_structure.py <caminho> --format json
 
 - O validador termina com exit `0` na Skill entregue.
 - A revisão de atualidade foi feita online, com fonte oficial e data, e nenhuma afirmação depreciada ou removida permanece sem aviso.
+- Toda referência técnica tem "Onde buscar" e marca o nível de exigência das regras; o `SKILL.md` não repete o detalhe das referências.
 - Toda nota tem evidência ou status `NOT_VERIFIED`/`NOT_APPLICABLE` justificado.
 - Nenhuma afirmação de conformidade, maturidade ou benefício sem evidência correspondente.
 
