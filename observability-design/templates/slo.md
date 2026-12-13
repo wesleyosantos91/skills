@@ -26,7 +26,8 @@ Campos sem resposta ficam como "não informado". Meta de SLO só com acordo do n
 | Alerta | Burn rate | Janela longa | Janela curta | Ação |
 | --- | --- | --- | --- | --- |
 | Página | <14,4×> | <1 h> | <5 min> | <runbook> |
-| Ticket | <6×> | <6 h> | <30 min> | |
+| Página | <6×> | <6 h> | <30 min> | <runbook> |
+| Ticket | <1×> | <3 dias> | <6 h> | |
 
 ## Política
 

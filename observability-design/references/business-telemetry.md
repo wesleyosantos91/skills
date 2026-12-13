@@ -26,17 +26,26 @@ Padrão para fluxos com Outbox, Inbox, mensageria e OpenTelemetry. Adapte nomes 
 
 | Conceito | Campo no log JSON | Atributo de span |
 | --- | --- | --- |
-| Identidade de negócio | `business_id` | `businessId` |
-| Jornada | `journey_id` | `journeyId` |
-| Evento | `event_id` (igual em todas as tentativas) | `eventId` |
-| Etapa e resultado | `step`, `outcome`, `error_code` | idem |
+| Identidade de negócio | `business_id` | `<domain>.business.id` |
+| Jornada | `journey_id` | `<domain>.journey.id` |
+| Evento | `event_id` (igual em todas as tentativas) | `<domain>.event.id` |
+| Etapa e resultado | `step`, `outcome`, `error_code` | `<domain>.step`, `<domain>.outcome`, `error.type` |
 | Trace | `trace_id`, `span_id` | contexto OTel |
 | Deploy | `service`, `env`, `version` | resource attributes |
 
-IDs de negócio vão em logs e spans, **nunca** em tags de métrica. Se um ID não é confiável num ponto de falha, omita em vez de inventar.
+Atributos de span seguem a regra de nomes do OpenTelemetry: minúsculas, com namespace separado por ponto, sem camelCase, e sem usar namespaces reservados (`otel.*`, os da semconv). `error.type` é atributo da semconv. IDs de negócio vão em logs e spans, **nunca** em tags de métrica. Se um ID não é confiável num ponto de falha, omita em vez de inventar.
 
 ## Verificação
 
 - Teste de integração com receptor OTLP de teste que confere os nomes no payload recebido (não só a chamada ao registry).
 - Confira unidade efetiva dos timers e temporalidade (delta ou cumulativa) exportadas.
 - Cenários de replay e duplicata provando que o contador de transições não reconta.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Regras de nome de atributos e métricas | https://opentelemetry.io/docs/specs/semconv/general/naming/ |
+| Propagação de contexto por mensagem | https://opentelemetry.io/docs/specs/semconv/messaging/ |
+| Temporalidade (delta × cumulativa) e tipos de instrumento | https://opentelemetry.io/docs/specs/otel/metrics/ |
+| Micrometer (`MeterFilter`, observações) | https://docs.micrometer.io/micrometer/reference/ |

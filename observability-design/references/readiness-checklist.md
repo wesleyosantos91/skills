@@ -34,3 +34,11 @@ Classifique cada lacuna como Critical, High, Medium ou Low.
 
 - [ ] Retenção de logs definida (nunca ilimitada).
 - [ ] Cardinalidade estimada e dentro do orçamento.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| SLO e alertas | `slo-alerting.md` desta Skill e https://sre.google/workbook/ |
+| Probes de liveness e readiness | https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/ |
+| Postmortem sem culpa | https://sre.google/sre-book/postmortem-culture/ |

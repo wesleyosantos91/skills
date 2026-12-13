@@ -39,12 +39,12 @@ Garantir que um fluxo possa ser operado: saber se está saudável, por que degra
 
 1. **Pergunta operacional:** o que alguém de plantão precisa responder sobre este fluxo.
 2. **Sinais:** serviços → RED (taxa, erros, duração); recursos (pools, filas, threads) → USE (utilização, saturação, erros); sintetize nos sinais de ouro.
-3. **Métricas:** nome, tipo (contador, timer, gauge, distribution), unidade e tags. Estime o número de séries.
+3. **Métricas:** nome, tipo (contador, timer, gauge, distribution), unidade e tags. Estime o número de séries. Com OpenTelemetry, use os nomes das convenções semânticas (`http.server.request.duration` etc.) antes de criar nomes próprios.
 4. **Telemetria de negócio**, quando o fluxo tem marcos de negócio: siga `references/business-telemetry.md`.
 5. **Logs:** estruturados, com correlação (trace id, span id, IDs de negócio), nível adequado, sem dados pessoais nem segredos.
 6. **Traces:** spans nas fronteiras (HTTP, mensageria, banco, chamadas externas); propagação de contexto em execução assíncrona (em Java, inclusive Virtual Threads); amostragem.
-7. **SLI e SLO:** SLI calculável a partir de um sinal existente; SLO com janela e meta acordadas; error budget.
-8. **Alertas:** sobre sintomas do SLO (burn rate), não sobre causas isoladas; cada alerta com ação esperada e runbook.
+7. **SLI e SLO:** SLI calculável a partir de um sinal existente; SLO com janela e meta acordadas; error budget (fórmulas em `references/slo-alerting.md`).
+8. **Alertas:** sobre sintomas do SLO, por burn rate em duas janelas (14,4× em 1 h e 5 min; 6× em 6 h e 30 min; 1× em 3 dias e 6 h para ticket), não sobre causas isoladas; cada alerta com ação esperada e runbook.
 9. **Custo:** volume de séries, logs e spans; retenção; o que amostrar.
 10. **Verificação:** teste que prova a emissão de métricas e a correlação (receptor OTLP de teste; em Java/Micrometer, `SimpleMeterRegistry`), com comando e resultado registrados.
 
@@ -73,6 +73,7 @@ Mais: SLIs e SLOs propostos (aprovação pendente), alertas com ação e runbook
 | Arquivo | Carregar quando |
 | --- | --- |
 | `references/business-telemetry.md` | Fluxo com marcos de negócio (exemplos em Java/Micrometer), Outbox, mensageria ou jornadas entre serviços |
+| `references/slo-alerting.md` | Modo `slo`, alertas por burn rate, escolha de SLI, nomes de telemetria do OpenTelemetry |
 | `references/readiness-checklist.md` | Modo `readiness` |
 | `references/aws-cloudwatch.md` | Workloads na AWS com CloudWatch ou X-Ray |
 | `templates/slo.md` | Modo `slo` |
