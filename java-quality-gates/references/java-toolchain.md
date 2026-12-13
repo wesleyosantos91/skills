@@ -17,11 +17,27 @@
 
 ## Formatação com JDK recente
 
-`google-java-format` e `palantir-java-format` usam APIs internas do javac e podem quebrar numa versão nova do JDK; confirme o suporte na página de releases de cada um antes de adotá-los. O formatter Eclipse JDT (`templates/eclipse-java-formatter.xml`) não depende do javac. No Spotless, o `removeUnusedImports` usa o google-java-format por padrão: troque o engine para `cleanthat-javaparser-unnecessaryimport` (https://github.com/diffplug/spotless/tree/main/plugin-maven).
+Verificado em 12/12/2026. Diferencie duas perguntas: o formatter **roda** no JDK do build (runtime) e o formatter **entende** a sintaxe usada no código (linguagem). Respeite o formatter já adotado pelo projeto; troca de formatter é decisão registrada.
+
+| Formatter | Situação com Java 25 | Estado |
+| --- | --- | --- |
+| google-java-format | A 1.34.0 adicionou suporte a Instance Main Methods (JEP 512); use-a como versão **mínima** recomendada em projetos Java 25 com esse recurso (não é a mais recente: a linha 2.x já existe) | Suporte oficial (release notes) |
+| palantir-java-format | Roda no JDK 25 (a issue #1701 afirma que o erro de runtime foi corrigido na 2.71.0); não formata compact source files / instance `main` da JEP 512, falha reproduzida até a 2.103.0 (issue #1701, aberta) | Compatibilidade parcial |
+| Eclipse JDT (`templates/eclipse-java-formatter.xml`) | Não depende das APIs internas do javac | Valide com o código do projeto |
+
+- Spotless: confira a versão do plugin usada pelo projeto e a versão do formatter que ela fixa (o Spotless permite declarar a versão do google-java-format e do palantir). A verificação é rodar `spotless:check` no código real, inclusive em arquivos com a sintaxe nova.
+- O `removeUnusedImports` do Spotless usa o google-java-format por padrão: com outro formatter, troque o engine para `cleanthat-javaparser-unnecessaryimport` (https://github.com/diffplug/spotless/tree/main/plugin-maven).
+- Fontes: https://github.com/google/google-java-format/releases, https://github.com/palantir/palantir-java-format/releases, https://github.com/palantir/palantir-java-format/issues/1701.
 
 ## JUnit 6
 
-JUnit 6 foi lançado em 2025. ArchUnit tem módulo próprio (`archunit-junit6`, a partir da 1.5). Para o PIT, confirme na página do `pitest-junit5-plugin` o suporte à versão do JUnit do projeto antes de declarar o gate compatível.
+Verificado em 12/12/2026.
+
+- **ArchUnit:** módulo próprio `archunit-junit6` a partir da 1.5 (suporte oficial).
+- **PIT:** sem suporte oficial declarado ao JUnit 6. O README do `pitest-junit5-plugin` não cita JUnit 6, e a issue #113 (pedido de suporte à JUnit Platform 6) segue aberta. Configuração candidata para validar: `pitest-maven` 1.30.0 ou posterior da linha 1.30 (a 1.30.2 era a mais recente) com `pitest-junit5-plugin` 1.2.3 (citada no README; a página de releases mostrava a 1.2.2). Estado: **não validado** até o projeto executar.
+- **Validação obrigatória antes de declarar o gate:** rode os testes e o PIT e confirme no relatório que (1) os testes foram descobertos (número de testes > 0 e igual ao do Surefire no escopo), (2) os mutantes foram gerados e mortos por testes (não só `NO_COVERAGE`), (3) o `mutations.xml` foi gerado. Sem isso, o gate fica NOT RUN.
+- Não rebaixe o JUnit para fazer o PIT funcionar; registre a incompatibilidade e peça decisão.
+- Fontes: https://github.com/pitest/pitest-junit5-plugin, https://github.com/hcoles/pitest/releases, https://github.com/TNG/ArchUnit/releases.
 
 ## Manutenção
 
