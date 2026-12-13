@@ -69,3 +69,11 @@ Atualize especificação, catálogo e páginas técnicas impactadas, distinguind
 ## Fase 9 — Transições de estado
 
 Use os estados do catálogo do projeto ou, na falta dele, os de `feature-lifecycle.md`. Registre estado anterior, novo, data real, motivo, responsável e referência verificável. Passagem de tempo, testes aprovados ou publicação no Git não são aprovação humana.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Requisitos verificáveis e palavras-chave (MUST, SHOULD) | RFC 2119 e RFC 8174: https://www.rfc-editor.org/rfc/rfc8174 |
+| Cenários BDD | Referência Gherkin: https://cucumber.io/docs/gherkin/reference/ |
+| Mensagens de commit | Conventional Commits 1.0.0: https://www.conventionalcommits.org/en/v1.0.0/ |

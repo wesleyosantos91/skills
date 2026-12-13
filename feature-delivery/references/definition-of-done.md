@@ -60,3 +60,11 @@ Só uma pessoa responsável técnica aprova exceções; o agente pode propor e r
 5. Decisão, quem aprovou, data e referência verificável; o que não estiver disponível é marcado como tal, nunca inventado.
 
 Mesmo com exceção aprovada, a feature não fica **Concluída** enquanto houver critério obrigatório pendente.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Requisitos verificáveis e palavras-chave (MUST, SHOULD) | RFC 2119 e RFC 8174: https://www.rfc-editor.org/rfc/rfc8174 |
+| Cenários BDD | Referência Gherkin: https://cucumber.io/docs/gherkin/reference/ |
+| Mensagens de commit | Conventional Commits 1.0.0: https://www.conventionalcommits.org/en/v1.0.0/ |

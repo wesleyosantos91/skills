@@ -28,3 +28,12 @@ Preserve a estrutura existente do projeto; use as categorias para decidir onde c
 - Identificadores, comandos e nomes de API em código (`assim`), sem tradução.
 - Um exemplo completo e funcional vale mais que vários fragmentos.
 - Datas e versões explícitas quando o conteúdo depender delas.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Modelo Diátaxis | https://diataxis.fr/ |
+| Estilo de escrita técnica | Google developer documentation style guide: https://developers.google.com/style |
+| Changelog | Keep a Changelog: https://keepachangelog.com/ |
+| Versionamento | Semantic Versioning: https://semver.org/ |

@@ -33,3 +33,11 @@ Aplique ao avaliar ou criar Skills com `scripts/`, comandos de shell, acesso ext
 Leia o conteúdo integral antes de adotar, verifique a licença, trate scripts e links como não confiáveis e fixe a versão. Prefira adaptar a copiar.
 
 Falha crítica de segurança bloqueia aprovação, independentemente do Quality Score.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Riscos de aplicações com LLM (prompt injection, agência excessiva) | https://genai.owasp.org/llm-top-10/ |
+| Segurança de Skills | https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview |
+| Segredos e permissões no Claude Code | https://code.claude.com/docs/en/security |

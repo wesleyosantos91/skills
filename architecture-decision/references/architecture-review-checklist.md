@@ -40,3 +40,11 @@ Classifique cada achado como Critical, High, Medium ou Low, com evidência (`arq
 
 - Custo dominante identificado (computação, armazenamento, transferência) e proporcional à carga.
 - Pontos de extensão justificados por requisito, não especulação.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Pilares de arquitetura em nuvem (confiabilidade, segurança, custo, desempenho, operação, sustentabilidade) | AWS Well-Architected Framework: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html |
+| Formato e práticas de ADR | https://adr.github.io/ |
+| Diagramas | `c4-diagrams.md` desta Skill e https://c4model.com/ |

@@ -46,3 +46,12 @@ Antes de qualquer operação: confirme a branch atual (`git branch --show-curren
 - Commit já publicado: prefira `git revert`.
 - Nunca `push --force`; se for indispensável e autorizado, use `--force-with-lease`.
 - Nunca `reset --hard` sem confirmar o que será perdido.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Qualquer comando Git (opções, efeitos) | https://git-scm.com/docs |
+| `rebase --autosquash`, `cherry-pick -x`, `bisect run`, `reflog` | Página de cada comando em https://git-scm.com/docs |
+| Trailers (`Co-Authored-By`, `Refs`) | https://git-scm.com/docs/git-interpret-trailers |
+| Pull requests no GitHub | https://docs.github.com/en/pull-requests |

@@ -28,3 +28,10 @@
 - Todo achado tem cenário concreto de falha: entrada, estado e resultado errado.
 - Suspeita não confirmada não passa de Medium; diga o que falta para confirmar.
 - Severidade não é negociada pelo tamanho do diff nem pela urgência.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Severidade de vulnerabilidade | CVSS v4.0: https://www.first.org/cvss/ |
+| Práticas de code review | Google Engineering Practices: https://google.github.io/eng-practices/review/ |

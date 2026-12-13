@@ -20,3 +20,10 @@ Rode com banco e broker reais (Testcontainers ou ambiente isolado), com pelo men
 Injete falhas só no ambiente isolado de teste (por exemplo, constraint temporária no banco do teste), nunca por endpoint de produção.
 
 Registre o resultado de cada cenário: comando, estado (PASS, FAIL, NOT RUN) e saída resumida.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Testes com Kafka e PostgreSQL reais | https://testcontainers.com/ |
+| Inspeção de locks e conexões | https://www.postgresql.org/docs/current/view-pg-locks.html e https://www.postgresql.org/docs/current/monitoring-stats.html |

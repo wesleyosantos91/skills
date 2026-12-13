@@ -102,3 +102,11 @@ Uma Skill é **autossuficiente**: funciona copiada sozinha para outro lugar, sem
 | `CTX-*` | alerta | 4 | Mover conteúdo para `references/` ou `templates/`; encurtar a description |
 | `INSTR-EMPTY` | erro | 1 | Escrever as instruções |
 | `PKG-*` | erro | 1 | Refazer o pacote com uma única pasta de Skill na raiz e caminhos seguros |
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Formato de Skill (frontmatter, limites, estrutura) | https://agentskills.io/specification |
+| Skills no Claude Code | https://code.claude.com/docs/en/skills |
+| Boas práticas de autoria | https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices |

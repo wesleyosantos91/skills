@@ -38,3 +38,13 @@ Documentação oficial: requisitos de sistema e notas de versão do Spring Boot 
 ## Verificação por passo
 
 Build completo com testes, gates de qualidade (cobertura, mutação quando o risco for alto), testes de integração com Testcontainers e inicialização da aplicação com o health check.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Notas de versão e guias de migração do Spring Boot | https://github.com/spring-projects/spring-boot/wiki |
+| Receitas automáticas de migração | OpenRewrite: https://docs.openrewrite.org/recipes/java/spring/boot4 |
+| Candidatos de atualização no Maven | https://www.mojohaus.org/versions/versions-maven-plugin/ |
+| Herança e BOMs efetivos | https://maven.apache.org/plugins/maven-help-plugin/effective-pom-mojo.html |
+| Vulnerabilidades conhecidas | https://github.com/advisories e https://nvd.nist.gov/ |

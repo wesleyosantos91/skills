@@ -55,3 +55,13 @@ Verificado em 12/12/2026.
 1. Nova regra ArchUnit: derive de um documento de arquitetura e cite a fonte no código.
 2. Escopo do PIT e exclusões do JaCoCo, se repetidos em scripts do harness, ficam sincronizados com o build.
 3. Depois de mudar a configuração de um gate, prove que ele ainda reprova violações: rode contra uma cópia com uma violação proposital e confirme o FAIL.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Spotless (Maven e Gradle) | https://github.com/diffplug/spotless |
+| Checkstyle (checks, versões) | https://checkstyle.org/ |
+| JaCoCo (goals, agregação) | https://www.jacoco.org/jacoco/trunk/doc/ |
+| PIT | https://pitest.org/ |
+| ArchUnit | https://www.archunit.org/userguide/html/000_Index.html |

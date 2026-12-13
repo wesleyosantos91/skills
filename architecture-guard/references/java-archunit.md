@@ -49,3 +49,10 @@ Adapte pacotes e camadas às decisões aceitas do projeto; o exemplo não é a a
 ## Regras com código legado
 
 `FreezingArchRule.freeze(regra)` registra as violações atuais e reprova só as novas. Use para adotar uma regra sem bloquear o time, com plano para reduzir o estoque; nunca para esconder violação nova.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| API de regras, camadas, slices, freeze | ArchUnit User Guide: https://www.archunit.org/userguide/html/000_Index.html |
+| Integração com JUnit 5/6 | Mesmo guia, seção "JUnit Support", e https://github.com/TNG/ArchUnit/releases |

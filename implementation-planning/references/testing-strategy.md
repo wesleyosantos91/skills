@@ -20,3 +20,11 @@ A estratégia diz **o que** testar e **por quê**. Testes existem para detectar 
 - Comece pelo nível mais barato que prova o comportamento; suba só quando o risco exigir (integração para SQL e transação, não para regra pura).
 - Siga as convenções de nome e execução do projeto (por exemplo, `*Test` e `*IT` em Java).
 - Os limites de cobertura e mutação do projeto não mudam por causa da tarefa.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Cenários BDD | https://cucumber.io/docs/gherkin/reference/ |
+| Testes com dependências reais | https://testcontainers.com/ |
+| Testes de contrato | https://docs.pact.io/ e https://docs.spring.io/spring-cloud-contract/reference/ |

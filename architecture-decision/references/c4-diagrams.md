@@ -44,3 +44,11 @@ C4Container
 ```
 
 Fluxos dinâmicos (sequência de chamadas, compensações) ficam melhor em `sequenceDiagram` do Mermaid do que em C4.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Notação e níveis do C4 | https://c4model.com/ |
+| Sintaxe C4 no Mermaid | https://mermaid.js.org/syntax/c4.html |
+| Structurizr DSL | https://docs.structurizr.com/dsl |

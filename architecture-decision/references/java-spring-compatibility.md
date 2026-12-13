@@ -20,3 +20,11 @@ Ferramentas de detecção e setup só informam e avisam; nunca alteram o runtime
 - Plugins de build e ferramentas leem o class file do Java alvo: confira o suporte de JaCoCo, PIT, ArchUnit, Mockito e Byte Buddy à versão de Java do app antes de declarar compatibilidade.
 - Toolchains Maven: o JDK que compila pode diferir do JDK no PATH; use `mvn -v` (e o `maven-toolchains-plugin`, se configurado) para registrar o efetivo.
 - Virtual Threads (Java 21+) e outras capacidades da plataforma são decisões arquiteturais, não efeitos automáticos do upgrade.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Versão mínima e máxima de Java por versão do Spring Boot | https://docs.spring.io/spring-boot/system-requirements.html (na versão exata) |
+| Linhas suportadas e prazos | API oficial: https://api.spring.io/projects/spring-boot/generations (cabeçalho `Accept: application/hal+json`) |
+| Roteiro de suporte do JDK | https://www.oracle.com/java/technologies/java-se-support-roadmap.html |

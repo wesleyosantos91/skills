@@ -18,3 +18,11 @@
 | Qualidade | Spotless, Checkstyle, JaCoCo, PIT |
 | Observabilidade | Actuator, Micrometer, OpenTelemetry (agente ou starter) |
 | Runtime | Virtual Threads (`spring.threads.virtual.enabled`), GraalVM native, AOT / CDS no Dockerfile |
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| POM efetivo e herança | https://maven.apache.org/plugins/maven-help-plugin/effective-pom-mojo.html |
+| Árvore de dependências | https://maven.apache.org/plugins/maven-dependency-plugin/tree-mojo.html e `gradle dependencies` (https://docs.gradle.org/current/userguide/viewing_debugging_dependencies.html) |
+| Propriedades e auto-configuração do Spring Boot | https://docs.spring.io/spring-boot/reference/ |

@@ -89,3 +89,12 @@ Regras de medição:
 | High | Bloqueia aprovação: Gate 1 em FAIL, conteúdo tecnicamente errado que gera defeito, permissão excessiva |
 | Medium | Degrada resultado ou acionamento: description sem gatilho, contradição, contexto excessivo |
 | Low | Melhoria de manutenção ou estilo |
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Formato de Skill (frontmatter, limites, estrutura) | https://agentskills.io/specification |
+| Skills no Claude Code | https://code.claude.com/docs/en/skills |
+| Boas práticas de autoria | https://docs.claude.com/en/docs/agents-and-tools/agent-skills/best-practices |
+| Avaliação de acionamento e comportamento | https://code.claude.com/docs/en/plugins-reference (comando `claude plugin eval`) |

@@ -44,3 +44,11 @@ No relatório da Skill (fora da pasta da Skill), inclua a tabela:
 
 | Afirmação | Arquivo:linha | Estado | Fonte oficial | Consultado em |
 | --- | --- | --- | --- | --- |
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Ciclo de vida de versões (EOL) | Página oficial de suporte ou roadmap de cada projeto (por exemplo, a API de gerações do Spring ou o roadmap do JDK) |
+| Depreciações e remoções | Notas de versão e guias de migração oficiais do projeto |
+| Vulnerabilidades | https://github.com/advisories e https://nvd.nist.gov/ |

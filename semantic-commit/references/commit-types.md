@@ -58,3 +58,11 @@ Refs: #142
 | `fix: Corrigido o bug.` | Particípio, maiúscula, ponto final, vago | `fix(checkout): corrige total com cupom expirado` |
 | `update stuff` | Sem tipo, inglês, vago | `chore: atualiza configuração do editor` |
 | `feat(pedidos): adiciona cancelamento e corrige frete` | Duas mudanças | Dois commits: `feat` e `fix` |
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Especificação dos tipos, escopo, `!` e `BREAKING CHANGE` | Conventional Commits 1.0.0: https://www.conventionalcommits.org/en/v1.0.0/ |
+| Relação com versões (MAJOR, MINOR, PATCH) | Semantic Versioning: https://semver.org/ |
+| Trailers | https://git-scm.com/docs/git-interpret-trailers |

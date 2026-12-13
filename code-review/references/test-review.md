@@ -23,3 +23,11 @@
 ## Saída
 
 Liste testes faltantes com o risco que cada um cobriria e a severidade correspondente (ver `severity-matrix.md`). Para números de cobertura e mutação, execute as ferramentas do projeto (em Java: JaCoCo e PIT) e leia os relatórios.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Recursos de teste (JUnit, parametrizados, extensões) | https://docs.junit.org/current/user-guide/ |
+| Mutation testing | https://pitest.org/ |
+| Testes no Spring | https://docs.spring.io/spring-boot/reference/testing/ |

@@ -32,3 +32,19 @@
 - Artefato imutável promovido entre ambientes, não reconstruído.
 
 Classifique os achados com `severity-matrix.md`.
+
+## GitHub Actions: armadilhas frequentes
+
+- **Script injection:** não interpole `${{ github.event.* }}` (título de PR, branch, corpo de issue) direto em `run:`; passe por variável de ambiente (`env: TITLE: ${{ github.event.pull_request.title }}` e use `"$TITLE"`).
+- `actions/checkout` com `persist-credentials: false` quando o job não precisa fazer push.
+- `concurrency` com `cancel-in-progress` em PRs para não acumular execuções.
+- Workflows disparados por `pull_request_target` ou `workflow_run` rodam com segredos: nunca executam código do PR.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Endurecimento de GitHub Actions (permissões, script injection, `pull_request_target`, pin por SHA) | https://docs.github.com/en/actions/reference/security/secure-use |
+| OIDC para nuvem | https://docs.github.com/en/actions/concepts/security/openid-connect |
+| Avaliação automática de práticas do repositório | OpenSSF Scorecard: https://scorecard.dev/ |
+| Proveniência de build | https://slsa.dev/ |

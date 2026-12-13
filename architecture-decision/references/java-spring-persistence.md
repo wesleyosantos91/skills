@@ -49,3 +49,12 @@ void persistenceFollowsAdr00NN() {
 ```
 
 - Nunca adicione, remova ou afrouxe uma regra arquitetural para obter PASS.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Spring JDBC (`JdbcClient`) | https://docs.spring.io/spring-framework/reference/data-access/jdbc.html |
+| Spring Data JDBC | https://docs.spring.io/spring-data/relational/reference/jdbc.html |
+| Spring Data JPA | https://docs.spring.io/spring-data/jpa/reference/ |
+| Hibernate ORM (fetch, batch, cache) | https://hibernate.org/orm/documentation/ |

@@ -27,3 +27,11 @@ O objetivo é aprender e prevenir, não atribuir culpa. Analise evidências forn
 - Não invente horários, métricas nem impacto.
 - Dados pessoais e segredos não entram no relatório.
 - Sem culpa individual: descreva decisões no contexto da informação disponível na hora.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Resposta a incidentes e postmortem sem culpa | Google SRE Book: https://sre.google/sre-book/managing-incidents/ e https://sre.google/sre-book/postmortem-culture/ |
+| Bisect para achar o commit causador | https://git-scm.com/docs/git-bisect |
+| Diagnóstico da JVM (dumps, JFR) | Guia de troubleshooting da versão do JDK: https://docs.oracle.com/en/java/javase/ |

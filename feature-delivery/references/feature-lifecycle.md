@@ -36,3 +36,11 @@ Registre data, escopo anterior, alteração, motivo, impactos (requisitos, BDD, 
 ## Dependências
 
 Relacione cada dependência por ID, contrato necessário, condição de liberação e impacto de atraso. Distinga dependência obrigatória de simples relação. Dependência não cadastrada é pendência, sem link para arquivo inexistente.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Requisitos verificáveis e palavras-chave (MUST, SHOULD) | RFC 2119 e RFC 8174: https://www.rfc-editor.org/rfc/rfc8174 |
+| Cenários BDD | Referência Gherkin: https://cucumber.io/docs/gherkin/reference/ |
+| Mensagens de commit | Conventional Commits 1.0.0: https://www.conventionalcommits.org/en/v1.0.0/ |

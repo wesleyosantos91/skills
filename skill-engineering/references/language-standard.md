@@ -37,3 +37,11 @@ Pull Request, Code Review, Clean Architecture, Domain-Driven Design, Event-Drive
 - `description` em inglês, placeholder ("Skill importada…") ou com variável não resolvida (`$name`).
 - Texto sem acentuação ("decisao", "padroes") ou com caractere U+FFFD (encoding corrompido).
 - Títulos em inglês com corpo em português, ou o contrário, sem que seja termo consolidado.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Palavras-chave de requisito | RFC 2119 e RFC 8174: https://www.rfc-editor.org/rfc/rfc8174 |
+| Mensagens de commit | https://www.conventionalcommits.org/en/v1.0.0/ |
+| Estilo de escrita técnica | https://developers.google.com/style |
