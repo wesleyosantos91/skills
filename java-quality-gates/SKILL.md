@@ -74,7 +74,7 @@ Se o projeto tiver scripts de harness, prefira-os: eles podem combinar etapas e 
 | --- | --- |
 | JaCoCo falha "sem dados" | Testes não rodaram com o agente na mesma execução; rode `verify`, não só `report` |
 | PIT lento | Restrinja `targetClasses` e informe o escopo usado |
-| Plugin incompatível com a versão do JDK | Registre a versão e a incompatibilidade; não troque a ferramenta sem decisão |
+| Plugin incompatível com a versão do JDK | Confira a versão mínima em `references/java-toolchain.md`; registre a incompatibilidade e não troque a ferramenta sem decisão |
 
 ## Contrato de saída
 

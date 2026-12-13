@@ -15,6 +15,17 @@
 - Política recomendada: meta **por módulo**, sem compensação entre módulos. O agregado serve para visão geral, não para aprovação. Código gerado fica fora da meta, com exclusão declarada.
 - PIT em multi-módulo: rode por módulo (ou com o plugin agregador) e registre o escopo de cada execução.
 
+## Versões mínimas por JDK
+
+Verificado em 12/12/2026. Versão de bytecode nova sem suporte na ferramenta costuma aparecer como erro de instrumentação, cobertura zerada ou build falhando.
+
+| Ferramenta | Java 25 | Fonte |
+| --- | --- | --- |
+| JaCoCo | 0.8.14 ou superior (suporte oficial; a 0.8.13 era experimental). Java 26: 0.8.15; Java 27: 0.8.16 | https://www.jacoco.org/jacoco/trunk/doc/changes.html |
+| Gradle | 9.1.0 ou superior para rodar e para toolchain Java 25 | https://docs.gradle.org/current/userguide/compatibility.html |
+| PIT | Sem versão mínima declarada; a 1.25.8 corrigiu mutadores de `BigDecimal`/`BigInteger` no Java 25 e a 1.30.1 atualizou o ASM. Use a linha 1.30 e confirme no relatório | https://github.com/hcoles/pitest/releases |
+| Checkstyle | Fixe a versão atual como dependência do plugin (abaixo) | https://checkstyle.org/releasenotes.html |
+
 ## Formatação com JDK recente
 
 Verificado em 12/12/2026. Diferencie duas perguntas: o formatter **roda** no JDK do build (runtime) e o formatter **entende** a sintaxe usada no código (linguagem). Respeite o formatter já adotado pelo projeto; troca de formatter é decisão registrada.

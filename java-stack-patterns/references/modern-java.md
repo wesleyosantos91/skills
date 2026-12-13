@@ -12,6 +12,8 @@ Documentação oficial: JEPs (https://openjdk.org/jeps/0), recursos por versão 
 | Sequenced collections | 21 | `getFirst()`, `getLast()`, `reversed()` |
 | Unnamed variables `_` | 22 | Variáveis e padrões não usados |
 | Stream gatherers | 24 | Operações intermediárias customizadas |
+| Corpo de construtor flexível (validação antes de `super(...)`) | 25 | Validar argumentos antes de delegar |
+| Import de módulo (`import module java.base;`) e arquivos-fonte compactos | 25 | Scripts e protótipos |
 | Scoped values | 25 | Substituto de `ThreadLocal` imutável para Virtual Threads |
 | Structured concurrency | preview (25) | Subtarefas com ciclo de vida conjunto |
 
@@ -37,7 +39,7 @@ String message(PaymentResult result) {
     return switch (result) {            // exaustivo: sem default
         case Approved a -> "Aprovado: " + a.authorizationId();
         case Declined(var reason) -> "Recusado: " + reason;
-        case Pending p -> "Pendente";
+        case Pending _ -> "Pendente";                // `_`: variável não usada (Java 22+)
     };
 }
 ```
@@ -63,4 +65,4 @@ OrderDetail detail(String orderId) throws InterruptedException {
 }
 ```
 
-Como é preview, a API muda entre versões: confira o JEP da versão do projeto antes de usar.
+Como é preview, a API muda entre versões (o JDK 26 trouxe nova rodada de preview): confira o JEP da versão do projeto antes de usar. Em produção sem `--enable-preview`, use `ExecutorService` de Virtual Threads com `try-with-resources`.
