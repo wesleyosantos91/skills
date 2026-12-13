@@ -6,7 +6,8 @@ description: >-
   changelog), organizada pelo modelo Diátaxis, com exemplos verificáveis e sem
   afirmar o que não foi comprovado. Use quando a tarefa envolver documentação ou
   quando código, comportamento, configuração ou comandos mudarem. Não use para
-  alterar requisitos aprovados ou ADRs aceitos sem autorização.
+  alterar requisitos aprovados ou ADRs aceitos sem autorização, nem para revisão
+  só de estilo e clareza de um texto.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
