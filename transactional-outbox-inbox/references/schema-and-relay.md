@@ -69,6 +69,8 @@ WHERE event_id = :eventId AND claim_token = :token AND published_at IS NULL
   AND claimed_until > CURRENT_TIMESTAMP;
 ```
 
+Para preservar a ordem por agregado com várias réplicas, acrescente ao `WHERE` do claim: `AND NOT EXISTS (SELECT 1 FROM order_outbox p WHERE p.aggregate_id = order_outbox.aggregate_id AND p.published_at IS NULL AND p.occurred_at < order_outbox.occurred_at)`, com índice em `(aggregate_id, occurred_at) WHERE published_at IS NULL`. Um evento com falha terminal bloqueia os seguintes do mesmo agregado; isso precisa de alerta.
+
 Zero linhas atualizadas significa que outro dono assumiu: registre e não repita a operação. Em PostgreSQL, `CURRENT_TIMESTAMP` é o início da transação; como as transações são curtas, isso é aceitável.
 
 ## Backoff com equal jitter

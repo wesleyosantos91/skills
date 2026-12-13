@@ -49,7 +49,7 @@ Conter falhas de dependências remotas sem amplificá-las: cada chamada tem limi
 | `429` | Sim, respeitando `Retry-After` |
 | `408` | Sim, se idempotente |
 | Timeout de leitura em operação **não** idempotente | Não (o efeito pode ter ocorrido); use chave de idempotência (`Idempotency-Key`) aceita pela dependência |
-| Outros `4xx` (400, 401, 403, 404, 409, 422) | **Não**: repetir não muda o resultado |
+| Outros `4xx` (400, 401, 403, 404, 409, 422) | **Não**: repetir não muda o resultado. Exceção: `409` de `Idempotency-Key` ainda em processamento pode ser repetido depois, com a mesma chave |
 | `500` | Só se a dependência documentar como transitório |
 
 ## Regras de decisão

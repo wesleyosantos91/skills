@@ -56,6 +56,9 @@ Tornar a publicação de eventos consistente com o estado do banco e o consumo i
 - Um processo pausado além do lease pode publicar uma cópia física: aceito, porque a Inbox deduplica.
 - Change Data Capture (Debezium) é alternativa ao relay por polling: decisão registrada em ADR.
 - Transações do Kafka não tornam banco e Kafka atômicos; não as use como substituto da Outbox.
+- **Ordem por agregado:** com várias réplicas e `SKIP LOCKED`, dois eventos do mesmo agregado podem sair fora de ordem. Se o consumidor depende da ordem, reivindique só a pendência mais antiga de cada agregado (o claim ignora agregados com evento anterior pendente) ou faça o consumidor tolerar desordem com versão do agregado. Declare qual das duas.
+- **Falha persistente:** defina um limite de tentativas; ao atingi-lo, mantenha a linha, marque-a como falha terminal e alerte. Nunca apague a pendência.
+- No produtor Kafka, mantenha `enable.idempotence=true` (padrão desde o Kafka 3.0) e `acks=all`: reduz duplicatas no broker, mas não dispensa a Inbox.
 
 ## Restrições
 

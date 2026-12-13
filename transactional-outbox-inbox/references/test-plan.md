@@ -14,6 +14,8 @@ Rode com banco e broker reais (Testcontainers ou ambiente isolado), com pelo men
 | 8 | Mesma mensagem entregue três vezes ao consumidor | Um efeito; offsets ou ACKs confirmados |
 | 9 | Falha SQL depois de reservar a Inbox | Rollback da Inbox e do efeito; mensagem reentregue e aplicada após correção |
 | 10 | Mesmo `eventId` com conteúdo diferente | Erro observável, sem efeito |
+| 11 | Dois eventos do mesmo agregado com duas réplicas do relay (se a ordem for exigida) | Publicados na ordem de `occurred_at` |
+| 12 | Pendência atinge o limite de tentativas | Linha mantida, marcada como falha terminal, alerta disparado |
 
 Injete falhas só no ambiente isolado de teste (por exemplo, constraint temporária no banco do teste), nunca por endpoint de produção.
 

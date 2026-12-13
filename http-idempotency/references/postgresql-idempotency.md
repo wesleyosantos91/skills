@@ -1,6 +1,6 @@
 # Idempotência HTTP com PostgreSQL
 
-Documentação oficial: `INSERT ... ON CONFLICT` (https://www.postgresql.org/docs/current/sql-insert.html); Problem Details, RFC 9457 (https://www.rfc-editor.org/rfc/rfc9457).
+Documentação oficial: `INSERT ... ON CONFLICT` (https://www.postgresql.org/docs/current/sql-insert.html); Problem Details, RFC 9457 (https://www.rfc-editor.org/rfc/rfc9457); Idempotency-Key, draft -09 (https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/).
 
 ## Tabela
 
@@ -35,7 +35,9 @@ ON CONFLICT (client_id, operation, key_hash) DO NOTHING;
 ```
 
 - 1 linha: dono da chave; processe.
-- 0 linhas: `SELECT` do registro existente (READ COMMITTED) e decida: hash diferente → 409; `COMPLETED` → replay; `PROCESSING` → espera limitada (poll com intervalo curto) e depois 409 ou 503 com `Retry-After`; `FAILED` → regra do projeto (reprocessar ou repetir o erro).
+- 0 linhas: `SELECT` do registro existente (READ COMMITTED) e decida: hash diferente → 422; `COMPLETED` → replay; `PROCESSING` → espera limitada (poll com intervalo curto) e depois 409; `FAILED` → regra do projeto (reprocessar ou repetir o erro).
+
+Reserva, efeito e conclusão na **mesma transação** é o desenho mais simples: a segunda requisição concorrente fica bloqueada no índice único até o commit da primeira e então lê `COMPLETED`; se a primeira fizer rollback, a segunda insere e vira dona. Mantenha essa transação curta e com timeout.
 
 Dentro de uma transação maior, a violação de unicidade aborta a transação no PostgreSQL. Use `ON CONFLICT DO NOTHING` ou um `SAVEPOINT` antes do insert.
 
@@ -57,12 +59,13 @@ Se o efeito precisa de confirmação externa (por exemplo, publicação no broke
 | # | Cenário | Esperado |
 | --- | --- | --- |
 | 1 | Mesma chave e mesmo payload, duas vezes | Mesma resposta, um recurso |
-| 2 | Mesma chave e payload diferente | 409, nenhum recurso novo |
+| 2 | Mesma chave e payload diferente | 422, nenhum recurso novo |
 | 3 | N requisições concorrentes com a mesma chave em duas réplicas | Um recurso; as demais recebem replay ou resposta de "em processamento" |
 | 4 | Restart das instâncias entre as tentativas | Replay com os mesmos IDs (decisão vem do banco) |
 | 5 | Falha transitória durante o processamento | Chave não fica presa; retry posterior conclui |
 | 6 | Chave ausente ou inválida | 400 sem persistência |
 | 7 | Mesma chave em operações diferentes | Tratadas como independentes |
 | 8 | Registro expirado | Comportamento documentado (nova criação permitida) |
+| 9 | Instância cai depois de reservar e antes de concluir | A chave não fica presa: rollback (mesma transação) ou retomada após o lease |
 
 Use banco real (Testcontainers) nos cenários 3 a 5.
