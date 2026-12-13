@@ -1,14 +1,14 @@
 ---
 name: performance-optimization
 description: >-
-  Independente de stack; referências para JVM e para testes de carga com k6.
-  Conduz engenharia de desempenho com medição antes e depois, protocolo
-  reproduzível e trade-offs: latência p95/p99, throughput, CPU, memória, GC,
-  concorrência, pools, SQL, índices, lotes e I/O; inclui modo de benchmark
-  comparativo justo entre tecnologias. Use quando houver problema ou requisito de
-  desempenho, mudança em caminho quente ou decisão que dependa de desempenho. Não
-  use para otimizar sem medição, inventar metas, nem para tuning específico da
-  JVM (coletor, flags, heap em container) ou microbenchmark JMH.
+  Independente de stack; referência para testes de carga com k6. Conduz
+  engenharia de desempenho com medição antes e depois, protocolo reproduzível e
+  trade-offs: latência p95/p99, throughput, CPU, memória, concorrência, pools,
+  SQL, índices, N+1, cache, lotes e I/O, além de benchmark comparativo justo.
+  Use quando houver problema ou requisito de desempenho, mudança em caminho
+  quente ou decisão que dependa de desempenho. Não use para otimizar sem medição
+  nem inventar metas; em Java, não use para runtime da JVM (GC, flags, JFR,
+  virtual threads, CDS/AOT), microbenchmark JMH ou comparação entre frameworks.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"

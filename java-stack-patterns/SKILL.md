@@ -2,13 +2,12 @@
 name: java-stack-patterns
 description: >-
   Exclusiva para projetos Java. Aplica e revisa padrões idiomáticos de Java
-  moderno (records, sealed, pattern matching, Virtual Threads, structured
-  concurrency) e dos frameworks Spring Boot, Quarkus, Micronaut e Jakarta EE /
-  MicroProfile: injeção, configuração tipada, REST, persistência, mensageria,
+  moderno (records, sealed, pattern matching) e dos frameworks Spring Boot,
+  Quarkus, Micronaut e Jakarta EE / MicroProfile: injeção, configuração tipada, REST, persistência, mensageria,
   agendamento, cache, segurança e testes, com antipadrões a evitar. Use ao
   escrever ou revisar código Java nesses frameworks ou iniciar um projeto Java.
-  Não use em projetos de outras linguagens, para tuning da JVM nem para migração
-  de versão ou de framework.
+  Não use em projetos de outras linguagens, para projeto de concorrência e
+  virtual threads, tuning da JVM nem migração de versão ou de framework.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"

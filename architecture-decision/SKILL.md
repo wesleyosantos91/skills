@@ -1,9 +1,10 @@
 ---
 name: architecture-decision
 description: >-
-  Método independente de stack, com referências específicas de Java/Spring. Conduz decisões técnicas fundamentadas (alternativas, critérios, trade-offs,
-  reversibilidade, evidências) e as registra em ADR ou documento de system design,
-  com diagramas C4 quando úteis. Use quando uma mudança exigir escolher tecnologia,
+  Independente de stack; referências para Java/Spring. Conduz decisões técnicas
+  fundamentadas (alternativas, critérios, trade-offs, reversibilidade,
+  evidências) e as registra em ADR ou documento de system design, com diagramas
+  C4 quando úteis. Use quando uma mudança exigir escolher tecnologia,
   padrão ou estrutura, contrariar um ADR, desenhar um sistema novo ou revisar uma
   arquitetura. Não use para checar conformidade com decisões já aceitas.
 metadata:
