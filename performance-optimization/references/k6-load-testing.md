@@ -35,7 +35,8 @@ export default function () {
 }
 ```
 
-- Executor de taxa de chegada (`*-arrival-rate`) mede o sistema sob carga aberta; executores por VUs fecham o laço e escondem a saturação.
+- Executor de taxa de chegada (`*-arrival-rate`) mede o sistema sob carga aberta; executores por VUs fecham o laço e escondem a saturação (coordinated omission).
+- **Confira `dropped_iterations`:** se o k6 não tiver VUs livres para manter a taxa, ele descarta iterações e a carga real fica menor que a planejada. Valor acima de zero invalida o degrau; aumente `maxVUs` ou registre a saturação do gerador. Um threshold `dropped_iterations: ['count==0']` torna isso explícito.
 - `BASE_URL` por variável de ambiente; sem credenciais no script.
 - Thresholds vêm do critério definido antes da execução.
 - Rode o gerador de carga fora do contêiner medido e confira que ele próprio não é o gargalo.
@@ -47,3 +48,12 @@ k6 run -e BASE_URL=http://localhost:8080 --summary-export=target/performance/str
 ```
 
 Guarde o resumo (para formato próprio, a documentação do k6 recomenda `handleSummary()`) e, para análise detalhada, exporte as métricas (`--out json=...` ou para o backend de métricas do projeto).
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Executores e cenários | https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/ |
+| Métricas embutidas (`dropped_iterations`, `http_req_*`) | https://grafana.com/docs/k6/latest/using-k6/metrics/reference/ |
+| Thresholds | https://grafana.com/docs/k6/latest/using-k6/thresholds/ |
+| Resumo customizado (`handleSummary`) | https://grafana.com/docs/k6/latest/results-output/end-of-test/custom-summary/ |

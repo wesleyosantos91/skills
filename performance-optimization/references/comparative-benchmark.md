@@ -31,3 +31,11 @@ Para comparar tecnologias ou implementações (frameworks, linguagens, drivers, 
 - Tabela por cenário e degrau, com dispersão.
 - Ressalvas: o que favorece cada implementação, configurações não exploradas, diferenças de maturidade.
 - Conclusão restrita ao workload medido; não generalize.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Microbenchmark de JVM (quando o alvo é código, não serviço) | JMH: https://github.com/openjdk/jmh |
+| Cenários de carga | `k6-load-testing.md` desta Skill e https://grafana.com/docs/k6/latest/ |
+| Limites de CPU e memória do contêiner | https://docs.docker.com/engine/containers/resource_constraints/ |
