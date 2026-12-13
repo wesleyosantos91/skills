@@ -26,7 +26,7 @@ mark(eventID)   // se handle falhar depois de efeitos parciais, ou se duas répl
 ```java
 @Transactional
 public void handle(OrderEvent event) {
-    // PK em event_id: a segunda inserção viola a constraint dentro da mesma transação
+    // PK em event_id: ON CONFLICT DO NOTHING devolve 0 linhas para a duplicata, sem abortar a transação
     int inserted = jdbc.update(
         "INSERT INTO inbox(event_id, received_at) VALUES (?, now()) ON CONFLICT DO NOTHING",
         event.eventId());

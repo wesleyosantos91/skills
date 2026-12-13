@@ -32,10 +32,10 @@ Evoluir contratos de evento sem quebrar produtores nem consumidores: o `.avsc` v
 
 | Tema | Padrão recomendado | Quando mudar |
 | --- | --- | --- |
-| Subject naming | `TopicRecordNameStrategy` quando o tópico tem vários tipos de evento; `TopicNameStrategy` com um tipo por tópico | Registre em ADR |
+| Subject naming | `TopicNameStrategy` com um tipo por tópico; com vários tipos no mesmo tópico, `TopicRecordNameStrategy`, ou `TopicNameStrategy` com união de tipos por schema references (exige `use.latest.version=true` no serializer) | Registre em ADR |
 | Compatibilidade | `BACKWARD_TRANSITIVE` (consumidores atualizados primeiro, leem todo o histórico retido) | `FORWARD_TRANSITIVE` se produtores sobem primeiro; `FULL_TRANSITIVE` se a ordem não é controlada |
 | Registro | `auto.register.schemas=false` nas aplicações; registro pelo pipeline após checagem | — |
-| Leitura | `use.latest.version` só com motivo; leitor com o schema gerado na build | — |
+| Leitura | Leitor com o schema gerado na build; `use.latest.version` só com motivo (por exemplo, união por references) | — |
 
 ## Fluxo de execução
 
@@ -53,7 +53,7 @@ Novo tipo de evento ou novo tópico versionado (`orders.events.v2`), período de
 
 ## Restrições
 
-- Não registre schema incompatível no subject principal para testar; use um subject temporário e remova-o.
+- Não registre schema para testar: use o endpoint de compatibilidade (passo 3), que não grava nada.
 - Não troque a política de compatibilidade para aceitar uma mudança.
 - Não fixe o schema ID no código; o serializer resolve.
 - Não coloque dados pessoais no evento sem necessidade; se houver, justifique a finalidade e minimize.

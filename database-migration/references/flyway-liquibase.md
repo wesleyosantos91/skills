@@ -19,6 +19,7 @@ Documentação oficial: Flyway (https://documentation.red-gate.com/flyway), Liqu
 
 ## Spring Boot
 
+- Spring Boot 4: a autoconfiguração de cada ferramenta vem do starter próprio (`spring-boot-starter-flyway`, `spring-boot-starter-liquibase`); só `flyway-core` no classpath não basta mais. Com PostgreSQL, o Flyway também precisa de `flyway-database-postgresql`.
 - Flyway e Liquibase rodam na inicialização quando estão no classpath; em ambientes com várias réplicas, só uma aplica (lock da ferramenta), as demais esperam.
 - Migração longa na inicialização atrasa o health check: considere rodar a migração como etapa separada do deploy.
 
