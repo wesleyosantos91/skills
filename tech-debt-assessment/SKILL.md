@@ -28,7 +28,7 @@ Transformar a sensação de "código ruim" num backlog priorizado e justificáve
 
 ## Fluxo de execução
 
-1. **Varredura:**
+1. **Varredura** (comandos em `references/debt-signals.md`):
    - marcadores `TODO`, `FIXME`, `HACK`, `XXX` (com idade pelo `git blame`);
    - duplicação de regra de negócio;
    - dependências desatualizadas, sem manutenção ou com vulnerabilidade conhecida;
@@ -51,7 +51,7 @@ Transformar a sensação de "código ruim" num backlog priorizado e justificáve
 ## Regras de decisão
 
 - Item sem evidência (arquivo e linha, métrica, incidente) não entra.
-- Código que quase não muda e não falha raramente merece prioridade, mesmo que seja feio.
+- Código estável (quase não muda e não falha) raramente merece prioridade, mesmo que seja feio.
 - Débito aceito é registrado com motivo e data de revisão.
 
 ## Restrições
@@ -65,3 +65,9 @@ Transformar a sensação de "código ruim" num backlog priorizado e justificáve
 | --- | --- | --- | --- | --- | --- | --- |
 
 Mais: os três primeiros itens a atacar com justificativa e os itens aceitos conscientemente.
+
+## Referências
+
+| Arquivo | Carregar quando |
+| --- | --- |
+| `references/debt-signals.md` | Coletar hotspots, acoplamento, idade de marcadores e vulnerabilidades com comandos reproduzíveis |

@@ -44,7 +44,7 @@ Um gate obrigatório em SKIP ou NOT RUN impede o resultado geral PASS. Respeite 
    - só documentação ou configuração de agentes → validações do projeto para esses arquivos, revisão de links e `git diff --check` (e `git diff --cached --check` se houver arquivos preparados).
 2. Inspecione o script ou a configuração antes de afirmar o que ele verifica.
 3. Execute **agora**, na revisão atual. Resultados anteriores ao último diff não valem.
-4. Leia a saída completa e os resumos gerados (relatórios de teste, JSON do harness). Conte testes executados, falhas e ignorados.
+4. Leia a saída completa e os resumos gerados (relatórios de teste, JSON do harness). Conte testes executados, falhas e ignorados (onde ler em cada ferramenta: `references/test-evidence.md`).
 5. Classifique cada verificação com um estado e o motivo de todo SKIP e NOT RUN. Se o harness parar numa falha, as etapas seguintes são NOT RUN.
 6. Relacione cada critério de aceitação ao teste ou evidência que o comprova; marque os não comprovados.
 7. Revise o diff completo, inclusive arquivos novos, procurando mudanças inesperadas (limites de qualidade, testes desabilitados, configuração de CI ou de agentes).
@@ -87,3 +87,4 @@ Para entregas relevantes, use `templates/evidence-report.md`. Ao final, se a tar
 | Arquivo | Carregar quando |
 | --- | --- |
 | `templates/evidence-report.md` | Entrega funcional, correção relevante, mudança de infraestrutura ou pedido de evidência formal |
+| `references/test-evidence.md` | Ler a contagem de testes no relatório de cada ferramenta e saber quando "sem testes" passa sem erro |

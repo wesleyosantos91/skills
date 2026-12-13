@@ -46,7 +46,7 @@ Fazer da especificação o contrato da feature: código e testes derivam dela, n
 
 ## Fluxo de execução (modo `validate`)
 
-1. Para cada requisito e cenário: está claro (dois leitores derivariam os mesmos testes)? Há teste que o prova? O código o implementa?
+1. Para cada requisito e cenário: está claro (dois leitores derivariam os mesmos testes)? Há teste que o prova? O código o implementa? Use o checklist de `references/spec-quality.md`.
 2. Requisito ambíguo ou contraditório: **NO-GO** para implementar aquele item, com a pergunta que resolve.
 3. Código sem requisito correspondente: escopo não autorizado, achado a relatar.
 
@@ -70,3 +70,4 @@ Modo `write`: a especificação e a lista de pendências. Modo `validate`: tabel
 | Arquivo | Carregar quando |
 | --- | --- |
 | `templates/spec.md` | O projeto não tem template próprio |
+| `references/spec-quality.md` | Modo `validate`, ou ao escrever cenários Gherkin executáveis |

@@ -49,7 +49,7 @@ Em `docs/ai/tasks/<AAAA-MM-DD>-<slug>/` (ou no local que o projeto usar), criado
 | `progress.md` | Registro cronológico: o que foi feito, comandos e resultados reais |
 | `findings.md` | Descobertas, decisões com justificativa e responsável, pendências e riscos |
 
-Antes de encerrar a sessão, deixe a próxima ação explícita no topo de `plan.md`. Modelo em `templates/plan.md`.
+Antes de encerrar a sessão, deixe a próxima ação explícita no topo de `plan.md`. Modelo em `templates/plan.md`; regras de subagentes, paralelismo e retomada em `references/agent-execution.md`.
 
 ## Delegação a subagentes
 
@@ -68,3 +68,10 @@ Rode o harness completo do projeto e relate cada verificação com estado, coman
 ## Contrato de saída
 
 Tarefas concluídas com evidência, tarefas pendentes, desvios do plano com justificativa e o resultado final das verificações.
+
+## Referências
+
+| Arquivo | Carregar quando |
+| --- | --- |
+| `templates/plan.md` | Criar o arquivo de estado de uma tarefa longa |
+| `references/agent-execution.md` | Delegar a subagentes, paralelizar ou retomar trabalho de outra sessão |

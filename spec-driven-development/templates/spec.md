@@ -33,6 +33,9 @@ created_at: <AAAA-MM-DD>
 ## Cenários
 
 ```gherkin
+# language: pt
+Funcionalidade: <título>
+
 Cenário: <nome>
   Dado <contexto>
   Quando <ação>

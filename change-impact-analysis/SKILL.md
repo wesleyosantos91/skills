@@ -36,7 +36,7 @@ Mudança em contrato HTTP ou de evento (campo, tipo, status, semântica), esquem
 
 1. **Superfície:** contratos, tabelas, eventos, configurações e módulos tocados, com arquivos.
 2. **Consumidores:** quem chama ou consome cada contrato (código, documentação, times).
-3. **Compatibilidade:** para cada contrato, compatível, compatível via expand/contract, ou quebra. Eventos: compatibilidade do schema (campos opcionais, defaults, versão).
+3. **Compatibilidade:** para cada contrato, compatível, compatível via expand/contract, ou quebra, pela matriz de `references/compatibility-matrix.md` (HTTP, eventos, Protobuf, partições do Kafka, DDL do PostgreSQL, bibliotecas). Diga se a classificação vem de norma ou de convenção.
 4. **Dados:** migração necessária, volume afetado, lock e duração (medidos ou "a medir"), dados existentes que violariam novas restrições, reversibilidade.
 5. **Transações e concorrência:** fronteiras alteradas, risco de deadlock, idempotência de consumidores e reprocessamento.
 6. **Operação:** configuração nova, feature flags, métricas e alertas afetados, custo.
@@ -60,3 +60,9 @@ Mais: risco geral, incógnitas que bloqueiam, decisões humanas pendentes e test
 ## Exemplo
 
 > `PATCH /orders/{id}` passa a exigir `version` (lock otimista). Consumidores: app mobile e `billing-service` (não se sabe se envia o campo: incógnita). Compatibilidade: quebra. Mitigação: aceitar ausência por uma versão (expand/contract) e logar chamadas sem `version`. Rollback: revert sem migração. Risco: alto.
+
+## Referências
+
+| Arquivo | Carregar quando |
+| --- | --- |
+| `references/compatibility-matrix.md` | Classificar compatibilidade de HTTP, eventos, Protobuf, Kafka, DDL do PostgreSQL, bibliotecas e configuração |

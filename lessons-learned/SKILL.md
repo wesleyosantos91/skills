@@ -56,3 +56,4 @@ Lista de entradas criadas ou atualizadas (ID, resumo, destino, status) e as que 
 | Arquivo | Carregar quando |
 | --- | --- |
 | `templates/lesson-entry.md` | Escrever uma entrada |
+| `references/destinations.md` | Escolher o destino e entender como `AGENTS.md`, `CLAUDE.md`, guias e ADRs são carregados |

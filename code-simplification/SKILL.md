@@ -33,7 +33,7 @@ Deixar o código mais simples de ler e manter, preservando o comportamento obser
 - Nomes que não expressam a intenção do domínio.
 - Regra de negócio fora do domínio; SQL fora da camada de persistência.
 - Código morto, parâmetros não usados, comentários que repetem o código.
-- Recursos da linguagem que simplificam sem obscurecer (em Java: `record`, `switch` com pattern matching, `sealed`, `Optional` só como retorno).
+- Recursos da linguagem que simplificam sem obscurecer, limitados à versão do projeto (em Java: `record`, `switch` com pattern matching, `sealed`, `Optional` só como retorno; versões mínimas em `references/refactoring-guide.md`).
 
 ## Fluxo de execução
 
@@ -58,3 +58,9 @@ Deixar o código mais simples de ler e manter, preservando o comportamento obser
 ## Contrato de saída
 
 Lista de transformações aplicadas com motivo, execução dos testes antes e depois (comando e resultado) e o que foi deixado de fora por exigir decisão.
+
+## Referências
+
+| Arquivo | Carregar quando |
+| --- | --- |
+| `references/refactoring-guide.md` | Escolher a transformação e o cuidado que preserva o comportamento; recursos de Java por versão mínima |

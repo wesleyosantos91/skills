@@ -55,7 +55,8 @@ No modo `auto`, diga em uma frase por que escolheu o formato.
 
 - Comece pelo problema, não pela solução. A demanda recebida não é necessariamente o requisito certo.
 - Regra de negócio ≠ requisito funcional; critério de aceite ≠ tarefa técnica.
-- Critérios de aceite verificáveis, em BDD (Dado/Quando/Então) quando ajudarem.
+- Critérios de aceite verificáveis, em BDD (Dado/Quando/Então) quando ajudarem; requisitos singulares e sem termos vagos (checklist e Gherkin executável em `references/requirements-quality.md`).
+- Acessibilidade é requisito, não detalhe: registre a meta de nível WCAG como decisão de produto.
 - Detalhe técnico só quando for restrição explícita de produto, negócio, compliance ou operação.
 - Especificação técnica sem PRD de origem e com pergunta bloqueante aberta: avise antes de seguir.
 
@@ -63,7 +64,7 @@ No modo `auto`, diga em uma frase por que escolheu o formato.
 
 - Não invente números, métricas, metas, personas, regras regulatórias, sistemas, áreas ou volumetria.
 - Não complete lacunas como se fossem fatos.
-- Não registre dados pessoais, segredos ou credenciais; dados sensíveis viram requisito de privacidade (finalidade, base legal, minimização, retenção).
+- Não registre dados pessoais, segredos ou credenciais; dados pessoais viram requisito de privacidade (finalidade, base legal proposta como `[A confirmar]`, necessidade, retenção), com os artigos da LGPD em `references/requirements-quality.md`.
 - Não crie backlog técnico, código nem arquitetura; restrições técnicas só quando forem requisito de produto, negócio ou compliance.
 
 ## Contrato de saída
@@ -73,3 +74,9 @@ O artefato do modo escolhido, mais: premissas, perguntas abertas, riscos, crité
 ## Exemplo
 
 > "PRD para segunda via de boleto no app" → modo `auto` escolhe `lean` (escopo limitado, baixo risco regulatório). Saída com problema, outcome, RN-001 a RN-004, CA em BDD, métrica de adoção `[A confirmar]` e duas perguntas bloqueantes sobre boletos vencidos.
+
+## Referências
+
+| Arquivo | Carregar quando |
+| --- | --- |
+| `references/requirements-quality.md` | Escrever ou revisar requisitos e critérios de aceite; dados pessoais (LGPD) ou acessibilidade no escopo |
