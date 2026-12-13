@@ -17,96 +17,96 @@ Copie a pasta inteira da Skill (com `references/`, `templates/` e `scripts/`, qu
 
 ### Produto, planejamento e entrega
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
-| [`project-discovery`](project-discovery/SKILL.md) | Use no inÌcio de trabalho em repositÛrio n„o mapeado ou com mapa desatualizado. | 1 |
-| [`product-requirements`](product-requirements/SKILL.md) | Use quando pedirem PRD, requisitos de produto, discovery, MVP ou revis„o de PRD. | 1 |
-| [`spec-driven-development`](spec-driven-development/SKILL.md) | Use quando uma demanda precisar virar especificaÁ„o, ou para validar se cÛdigo e spec est„o alinhados. | 1 |
-| [`implementation-planning`](implementation-planning/SKILL.md) | Use para mudanÁas n„o triviais, features novas, correÁıes em v·rios arquivos ou refatoraÁıes. | 1 |
-| [`plan-execution`](plan-execution/SKILL.md) | Use em entregas com v·rias tarefas ou v·rias sessıes. | 1 |
-| [`feature-delivery`](feature-delivery/SKILL.md) | Use para criar ou evoluir uma feature, implementar um requisito, corrigir o comportamento de uma funcionalidade ou validar critÈrios de aceitaÁ„o de ponta a ponta. | 3 |
-| [`change-impact-analysis`](change-impact-analysis/SKILL.md) | Use quando a mudanÁa tocar contrato, modelo de dados, mensageria, infraestrutura da aplicaÁ„o ou fluxo crÌtico. | 1 |
-| [`tech-debt-assessment`](tech-debt-assessment/SKILL.md) | Use quando pedirem avaliaÁ„o de dÈbito tÈcnico ou plano de melhoria. | 1 |
-| [`lessons-learned`](lessons-learned/SKILL.md) | Use ao fim de tarefa que revelou algo inesperado, depois de uma correÁ„o do usu·rio, quando a mesma falha se repetir ou quando uma regra se mostrou ambÌgua. | 1 |
+| [`project-discovery`](project-discovery/SKILL.md) | Use no in√≠cio de trabalho em reposit√≥rio n√£o mapeado ou com mapa desatualizado. | 1 |
+| [`product-requirements`](product-requirements/SKILL.md) | Use quando pedirem PRD, requisitos de produto, discovery, MVP ou revis√£o de PRD. | 1 |
+| [`spec-driven-development`](spec-driven-development/SKILL.md) | Use quando uma demanda precisar virar especifica√ß√£o, ou para validar se c√≥digo e spec est√£o alinhados. | 1 |
+| [`implementation-planning`](implementation-planning/SKILL.md) | Use para mudan√ßas n√£o triviais, features novas, corre√ß√µes em v√°rios arquivos ou refatora√ß√µes. | 1 |
+| [`plan-execution`](plan-execution/SKILL.md) | Use em entregas com v√°rias tarefas ou v√°rias sess√µes. | 1 |
+| [`feature-delivery`](feature-delivery/SKILL.md) | Use para criar ou evoluir uma feature, implementar um requisito, corrigir o comportamento de uma funcionalidade ou validar crit√©rios de aceita√ß√£o de ponta a ponta. | 3 |
+| [`change-impact-analysis`](change-impact-analysis/SKILL.md) | Use quando a mudan√ßa tocar contrato, modelo de dados, mensageria, infraestrutura da aplica√ß√£o ou fluxo cr√≠tico. | 1 |
+| [`tech-debt-assessment`](tech-debt-assessment/SKILL.md) | Use quando pedirem avalia√ß√£o de d√©bito t√©cnico ou plano de melhoria. | 1 |
+| [`lessons-learned`](lessons-learned/SKILL.md) | Use ao fim de tarefa que revelou algo inesperado, depois de uma corre√ß√£o do usu√°rio, quando a mesma falha se repetir ou quando uma regra se mostrou amb√≠gua. | 1 |
 
-### Qualidade e fluxo de cÛdigo
+### Qualidade e fluxo de c√≥digo
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
-| [`tdd-workflow`](tdd-workflow/SKILL.md) | Use ao implementar regra de negÛcio, critÈrio BDD, correÁ„o de defeito ou contrato HTTP. | 1 |
-| [`code-review`](code-review/SKILL.md) | Use ao revisar mudanÁas prÛprias ou de terceiros, analisar a qualidade de um cÛdigo existente ou revisar um pipeline de CI/CD. | 3 |
-| [`code-simplification`](code-simplification/SKILL.md) | Use na fase de refatoraÁ„o do TDD, depois que uma feature funciona, ou quando uma revis„o apontar duplicaÁ„o ou abstraÁ„o desnecess·ria. | 1 |
-| [`systematic-debugging`](systematic-debugging/SKILL.md) | Use quando uma verificaÁ„o der FAIL, um bug for reportado ou houver incidente. | 2 |
-| [`verification-before-completion`](verification-before-completion/SKILL.md) | Use antes de qualquer relatÛrio final, pedido de revis„o ou mudanÁa de estado de uma entrega. | 1 |
-| [`semantic-commit`](semantic-commit/SKILL.md) | Use ao criar, sugerir, revisar ou corrigir mensagem de commit, ou ao dividir mudanÁas em commits. | 1 |
+| [`tdd-workflow`](tdd-workflow/SKILL.md) | Use ao implementar regra de neg√≥cio, crit√©rio BDD, corre√ß√£o de defeito ou contrato HTTP. | 1 |
+| [`code-review`](code-review/SKILL.md) | Use ao revisar mudan√ßas pr√≥prias ou de terceiros, analisar a qualidade de um c√≥digo existente ou revisar um pipeline de CI/CD. | 3 |
+| [`code-simplification`](code-simplification/SKILL.md) | Use na fase de refatora√ß√£o do TDD, depois que uma feature funciona, ou quando uma revis√£o apontar duplica√ß√£o ou abstra√ß√£o desnecess√°ria. | 1 |
+| [`systematic-debugging`](systematic-debugging/SKILL.md) | Use quando uma verifica√ß√£o der FAIL, um bug for reportado ou houver incidente. | 2 |
+| [`verification-before-completion`](verification-before-completion/SKILL.md) | Use antes de qualquer relat√≥rio final, pedido de revis√£o ou mudan√ßa de estado de uma entrega. | 1 |
+| [`semantic-commit`](semantic-commit/SKILL.md) | Use ao criar, sugerir, revisar ou corrigir mensagem de commit, ou ao dividir mudan√ßas em commits. | 1 |
 | [`git-delivery`](git-delivery/SKILL.md) | Use ao pedir mensagem de commit, commitar, abrir ou atualizar um PR, ou perguntar "posso abrir o PR?". | 1 |
 | [`dependency-upgrade`](dependency-upgrade/SKILL.md) | Use quando pedirem upgrade, houver vulnerabilidade conhecida ou fim de suporte. | 1 |
-| [`performance-optimization`](performance-optimization/SKILL.md) | Use quando houver problema ou requisito de desempenho, mudanÁa em caminho quente ou decis„o que dependa de desempenho. | 3 |
-| [`security-review`](security-review/SKILL.md) | Use antes de entregar mudanÁas com entrada externa, autenticaÁ„o, SQL, logs, dados pessoais, dependÍncias novas ou ferramentas de terceiros. | 3 |
+| [`performance-optimization`](performance-optimization/SKILL.md) | Use quando houver problema ou requisito de desempenho, mudan√ßa em caminho quente ou decis√£o que dependa de desempenho. | 3 |
+| [`security-review`](security-review/SKILL.md) | Use antes de entregar mudan√ßas com entrada externa, autentica√ß√£o, SQL, logs, dados pessoais, depend√™ncias novas ou ferramentas de terceiros. | 3 |
 
-### Arquitetura, APIs e integraÁ„o
+### Arquitetura, APIs e integra√ß√£o
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
-| [`architecture-decision`](architecture-decision/SKILL.md) | Use quando uma mudanÁa exigir escolher tecnologia, padr„o ou estrutura, contrariar um ADR, desenhar um sistema novo ou revisar uma arquitetura. | 4 |
-| [`architecture-guard`](architecture-guard/SKILL.md) | Use ao revisar mudanÁa que cria pacote, mÛdulo ou dependÍncia nova, ou ao adotar testes de arquitetura. | 1 |
+| [`architecture-decision`](architecture-decision/SKILL.md) | Use quando uma mudan√ßa exigir escolher tecnologia, padr√£o ou estrutura, contrariar um ADR, desenhar um sistema novo ou revisar uma arquitetura. | 4 |
+| [`architecture-guard`](architecture-guard/SKILL.md) | Use ao revisar mudan√ßa que cria pacote, m√≥dulo ou depend√™ncia nova, ou ao adotar testes de arquitetura. | 1 |
 | [`rest-api-contract`](rest-api-contract/SKILL.md) | Use ao criar ou alterar endpoint, request, response ou tratamento de erros HTTP. | 3 |
-| [`http-idempotency`](http-idempotency/SKILL.md) | Use ao criar ou revisar POST ou PATCH que n„o pode duplicar efeito (pagamento, pedido, proposta). | 1 |
-| [`contract-testing`](contract-testing/SKILL.md) | Use ao expor ou consumir API entre times, ao mudar resposta ou evento publicado, ou quando o contrato sÛ existe em documento. | 1 |
-| [`resilience-patterns`](resilience-patterns/SKILL.md) | Use ao integrar serviÁo externo, investigar tempestade de retries ou cascata de falhas. | 1 |
-| [`messaging-integration`](messaging-integration/SKILL.md) | Use ao criar ou alterar produtor ou consumidor de mensagens, tÛpicos, filas ou fan-out. | 4 |
-| [`transactional-outbox-inbox`](transactional-outbox-inbox/SKILL.md) | Use ao publicar eventos a partir de uma transaÁ„o de banco ou ao garantir efeito ˙nico no consumidor. | 2 |
+| [`http-idempotency`](http-idempotency/SKILL.md) | Use ao criar ou revisar POST ou PATCH que n√£o pode duplicar efeito (pagamento, pedido, proposta). | 1 |
+| [`contract-testing`](contract-testing/SKILL.md) | Use ao expor ou consumir API entre times, ao mudar resposta ou evento publicado, ou quando o contrato s√≥ existe em documento. | 1 |
+| [`resilience-patterns`](resilience-patterns/SKILL.md) | Use ao integrar servi√ßo externo, investigar tempestade de retries ou cascata de falhas. | 1 |
+| [`messaging-integration`](messaging-integration/SKILL.md) | Use ao criar ou alterar produtor ou consumidor de mensagens, t√≥picos, filas ou fan-out. | 4 |
+| [`transactional-outbox-inbox`](transactional-outbox-inbox/SKILL.md) | Use ao publicar eventos a partir de uma transa√ß√£o de banco ou ao garantir efeito √∫nico no consumidor. | 2 |
 | [`kafka-avro-schema-evolution`](kafka-avro-schema-evolution/SKILL.md) | Use ao criar ou alterar um . | 1 |
-| [`database-migration`](database-migration/SKILL.md) | Use ao criar ou alterar tabela, coluna, Ìndice, constraint ou migraÁ„o de dados. | 3 |
+| [`database-migration`](database-migration/SKILL.md) | Use ao criar ou alterar tabela, coluna, √≠ndice, constraint ou migra√ß√£o de dados. | 3 |
 
-### Infraestrutura e operaÁ„o
+### Infraestrutura e opera√ß√£o
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
-| [`container-image`](container-image/SKILL.md) | Use ao criar ou otimizar Dockerfile, reduzir imagem, acelerar inicializaÁ„o ou revisar seguranÁa de contÍiner. | 2 |
-| [`local-environment`](local-environment/SKILL.md) | Use ao configurar ou consertar ambiente local, subir dependÍncias para testes ou emular serviÁos AWS com LocalStack. | 2 |
-| [`terraform-module`](terraform-module/SKILL.md) | Use ao criar ou alterar infraestrutura como cÛdigo em Terraform. | 1 |
-| [`observability-design`](observability-design/SKILL.md) | Use ao criar ou alterar fluxo crÌtico, definir SLO ou alerta, preparar um serviÁo para produÁ„o ou quando faltou sinal num incidente. | 4 |
+| [`container-image`](container-image/SKILL.md) | Use ao criar ou otimizar Dockerfile, reduzir imagem, acelerar inicializa√ß√£o ou revisar seguran√ßa de cont√™iner. | 2 |
+| [`local-environment`](local-environment/SKILL.md) | Use ao configurar ou consertar ambiente local, subir depend√™ncias para testes ou emular servi√ßos AWS com LocalStack. | 2 |
+| [`terraform-module`](terraform-module/SKILL.md) | Use ao criar ou alterar infraestrutura como c√≥digo em Terraform. | 1 |
+| [`observability-design`](observability-design/SKILL.md) | Use ao criar ou alterar fluxo cr√≠tico, definir SLO ou alerta, preparar um servi√ßo para produ√ß√£o ou quando faltou sinal num incidente. | 4 |
 | [`observability-as-code`](observability-as-code/SKILL.md) | Use ao criar, mudar ou aplicar recursos de observabilidade por arquivo, API, Terraform ou MCP. | 2 |
 
-### Java: cÛdigo, qualidade e APIs
+### Java: c√≥digo, qualidade e APIs
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
-| [`java-stack-patterns`](java-stack-patterns/SKILL.md) | Use ao escrever ou revisar cÛdigo Java nesses frameworks ou iniciar um projeto Java. | 5 |
-| [`java-quality-gates`](java-quality-gates/SKILL.md) | Use ao rodar ou relatar os gates Java, analisar mutantes sobreviventes, adotar os gates num projeto Java ou ajustar sua configuraÁ„o. | 2 |
-| [`java-api-first`](java-api-first/SKILL.md) | Use ao criar ou migrar API Java contract-first ou configurar geraÁ„o de cÛdigo a partir de OpenAPI. | 3 |
-| [`java-concurrency`](java-concurrency/SKILL.md) | Use ao escrever ou revisar cÛdigo com threads, estado compartilhado ou paralelismo, ou ao avaliar virtual threads. | 3 |
+| [`java-stack-patterns`](java-stack-patterns/SKILL.md) | Use ao escrever ou revisar c√≥digo Java nesses frameworks ou iniciar um projeto Java. | 5 |
+| [`java-quality-gates`](java-quality-gates/SKILL.md) | Use ao rodar ou relatar os gates Java, analisar mutantes sobreviventes, adotar os gates num projeto Java ou ajustar sua configura√ß√£o. | 2 |
+| [`java-api-first`](java-api-first/SKILL.md) | Use ao criar ou migrar API Java contract-first ou configurar gera√ß√£o de c√≥digo a partir de OpenAPI. | 3 |
+| [`java-concurrency`](java-concurrency/SKILL.md) | Use ao escrever ou revisar c√≥digo com threads, estado compartilhado ou paralelismo, ou ao avaliar virtual threads. | 3 |
 
 ### Java: JVM e desempenho
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
-| [`java-jvm-internals`](java-jvm-internals/SKILL.md) | Use para entender ou ensinar o comportamento do runtime, ou embasar uma decis„o. | 3 |
-| [`java-jvm-optimization`](java-jvm-optimization/SKILL.md) | Use para reduzir CPU, memÛria, latÍncia, startup ou custo de uma aplicaÁ„o Java, ou revisar flags e limites de container. | 6 |
-| [`java-jvm-diagnostics`](java-jvm-diagnostics/SKILL.md) | Use quando algo j· est· errado. | 4 |
+| [`java-jvm-internals`](java-jvm-internals/SKILL.md) | Use para entender ou ensinar o comportamento do runtime, ou embasar uma decis√£o. | 3 |
+| [`java-jvm-optimization`](java-jvm-optimization/SKILL.md) | Use para reduzir CPU, mem√≥ria, lat√™ncia, startup ou custo de uma aplica√ß√£o Java, ou revisar flags e limites de container. | 6 |
+| [`java-jvm-diagnostics`](java-jvm-diagnostics/SKILL.md) | Use quando algo j√° est√° errado. | 4 |
 | [`java-performance-testing`](java-performance-testing/SKILL.md) | Use para medir, comparar ou criar teste de desempenho Java. | 3 |
 
-### Java: migraÁ„o
+### Java: migra√ß√£o
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
-| [`java-jdk-migration`](java-jdk-migration/SKILL.md) | Use ao subir ou avaliar a vers„o do Java de um projeto. | 2 |
-| [`java-spring-boot-migration`](java-spring-boot-migration/SKILL.md) | Use ao subir a vers„o maior do Spring Boot ou avaliar o impacto dela. | 1 |
-| [`java-jakarta-migration`](java-jakarta-migration/SKILL.md) | Use ao migrar cÛdigo Java EE ou ao subir a vers„o do Jakarta EE. | 1 |
-| [`java-quarkus-migration`](java-quarkus-migration/SKILL.md) | Use ao subir a vers„o do Quarkus ou avaliar o impacto. | 1 |
+| [`java-jdk-migration`](java-jdk-migration/SKILL.md) | Use ao subir ou avaliar a vers√£o do Java de um projeto. | 2 |
+| [`java-spring-boot-migration`](java-spring-boot-migration/SKILL.md) | Use ao subir a vers√£o maior do Spring Boot ou avaliar o impacto dela. | 1 |
+| [`java-jakarta-migration`](java-jakarta-migration/SKILL.md) | Use ao migrar c√≥digo Java EE ou ao subir a vers√£o do Jakarta EE. | 1 |
+| [`java-quarkus-migration`](java-quarkus-migration/SKILL.md) | Use ao subir a vers√£o do Quarkus ou avaliar o impacto. | 1 |
 | [`java-framework-migration`](java-framework-migration/SKILL.md) | Use ao considerar ou executar troca de framework Java. | 2 |
 
-### DocumentaÁ„o
+### Documenta√ß√£o
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
-| [`project-documentation`](project-documentation/SKILL.md) | Use quando a tarefa envolver documentaÁ„o ou quando cÛdigo, comportamento, configuraÁ„o ou comandos mudarem. | 1 |
-| [`tech-writer`](tech-writer/SKILL.md) | Use ao revisar ou melhorar a redaÁ„o de um texto tÈcnico ou definir um guia de estilo. | 2 |
+| [`project-documentation`](project-documentation/SKILL.md) | Use quando a tarefa envolver documenta√ß√£o ou quando c√≥digo, comportamento, configura√ß√£o ou comandos mudarem. | 1 |
+| [`tech-writer`](tech-writer/SKILL.md) | Use ao revisar ou melhorar a reda√ß√£o de um texto t√©cnico ou definir um guia de estilo. | 2 |
 
 ### Engenharia de Skills
 
-| Skill | Quando usar | ReferÍncias |
+| Skill | Quando usar | Refer√™ncias |
 | --- | --- | --- |
 | [`skill-engineering`](skill-engineering/SKILL.md) | Use ao criar uma Skill, revisar ou auditar Skills existentes, consolidar Skills duplicadas, ajustar description ou estrutura, ou validar um pacote antes de distribuir. | 5 |
 
@@ -188,12 +188,12 @@ python -I -B skill-engineering/scripts/validate_structure.py .
 # governan√ßa e cen√°rios (reposit√≥rio skills-governance, ao lado deste)
 cd ../skills-governance
 python -I -m unittest discover -s tests
-python -I -B evals/triggers/build_sets.py ../skills /tmp/suite --split eval   # gera a su√≠te; n√£o executa
-claude plugin eval /tmp/suite --json > resultado.json                         # executa e consome cr√©ditos
+python -I -B evals/triggers/build_sets.py ../skills /tmp/suite --split eval   # gera a su√≠te (405 casos); n√£o executa
+claude plugin eval /tmp/suite --runs 1 --ablation none --max-cost-usd 60 --json resultado.json   # executa e consome cr√©ditos
 python -I -B evals/triggers/analyze.py resultado.json /tmp/suite/manifest.json relatorio.md
 ```
 
-A su√≠te tem 1.000 casos (20 por Skill: 10 positivos, 7 negativos e 3 amb√≠guos) e um split de avalia√ß√£o de cerca de 40%. No custo do piloto (cerca de US$ 0,125 por execu√ß√£o), uma rodada completa custa perto de US$ 125, e s√≥ o split de avalia√ß√£o, cerca de US$ 50. H√° tamb√©m 36 cen√°rios comportamentais de JVM em `evals/behavior/jvm-scenarios.md` para avalia√ß√£o por rubrica.
+A su√≠te tem 1.000 casos (20 por Skill: 10 positivos, 7 negativos e 3 amb√≠guos); o split de avalia√ß√£o gerado tem 405. No custo do piloto (cerca de US$ 0,125 por execu√ß√£o), uma execu√ß√£o por caso custa perto de US$ 125 na su√≠te completa e US$ 50 no split de avalia√ß√£o. Sem `--runs 1 --ablation none`, o `claude plugin eval` faz 3 execu√ß√µes por caso e acrescenta um bra√ßo sem plugin, multiplicando o custo. H√° tamb√©m 36 cen√°rios comportamentais de JVM em `evals/behavior/jvm-scenarios.md` para avalia√ß√£o por rubrica.
 
 ## Limita√ß√µes conhecidas
 
