@@ -7,7 +7,7 @@ name: orders-local
 
 services:
   postgres:
-    image: postgres:17.6
+    image: postgres:18.7
     ports:
       - "127.0.0.1:5433:5432"
     environment:
@@ -22,7 +22,7 @@ services:
       retries: 20
 
   kafka:
-    image: apache/kafka:4.1.0
+    image: apache/kafka:4.4.0
     ports:
       - "127.0.0.1:9092:9092"
     environment:
@@ -54,4 +54,4 @@ volumes:
 - `${VAR:?mensagem}` faz o compose falhar se a variável faltar, em vez de subir com valor vazio.
 - Porta do host diferente da padrão (5433) evita conflito com um PostgreSQL já instalado.
 - `docker compose up -d --wait` espera os healthchecks; `docker compose --profile app up` inclui a aplicação.
-- Versões das imagens iguais às de produção; ajuste os exemplos acima.
+- Versões das imagens iguais às de produção; ajuste os exemplos acima (versões conferidas em 12/12/2026: PostgreSQL 18.7, Kafka 4.4.0).
