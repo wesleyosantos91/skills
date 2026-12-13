@@ -1,13 +1,13 @@
 ---
 name: local-environment
 description: >-
-  Independente de stack; referência para emuladores de AWS (AWS Emulator, LocalStack).
+  Independente de stack; referência para emulação de AWS com LocalStack.
   Monta e revisa o ambiente local de desenvolvimento com Docker Compose: serviços
   de apoio (banco, broker, cache, emuladores de nuvem) com imagens fixadas,
   healthchecks, dados iniciais, variáveis de ambiente sem segredos reais,
   diagnóstico de setup e paridade com produção. Use ao configurar ou consertar
-  ambiente local, subir dependências para testes ou emular serviços AWS. Não use
-  para imagens de produção nem para infraestrutura em nuvem.
+  ambiente local, subir dependências para testes ou emular serviços AWS com
+  LocalStack. Não use para imagens de produção nem para infraestrutura em nuvem.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
@@ -25,7 +25,7 @@ Qualquer pessoa sobe as dependências do projeto com um comando, num estado conh
 | --- | --- |
 | Dependências da aplicação (banco, broker, cache, serviços de nuvem) e versões de produção | Descubra pela configuração da aplicação; pergunte as versões de produção |
 | Compose ou scripts de setup existentes | Crie `compose.yaml` na raiz ou em `infra/local` |
-| Emulador de nuvem já usado | Preserve; troca de emulador é decisão registrada |
+| Plano e token do LocalStack (Developer Token local, CI Auth Token na CI) | Pergunte; uso comercial exige plano pago |
 
 ## Fluxo de execução
 
@@ -41,13 +41,15 @@ Qualquer pessoa sobe as dependências do projeto com um comando, num estado conh
 ## Regras de decisão
 
 - Para testes automatizados, prefira contêineres efêmeros (Testcontainers) ao compose compartilhado de desenvolvimento.
-- Montar `/var/run/docker.sock` dá controle total do Docker do host: só quando o serviço exige (por exemplo, emulador que cria contêineres para Lambda) e com confirmação do usuário.
+- Montar `/var/run/docker.sock` dá controle total do Docker do host: só quando o serviço exige (por exemplo, LocalStack criando contêineres para Lambda) e com confirmação do usuário.
+- AWS local só com LocalStack, imagem `localstack/localstack` em tag fixa e `LOCALSTACK_AUTH_TOKEN` obrigatório.
 - Emulador de nuvem não é a nuvem: comportamento, limites e IAM diferem; valide em ambiente real antes de produção.
 - Perfil de compose (`profiles`) para serviços opcionais, mantendo o padrão leve.
 
 ## Restrições
 
 - Não use credenciais reais de nuvem no ambiente local; endpoints locais com credenciais fictícias.
+- Não versione o token do LocalStack; ele vem do `.env` local ou de segredo da CI.
 - Não reutilize bancos ou volumes de outros projetos; não apague volumes sem confirmação.
 - Não instale software na máquina do usuário sem autorização; o diagnóstico só informa.
 
@@ -59,5 +61,5 @@ Qualquer pessoa sobe as dependências do projeto com um comando, num estado conh
 
 | Arquivo | Carregar quando |
 | --- | --- |
-| `references/aws-emulators.md` | Emular SQS, SNS, S3, DynamoDB ou outros serviços AWS localmente |
+| `references/localstack.md` | Emular SQS, SNS, S3, DynamoDB ou outros serviços AWS com LocalStack: token, planos, compose, init, Testcontainers |
 | `references/compose-example.md` | Montar o compose com banco, Kafka e healthchecks |
