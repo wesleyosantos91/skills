@@ -24,7 +24,7 @@ Documentação oficial: requisitos de sistema e notas de versão do Spring Boot 
 
 ## Pontos de atenção
 
-- Spring Boot 3.x e 4.x exigem no mínimo Java 17; o suporte a versões mais novas de Java depende da versão de manutenção do Boot.
+- Spring Boot 3.x e 4.x exigem no mínimo Java 17; o suporte a versões mais novas de Java depende da versão de manutenção do Boot (Spring Boot 4.2.0: Java 17 a 27, Maven 3.6.3+, Gradle 8.14+ ou 9.x; conferido em 13/12/2026 na página de requisitos de sistema).
 - JaCoCo, PIT, ArchUnit, Mockito e Byte Buddy leem o class file: confira o suporte à versão de Java alvo.
 - Toolchains: o JDK que compila pode diferir do JDK no PATH; registre o efetivo.
 - `spring-boot-properties-migrator` (dependência temporária de runtime) reporta propriedades renomeadas na inicialização; remova depois.

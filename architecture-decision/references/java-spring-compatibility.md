@@ -16,7 +16,7 @@ Ferramentas de detecção e setup só informam e avisam; nunca alteram o runtime
 
 ## Pontos de atenção (confirmar na documentação oficial)
 
-- Spring Boot 3.x e 4.x exigem no mínimo Java 17; o suporte às versões mais novas de Java depende da versão de manutenção do Boot.
+- Spring Boot 3.x e 4.x exigem no mínimo Java 17; o suporte às versões mais novas de Java depende da versão de manutenção do Boot. Exemplo verificado em 13/12/2026: Spring Boot 4.2.0 exige Java 17 ou superior, é compatível até o Java 27 e exige Spring Framework 7.1.0+.
 - Plugins de build e ferramentas leem o class file do Java alvo: confira o suporte de JaCoCo, PIT, ArchUnit, Mockito e Byte Buddy à versão de Java do app antes de declarar compatibilidade.
 - Toolchains Maven: o JDK que compila pode diferir do JDK no PATH; use `mvn -v` (e o `maven-toolchains-plugin`, se configurado) para registrar o efetivo.
 - Virtual Threads (Java 21+) e outras capacidades da plataforma são decisões arquiteturais, não efeitos automáticos do upgrade.

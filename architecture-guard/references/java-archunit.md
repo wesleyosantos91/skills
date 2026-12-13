@@ -50,9 +50,23 @@ Adapte pacotes e camadas às decisões aceitas do projeto; o exemplo não é a a
 
 `FreezingArchRule.freeze(regra)` registra as violações atuais e reprova só as novas. Use para adotar uma regra sem bloquear o time, com plano para reduzir o estoque; nunca para esconder violação nova.
 
+Configuração do store (`src/test/resources/archunit.properties`), conforme o guia oficial:
+
+```properties
+freeze.store.default.path=src/test/resources/archunit-store
+# padrão false: sem isto, a primeira execução falha por não poder criar o store
+freeze.store.default.allowStoreCreation=true
+```
+
+- Versione o diretório do store junto com o código; ele é a lista auditável das violações aceitas.
+- Na CI, use `freeze.store.default.allowStoreUpdate=false` (pode ser via propriedade de sistema) para que o build não grave violações novas no store.
+
+Versão de referência na data da revisão: ArchUnit 1.5.1 (13/12/2026); confira a mais recente nas releases.
+
 ## Onde buscar quando esta referência não cobre
 
 | Dúvida | Fonte oficial |
 | --- | --- |
 | API de regras, camadas, slices, freeze | ArchUnit User Guide: https://www.archunit.org/userguide/html/000_Index.html |
 | Integração com JUnit 5/6 | Mesmo guia, seção "JUnit Support", e https://github.com/TNG/ArchUnit/releases |
+| Regras equivalentes em outras stacks | Python: https://import-linter.readthedocs.io/ ; JavaScript/TypeScript: https://github.com/sverweij/dependency-cruiser |

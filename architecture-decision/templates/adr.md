@@ -1,6 +1,6 @@
 # ADR-NNNN: <Título da decisão>
 
-- **Status:** Proposta
+- **Status:** Proposta <!-- ciclo: Proposta → Aceita ou Rejeitada; depois Depreciada ou Substituída (aponte o ADR substituto). Só uma pessoa responsável muda para Aceita. -->
 - **Data:** <AAAA-MM-DD>
 - **Responsável pela decisão:** <nome, ou "a definir">
 - **Substitui:** —

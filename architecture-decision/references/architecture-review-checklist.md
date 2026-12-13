@@ -46,5 +46,6 @@ Classifique cada achado como Critical, High, Medium ou Low, com evidência (`arq
 | Dúvida | Fonte oficial |
 | --- | --- |
 | Pilares de arquitetura em nuvem (confiabilidade, segurança, custo, desempenho, operação, sustentabilidade) | AWS Well-Architected Framework: https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html |
-| Formato e práticas de ADR | https://adr.github.io/ |
+| Formato e práticas de ADR | https://adr.github.io/ e o modelo MADR: https://adr.github.io/madr/ |
+| Configuração, processos e paridade de ambientes | The Twelve-Factor App: https://12factor.net/ |
 | Diagramas | `c4-diagrams.md` desta Skill e https://c4model.com/ |
