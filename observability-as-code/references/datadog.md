@@ -47,3 +47,14 @@ observability/datadog/
 - Percentis desabilitados na conta: não crie widgets p95/p99 que ficarão vazios.
 
 Confirme nomes de recursos e campos na documentação do Datadog e do provider Terraform na data da implementação.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Campos e tipos de monitor, validação | https://docs.datadoghq.com/api/latest/monitors/ |
+| Sintaxe de consulta de monitores | https://docs.datadoghq.com/monitors/types/metric/ |
+| Dashboards (JSON) | https://docs.datadoghq.com/api/latest/dashboards/ |
+| Pipelines de log | https://docs.datadoghq.com/api/latest/logs-pipelines/ |
+| SLOs no Datadog | https://docs.datadoghq.com/service_management/service_level_objectives/ |
+| Recursos Terraform | https://registry.terraform.io/providers/DataDog/datadog/latest/docs |
