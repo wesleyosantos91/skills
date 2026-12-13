@@ -6,7 +6,8 @@ description: >-
   corretos, representação JSON, paginação, idempotência, erros com Problem Details
   (RFC 9457), OpenAPI e evolução sem quebrar clientes. Use ao criar ou alterar
   endpoint, request, response ou tratamento de erros HTTP. Não use para alterar
-  contrato aprovado sem autorização nem para GraphQL ou gRPC.
+  contrato aprovado sem autorização, para GraphQL ou gRPC, nem para configurar
+  geração de código Java a partir do OpenAPI.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
