@@ -45,6 +45,10 @@ Imagens pequenas, reprodutíveis e seguras, que sobem rápido e param de forma l
 - Download no build (`ADD <url>`) só com `--checksum=sha256:...`.
 - Uma aplicação por imagem; configuração por variável de ambiente, nunca embutida.
 - Imagem distroless não tem shell: depuração com imagem `:debug` ou contêiner efêmero, não instalando ferramentas na imagem final.
+- Lint do Dockerfile com `hadolint` ou com `docker build --check` (checks do BuildKit), quando disponíveis.
+- Plataforma explícita: com runtime em arquitetura diferente da máquina de build (por exemplo, ARM no servidor), `docker buildx build --platform linux/amd64,linux/arm64`.
+- Supply chain, quando o projeto exigir: SBOM e proveniência no build (`docker buildx build --sbom=true --provenance=mode=max`) e labels OCI (`org.opencontainers.image.source`, `.revision`).
+- O processo principal trata `SIGTERM` (Java e Go tratam; Node e scripts de shell precisam de handler ou de init).
 
 ## Restrições
 
@@ -60,4 +64,6 @@ Dockerfile e `.dockerignore`, decisões (base, usuário, cache), comandos de bui
 | Arquivo | Carregar quando |
 | --- | --- |
 | `references/java-jvm.md` | Aplicação Java ou Spring Boot (camadas, AOT cache, flags de memória) |
-| `references/other-languages.md` | Go, Python ou Node |
+| `references/other-languages.md` | Go, Python ou Node; sinais no Node |
+
+Dúvidas fora das referências: cada uma termina com "Onde buscar", que aponta a documentação oficial (Dockerfile reference, Docker Build, imagens oficiais).

@@ -80,3 +80,18 @@ __pycache__/
 .venv/
 *.log
 ```
+
+## Sinais no Node
+
+O Node como PID 1 não trata `SIGTERM` por padrão: a aplicação precisa registrar `process.on('SIGTERM', ...)` e fechar o servidor, ou o contêiner roda com um init (`docker run --init`, ou `tini` como `ENTRYPOINT`). Sem isso, a parada espera o timeout e mata o processo.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Instruções do Dockerfile, `--mount`, `--checksum` | https://docs.docker.com/reference/dockerfile/ |
+| Boas práticas de build | https://docs.docker.com/build/building/best-practices/ |
+| Imagens distroless e variantes (`nonroot`, `debug`) | https://github.com/GoogleContainerTools/distroless |
+| uv em Docker | https://docs.astral.sh/uv/guides/integration/docker/ |
+| Node em Docker | https://github.com/nodejs/docker-node/blob/main/docs/BestPractices.md |
+| Suporte de versões | Go: https://go.dev/doc/devel/release; Python: https://devguide.python.org/versions/; Node: https://nodejs.org/en/about/previous-releases |

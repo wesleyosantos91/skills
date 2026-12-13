@@ -41,12 +41,12 @@ modules/<nome>/
 
 ## Fluxo de execução
 
-1. **Versões:** `required_version` e `required_providers` com restrição (`~>`); `.terraform.lock.hcl` versionado.
+1. **Versões:** no módulo reutilizável, só versão **mínima** (`>= 6.0`) de Terraform e providers, para não travar quem consome; na configuração raiz, restrição pessimista (`~> 6.0`) e `.terraform.lock.hcl` versionado.
 2. **Variáveis:** `type` e `description` sempre; `validation` para restrições; `sensitive = true` para valores sensíveis; sem default para o que muda por ambiente.
 3. **Nomes e tags:** padrão em `locals`; tags comuns pelo `default_tags` do provider quando disponível.
 4. **Segurança:** menor privilégio (sem `"*"` em actions e resources sem justificativa), criptografia em repouso, acesso público desligado por padrão, segredos vindos de gerenciador de segredos.
 5. **Outputs:** o necessário para composição (IDs, ARNs, endpoints), com `description`; sensíveis marcados.
-6. **Verificação local:** `terraform fmt -check -recursive`, `terraform validate`, `tflint` e um scanner de políticas (Checkov, Trivy config) quando o projeto usar.
+6. **Verificação local:** `terraform fmt -check -recursive`, `terraform validate`, `tflint` e um scanner de políticas (Checkov, Trivy config) quando o projeto usar. Módulo reutilizável tem testes `terraform test` (arquivos `*.tftest.hcl`, Terraform 1.6+) com `command = plan` para regras e validações.
 7. **Plan:** gere e leia o plano; destaque destruições e substituições (`-/+`) e mudanças em IAM e rede.
 8. **Apply:** só com autorização, a partir do plano revisado (`terraform apply plan.tfplan`).
 
@@ -55,6 +55,9 @@ modules/<nome>/
 - Recurso com dados (banco, bucket, fila) usa `prevent_destroy` ou proteção nativa contra exclusão.
 - Renomear recurso ou mover para módulo: bloco `moved`, não destruir e recriar.
 - Importar recurso existente: bloco `import` revisado no plano.
+- Tirar recurso do Terraform sem destruí-lo: bloco `removed` com `lifecycle { destroy = false }` (Terraform 1.7+), não `state rm` manual.
+- Segredo nunca em variável comum: recursos efêmeros (1.10+), argumentos write-only (1.11+) ou segredo gerenciado pelo serviço (`references/aws.md`).
+- Validação entre variáveis (`validation` referenciando outra variável) exige Terraform 1.9+; `check` blocks (1.5+) para asserções sobre a infraestrutura sem bloquear o apply.
 - `count` para presença opcional; `for_each` com chaves estáveis para coleções (evita recriação por mudança de índice).
 - Módulos públicos com versão fixada (`version` ou `?ref=` com tag).
 
@@ -74,4 +77,12 @@ Código do módulo, resultado de `fmt`, `validate` e linters, resumo do plano (c
 | --- | --- |
 | `references/aws.md` | Provider AWS: backend S3, tags, IAM, criptografia |
 
-Documentação oficial: https://developer.hashicorp.com/terraform/language e https://opentofu.org/docs/.
+## Onde buscar
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Linguagem (blocos `moved`, `import`, `removed`, `check`, `ephemeral`, validações) | https://developer.hashicorp.com/terraform/language |
+| Restrições de versão e recomendações para módulos | https://developer.hashicorp.com/terraform/language/expressions/version-constraints |
+| Testes de módulo | https://developer.hashicorp.com/terraform/language/tests |
+| Novidades e mudanças por versão | https://github.com/hashicorp/terraform/releases |
+| OpenTofu (diferenças, criptografia de state) | https://opentofu.org/docs/ |

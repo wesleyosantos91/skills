@@ -53,3 +53,13 @@ ENTRYPOINT ["java", "-XX:AOTCache=application.aot", "-XX:MaxRAMPercentage=75", "
 
 - Buildpacks (`mvn spring-boot:build-image`) geram imagem em camadas sem Dockerfile.
 - Imagem nativa (GraalVM) reduz inicialização e memória, com custo de build e restrições de reflexão: decisão a medir.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Extração em camadas, `spring.context.exit`, Buildpacks | https://docs.spring.io/spring-boot/reference/packaging/container-images/ |
+| AOT cache (`AOTCache`, `AOTCacheOutput`, `AOTMode`) | JEP 483, 514 e 515: https://openjdk.org/jeps/483 e https://openjdk.org/jeps/514 |
+| Ergonomia de memória em contêiner (`MaxRAMPercentage`) | Documentação do `java` da versão em uso: https://docs.oracle.com/en/java/javase/ |
+| Imagens Temurin e tags | https://hub.docker.com/_/eclipse-temurin |
+| Imagem nativa | https://www.graalvm.org/latest/reference-manual/native-image/ |

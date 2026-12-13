@@ -65,3 +65,19 @@ Prefira `aws_iam_policy_document` a JSON escrito à mão; ações e recursos exp
 ## Segredos
 
 `aws_secretsmanager_secret` com o valor gerado fora do código (ou `manage_master_user_password = true` no RDS); a aplicação lê o segredo em tempo de execução. Valor de segredo em variável fica no state: trate o state como dado sensível.
+
+## Segredos fora do state (Terraform 1.10+)
+
+- **Recursos efêmeros** (`ephemeral "aws_secretsmanager_secret_version" ...`, Terraform 1.10+) leem o segredo durante o plano e o apply sem gravá-lo no state nem no arquivo de plano.
+- **Argumentos write-only** (Terraform 1.11+): atributos com sufixo `_wo` (por exemplo, `password_wo` com `password_wo_version` em `aws_db_instance`) recebem o valor sem persisti-lo. Confira na documentação do recurso, na versão do provider em uso, se o argumento existe.
+- Sem esses recursos, prefira o segredo gerenciado pelo próprio serviço (`manage_master_user_password = true` no RDS).
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Argumentos e atributos de cada recurso AWS | https://registry.terraform.io/providers/hashicorp/aws/latest/docs (selecione a versão do provider) |
+| Backend S3 e `use_lockfile` | https://developer.hashicorp.com/terraform/language/backend/s3 |
+| Recursos efêmeros e write-only | https://developer.hashicorp.com/terraform/language/resources/ephemeral e https://developer.hashicorp.com/terraform/language/resources/ephemeral/write-only |
+| Mudanças do provider entre versões maiores | Guia de upgrade do provider AWS no Registry (seção "Guides") |
+| Políticas IAM (ações, recursos, condições) | Service Authorization Reference: https://docs.aws.amazon.com/service-authorization/latest/reference/ |
