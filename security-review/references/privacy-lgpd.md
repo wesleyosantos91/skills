@@ -21,3 +21,11 @@ Este checklist apoia a revisão técnica; não substitui análise jurídica nem 
 - A LGPD não exige por si só que os dados fiquem no Brasil, mas a transferência internacional tem hipóteses próprias. A região de hospedagem é decisão da organização, registrada em ADR ou política.
 - Pseudonimização (hash de CPF, por exemplo) ainda é dado pessoal se for reversível ou relacionável.
 - Dado sensível (saúde, biometria, origem racial, religião etc.) exige cuidado reforçado; sinalize sempre.
+
+## Onde buscar quando esta referência não cobre
+
+| Dúvida | Fonte oficial |
+| --- | --- |
+| Texto da lei | LGPD, Lei 13.709/2018: https://www.planalto.gov.br/ccivil_03/_ato2015-2018/2018/lei/l13709.htm |
+| Regulamentos e guias da autoridade | ANPD: https://www.gov.br/anpd/ |
+| Controles técnicos de privacidade | OWASP ASVS 5.0.0 (capítulos de proteção de dados): https://asvs.owasp.org/ |
