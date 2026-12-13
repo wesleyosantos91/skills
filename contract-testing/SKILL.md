@@ -55,6 +55,7 @@ Mudança de técnica ou adoção de broker de contratos é decisão arquitetural
 - Mudança incompatível (remover campo, mudar tipo, mudar status) exige versão nova da API ou acordo com os consumidores; o teste de contrato não é o lugar de "atualizar o esperado" para passar.
 - Matchers amplos demais (`.+` em tudo) não provam nada; restrinja formato onde ele importa.
 - Teste de contrato não substitui teste de integração com banco nem teste de regra de negócio.
+- Com Pact, o contrato só protege o deploy se o provider verifica os pacts de produção e da branch principal (consumer version selectors) e a CI roda `can-i-deploy` e `record-deployment`.
 
 ## Restrições
 
@@ -69,4 +70,4 @@ Técnica escolhida e motivo, lista de interações cobertas (com status), arquiv
 
 | Arquivo | Carregar quando |
 | --- | --- |
-| `references/java-spring-contracts.md` | Projeto Java/Spring: Spring Cloud Contract, WireMock, approval de JSON e validação por schema |
+| `references/java-spring-contracts.md` | Projeto Java/Spring: Spring Cloud Contract, WireMock, approval de JSON, validação por schema e práticas do Pact (provider states, selectors, `can-i-deploy`) |
