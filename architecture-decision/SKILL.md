@@ -5,7 +5,9 @@ description: >-
   fundamentadas (alternativas, critérios, trade-offs, reversibilidade,
   evidências) e as registra em ADR ou documento de system design, com diagramas
   C4 quando úteis. Use quando uma mudança exigir escolher tecnologia,
-  padrão ou estrutura, contrariar um ADR, desenhar um sistema novo ou revisar uma
+  padrão ou estrutura, contrariar um ADR, desenhar um sistema novo, definir a
+  organização de pacotes e módulos de um projeto novo, desenhar diagramas de
+  arquitetura (C4 de contexto, contêineres ou componentes) ou revisar uma
   arquitetura. Não use para checar conformidade com decisões já aceitas.
 metadata:
   version: "1.0.0"
