@@ -6,7 +6,10 @@ description: >-
   existentes, transações, dependências entre módulos, operação, regressões e
   rollback, produzindo matriz de impacto, risco e mitigação. Use quando a mudança
   tocar contrato, modelo de dados, mensageria, infraestrutura da aplicação ou fluxo
-  crítico. Não use para mudança trivial sem efeito externo (registre a dispensa).
+  crítico, e quando perguntarem, antes de implementar, quem é afetado, quais os
+  riscos e o rollback, ou se é seguro remover, renomear ou mudar o tipo de algo
+  público (método, campo, coluna, evento, endpoint). Para revisar um diff já
+  pronto, use revisão de código. Não use para mudança trivial sem efeito externo (registre a dispensa).
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
