@@ -4,9 +4,13 @@ description: >-
   Independente de stack; exemplos em Java. Reduz complexidade acidental de código
   existente sem alterar comportamento, aplicando KISS, YAGNI e SOLID de forma
   pragmática, uma transformação pequena por vez com testes verdes antes e depois.
-  Use na fase de refatoração do TDD, depois que uma feature funciona, ou quando uma
-  revisão apontar duplicação ou abstração desnecessária. Não use para mudar
-  comportamento, contratos ou arquitetura aprovada.
+  Use em todo pedido para simplificar, refatorar, limpar ou deixar mais legível
+  um código sem mudar o que ele faz, inclusive trecho curto colado no chat:
+  extrair método, retorno antecipado, remover código morto ou parâmetro sem
+  uso, trocar classe de dados por record, inline de classe que só repassa,
+  melhorar nomes, quebrar classe grande. Use também na fase de refatoração do
+  TDD e quando uma revisão apontar duplicação ou abstração desnecessária. Não
+  use para mudar comportamento, contratos ou arquitetura aprovada.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
