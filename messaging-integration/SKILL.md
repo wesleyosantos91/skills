@@ -6,7 +6,7 @@ description: >-
   desenho de eventos, publicação confiável, consumidor idempotente, retry, DLQ,
   ordenação, evolução de schema e observabilidade. Use ao criar ou alterar
   produtor ou consumidor de mensagens, tópicos, filas ou fan-out. Não use para
-  APIs síncronas.
+  APIs síncronas nem para escrever teste de contrato de mensagem.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"

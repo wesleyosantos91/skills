@@ -6,8 +6,10 @@ description: >-
   contratos de provider, contratos dirigidos pelo consumidor (Pact), stubs
   gerados para consumidores, validação por JSON Schema ou OpenAPI e approval
   testing de respostas. Use ao expor ou consumir API entre times, ao mudar
-  resposta ou evento publicado, ou quando o contrato só existe em documento. Não
-  use para desenhar a API.
+  resposta ou evento publicado, quando o contrato só existe em documento ou
+  para escrever contrato de mensagem de um evento (Spring Cloud Contract
+  messaging, Pact de mensagens). Não use para desenhar a API nem o fluxo de
+  mensageria.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
