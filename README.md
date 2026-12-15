@@ -4,7 +4,7 @@
 
 Você também pode usar os **27 modelos** e **4 scripts** sem um agente. Explore o [modelo de decisão arquitetural](architecture-decision/templates/adr.md), o [runbook de operação](observability-design/templates/runbook.md) e o [verificador de compatibilidade Avro](kafka-avro-schema-evolution/scripts/check_avro_compat.py).
 
-**[Instalação](#instalação)** · **[Exemplo de uso](#exemplo-de-uso)** · **[Catálogo](#catálogo)** · **[Validação](docs/validacao.md)** · **[Como contribuir](#como-contribuir)** · **[Licença MIT](LICENSE)**
+**[Instalação](#instalação)** · **[Exemplo de uso](#exemplo-de-uso)** · **[Catálogo](#catálogo)** · **[Validação](docs/validacao.md)** · **[Como contribuir](CONTRIBUTING.md)** · **[Licença MIT](LICENSE)**
 
 ## Instalação
 
@@ -195,15 +195,15 @@ Abra uma área para ver as skills e o que pedir a cada uma. Os links levam ao `S
 
 ## Como contribuir
 
-1. Escolha uma tarefa com escopo claro. Ao criar uma skill, use o [modelo de `SKILL.md`](skill-engineering/templates/skill-template.md) e o mesmo nome em `kebab-case` na pasta e no campo `name`.
-2. Escreva em português. Explique na `description` quando usar a skill e quando outra abordagem é mais adequada. Mantenha os recursos na própria pasta, conforme o [contrato estrutural](skill-engineering/references/structural-contract.md).
-3. Atualize o [catálogo](#catálogo) e valide a estrutura na raiz do repositório com Python 3.9 ou superior. O [validador](skill-engineering/scripts/validate_structure.py) usa apenas a biblioteca padrão.
+Encontrou uma instrução desatualizada ou quer propor uma skill? O [guia de contribuição](CONTRIBUTING.md) explica como escolher o escopo, organizar os arquivos, testar o comportamento e enviar um pull request.
+
+Para validar a estrutura do catálogo, execute na raiz do repositório com Python 3.9 ou superior.
 
 ```sh
 python -I -B skill-engineering/scripts/validate_structure.py .
 ```
 
-O resumo deve indicar `Gate 1 FAIL: 0`. No pull request, inclua um pedido que deveria acionar a skill, outro fora do escopo e o resultado da validação. Consulte os [testes, resultados e limitações](docs/validacao.md) para saber o que já foi medido.
+O resumo deve indicar `Gate 1 FAIL: 0`. Consulte os [testes, resultados e limitações](docs/validacao.md) para interpretar os avisos e saber o que já foi medido.
 
 ## Licença
 
