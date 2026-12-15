@@ -5,9 +5,11 @@ description: >-
   código respeita a arquitetura decidida: organização de módulos e pacotes,
   direção das dependências, isolamento do domínio, controllers finos, acesso entre
   módulos e ausência de abstração especulativa, separando o que é checado por
-  teste do que exige revisão manual. Use ao revisar mudança que cria pacote,
-  módulo ou dependência nova, ou ao adotar testes de arquitetura. Não use para
-  escolher a arquitetura.
+  teste do que exige revisão manual. Use ao revisar a arquitetura de um PR ou
+  diff, ao revisar mudança que cria pacote, módulo ou dependência nova, ao
+  escrever, rodar ou interpretar regras ArchUnit ou Spring Modulith (inclusive
+  regra que passou sem avaliar classes) ou ao adotar testes de arquitetura. Não
+  use para escolher a arquitetura.
 metadata:
   version: "1.0.0"
   author: "wesleyosantos91"
