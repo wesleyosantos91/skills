@@ -1,10 +1,31 @@
-# Agent Skills para engenharia de software
+<h1 align="center">Agent Skills para engenharia de software</h1>
 
-**50 skills em português** para mapear projetos, revisar APIs, investigar falhas na JVM e conduzir entregas com o [Claude Code](https://code.claude.com/docs/en/skills) ou o [Codex](https://developers.openai.com/codex/skills/). Cada skill segue o padrão [Agent Skills](https://agentskills.io/specification) e pode ser instalada separadamente.
+<p align="center">
+  Planeje entregas, revise código e investigue falhas com o Claude Code ou o Codex.
+</p>
+
+<p align="center">
+  <a href="#catálogo"><img src="https://img.shields.io/badge/Agent_Skills-50-0969da?style=flat&amp;logo=github&amp;logoColor=white" alt="50 Agent Skills"></a>
+  <a href="#exemplo-de-uso"><img src="https://img.shields.io/badge/idioma-pt--BR-15803d?style=flat" alt="Idioma do catálogo em português do Brasil"></a>
+  <a href="https://code.claude.com/docs/en/skills"><img src="https://img.shields.io/badge/Claude_Code-292524?style=flat&amp;logo=claude&amp;logoColor=F59B72" alt="Claude Code"></a>
+  <a href="https://developers.openai.com/codex/skills/"><img src="https://img.shields.io/badge/OpenAI_Codex-0f766e?style=flat" alt="OpenAI Codex"></a>
+  <a href="docs/validacao.md"><img src="https://img.shields.io/badge/Python-3.9%2B-326994?style=flat&amp;logo=python&amp;logoColor=ffd43b" alt="Python 3.9 ou superior para validação"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/wesleyosantos91/skills?style=flat&amp;label=licen%C3%A7a&amp;color=6d4bc3" alt="Licença MIT"></a>
+  <a href="https://github.com/wesleyosantos91/skills/commits/main/"><img src="https://img.shields.io/github/last-commit/wesleyosantos91/skills?style=flat&amp;color=0969da" alt="Último commit na branch main"></a>
+</p>
+
+<p align="center">
+  <a href="#instalação"><strong>Instalação</strong></a> ·
+  <a href="#exemplo-de-uso"><strong>Exemplo de uso</strong></a> ·
+  <a href="#catálogo"><strong>Catálogo</strong></a> ·
+  <a href="docs/validacao.md"><strong>Validação</strong></a> ·
+  <a href="CONTRIBUTING.md"><strong>Como contribuir</strong></a> ·
+  <a href="LICENSE"><strong>Licença</strong></a>
+</p>
+
+O catálogo reúne **50 skills em português** no padrão [Agent Skills](https://agentskills.io/specification). Cada pasta traz o procedimento, as referências e o formato de saída de uma tarefa. Instale só as skills que fazem sentido para o seu projeto.
 
 Você também pode usar os **27 modelos** e **4 scripts** sem um agente. Explore o [modelo de decisão arquitetural](architecture-decision/templates/adr.md), o [runbook de operação](observability-design/templates/runbook.md) e o [verificador de compatibilidade Avro](kafka-avro-schema-evolution/scripts/check_avro_compat.py).
-
-**[Instalação](#instalação)** · **[Exemplo de uso](#exemplo-de-uso)** · **[Catálogo](#catálogo)** · **[Validação](docs/validacao.md)** · **[Como contribuir](CONTRIBUTING.md)** · **[Licença MIT](LICENSE)**
 
 ## Instalação
 
