@@ -1,17 +1,20 @@
 <h1 align="center">Agent Skills para engenharia de software</h1>
 
 <p align="center">
-  Planeje entregas, revise código e investigue falhas com o Claude Code ou o Codex.
+  Planeje entregas, revise código e investigue falhas com o agente que você já usa.
 </p>
 
 <p align="center">
   <a href="#catálogo"><img src="https://img.shields.io/badge/Agent_Skills-50-0969da?style=flat&amp;logo=github&amp;logoColor=white" alt="50 Agent Skills"></a>
   <a href="#exemplo-de-uso"><img src="https://img.shields.io/badge/idioma-pt--BR-15803d?style=flat" alt="Idioma do catálogo em português do Brasil"></a>
-  <a href="https://code.claude.com/docs/en/skills"><img src="https://img.shields.io/badge/Claude_Code-292524?style=flat&amp;logo=claude&amp;logoColor=F59B72" alt="Claude Code"></a>
-  <a href="https://developers.openai.com/codex/skills/"><img src="https://img.shields.io/badge/OpenAI_Codex-0f766e?style=flat" alt="OpenAI Codex"></a>
   <a href="docs/validacao.md"><img src="https://img.shields.io/badge/Python-3.9%2B-326994?style=flat&amp;logo=python&amp;logoColor=ffd43b" alt="Python 3.9 ou superior para validação"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wesleyosantos91/skills?style=flat&amp;label=licen%C3%A7a&amp;color=6d4bc3" alt="Licença MIT"></a>
   <a href="https://github.com/wesleyosantos91/skills/commits/main/"><img src="https://img.shields.io/github/last-commit/wesleyosantos91/skills?style=flat&amp;color=0969da" alt="Último commit na branch main"></a>
+  <br>
+  <a href="https://code.claude.com/docs/en/skills"><img src="https://img.shields.io/badge/Claude_Code-292524?style=flat&amp;logo=claude&amp;logoColor=F59B72" alt="Claude Code"></a>
+  <a href="https://developers.openai.com/codex/skills/"><img src="https://img.shields.io/badge/OpenAI_Codex-0f766e?style=flat" alt="OpenAI Codex"></a>
+  <a href="https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills"><img src="https://img.shields.io/badge/GitHub_Copilot-24292f?style=flat&amp;logo=githubcopilot&amp;logoColor=white" alt="GitHub Copilot"></a>
+  <a href="https://docs.devin.ai/cli/extensibility/skills/overview"><img src="https://img.shields.io/badge/Devin_CLI-175CD3?style=flat" alt="Devin CLI"></a>
 </p>
 
 <p align="center">
@@ -40,10 +43,14 @@ Copie a pasta inteira da skill, incluindo referências, modelos e scripts, para 
 
 | Agente | Só para você | No projeto | Como chamar no chat |
 | --- | --- | --- | --- |
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` | `/project-discovery` |
-| Codex CLI ou extensão da IDE | `~/.agents/skills/` | `.agents/skills/` | `$project-discovery` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/` | `.claude/skills/` | `/project-discovery` |
+| [Codex CLI e extensão da IDE](https://developers.openai.com/codex/skills/) | `~/.agents/skills/` | `.agents/skills/` | `$project-discovery` |
+| GitHub Copilot no [CLI](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills) ou [VS Code](https://code.visualstudio.com/docs/agent-customization/agent-skills) | `~/.copilot/skills/` | `.github/skills/` | `/project-discovery` |
+| [Devin CLI](https://docs.devin.ai/cli/extensibility/skills/overview) | `~/.agents/skills/` | `.devin/skills/` | `/project-discovery` |
 
-Na raiz do catálogo, escolha o seu terminal. Os dois exemplos instalam a skill para uso pessoal no Claude Code. **Para o Codex, troque `.claude` por `.agents`**.
+**Usa mais de um agente?** Codex, GitHub Copilot CLI e Devin CLI também reconhecem uma única cópia em `.agents/skills/` no projeto ou `~/.agents/skills/` no seu perfil.
+
+Execute um dos exemplos abaixo na raiz do catálogo. A primeira linha define o destino pessoal do Claude Code. Para Codex e Devin CLI, troque `.claude` por `.agents`. Para GitHub Copilot, use `.copilot`.
 
 <details>
 <summary><strong>Bash</strong> · Linux, macOS ou Git Bash</summary>
@@ -75,7 +82,9 @@ Get-Item -LiteralPath "$destino/project-discovery/SKILL.md"
 
 O último comando deve mostrar o arquivo `project-discovery/SKILL.md`. Os exemplos preservam uma instalação existente. Para atualizar, rode `git pull --ff-only` no catálogo e compare a pasta nova com a instalada antes de substituí-la.
 
-Abra uma sessão do agente no projeto que deseja conhecer. No Claude Code, envie o pedido abaixo. No Codex, comece com `$project-discovery`.
+### Primeiro pedido
+
+Abra uma sessão no projeto que deseja conhecer. No Claude Code, no GitHub Copilot ou no Devin CLI, envie o pedido abaixo. No Codex, substitua `/project-discovery` por `$project-discovery`.
 
 ```text
 /project-discovery Mapeie os módulos, os pontos de entrada e os comandos
@@ -83,7 +92,7 @@ de teste deste projeto. Cite os arquivos que sustentam cada conclusão.
 Mostre o resultado no chat, sem alterar arquivos nem executar o build.
 ```
 
-O resultado esperado é um [mapa do projeto](project-discovery/templates/project-map.md) que separa fatos, inferências e perguntas em aberto. Se o agente não encontrar a skill, confira se `SKILL.md` está diretamente em `skills/project-discovery/` e abra uma nova sessão.
+O resultado esperado é um [mapa do projeto](project-discovery/templates/project-map.md) que separa fatos, inferências e perguntas em aberto. Se o agente não encontrar a skill, confira se `SKILL.md` está diretamente em `skills/project-discovery/` e abra uma nova sessão. No GitHub Copilot CLI, você também pode usar `/skills reload` e depois `/skills get project-discovery` para confirmar o caminho.
 
 ## Exemplo de uso
 
