@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="#catálogo"><img src="https://img.shields.io/badge/Agent_Skills-50-0969da?style=flat&amp;logo=github&amp;logoColor=white" alt="50 Agent Skills"></a>
+  <a href="#catálogo"><img src="https://img.shields.io/badge/Agent_Skills-51-0969da?style=flat&amp;logo=github&amp;logoColor=white" alt="51 Agent Skills"></a>
   <a href="#exemplo-de-uso"><img src="https://img.shields.io/badge/idioma-pt--BR-15803d?style=flat" alt="Idioma do catálogo em português do Brasil"></a>
   <a href="docs/validacao.md"><img src="https://img.shields.io/badge/Python-3.9%2B-326994?style=flat&amp;logo=python&amp;logoColor=ffd43b" alt="Python 3.9 ou superior para validação"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wesleyosantos91/skills?style=flat&amp;label=licen%C3%A7a&amp;color=6d4bc3" alt="Licença MIT"></a>
@@ -26,7 +26,7 @@
   <a href="LICENSE"><strong>Licença</strong></a>
 </p>
 
-O catálogo reúne **50 skills em português** no padrão [Agent Skills](https://agentskills.io/specification). Cada pasta traz o procedimento, as referências e o formato de saída de uma tarefa. Instale só as skills que fazem sentido para o seu projeto.
+O catálogo reúne **51 skills em português** no padrão [Agent Skills](https://agentskills.io/specification). Cada pasta traz o procedimento, as referências e o formato de saída de uma tarefa. Instale só as skills que fazem sentido para o seu projeto.
 
 Você também pode usar os **27 modelos** e **4 scripts** sem um agente. Explore o [modelo de decisão arquitetural](architecture-decision/templates/adr.md), o [runbook de operação](observability-design/templates/runbook.md) e o [verificador de compatibilidade Avro](kafka-avro-schema-evolution/scripts/check_avro_compat.py).
 
@@ -184,10 +184,11 @@ Abra uma área para ver as skills e o que pedir a cada uma. Os links levam ao `S
 </details>
 
 <details>
-<summary><strong>Java, JVM e desempenho</strong> · 8 skills</summary>
+<summary><strong>Java, JVM e desempenho</strong> · 9 skills</summary>
 
 | Skill | Tarefa |
 | --- | --- |
+| [`java-package-conventions`](java-package-conventions/SKILL.md) | Organizar e converter pacotes Java por funcionalidade, camadas, Hexagonal, Clean Architecture, Onion, Vertical Slice, contexto DDD ou componente. |
 | [`java-stack-patterns`](java-stack-patterns/SKILL.md) | Aplicar padrões de Spring Boot, Quarkus, Micronaut e Jakarta EE. |
 | [`java-api-first`](java-api-first/SKILL.md) | Gerar interfaces e modelos Java a partir de um contrato OpenAPI. |
 | [`java-quality-gates`](java-quality-gates/SKILL.md) | Configurar e interpretar verificações de estilo, cobertura e testes de mutação. |
