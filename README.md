@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="#catálogo"><img src="https://img.shields.io/badge/Agent_Skills-51-0969da?style=flat&amp;logo=github&amp;logoColor=white" alt="51 Agent Skills"></a>
+  <a href="#catálogo"><img src="https://img.shields.io/badge/Agent_Skills-53-0969da?style=flat&amp;logo=github&amp;logoColor=white" alt="53 Agent Skills"></a>
   <a href="#exemplo-de-uso"><img src="https://img.shields.io/badge/idioma-pt--BR-15803d?style=flat" alt="Idioma do catálogo em português do Brasil"></a>
   <a href="docs/validacao.md"><img src="https://img.shields.io/badge/Python-3.9%2B-326994?style=flat&amp;logo=python&amp;logoColor=ffd43b" alt="Python 3.9 ou superior para validação"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/wesleyosantos91/skills?style=flat&amp;label=licen%C3%A7a&amp;color=6d4bc3" alt="Licença MIT"></a>
@@ -26,9 +26,9 @@
   <a href="LICENSE"><strong>Licença</strong></a>
 </p>
 
-O catálogo reúne **51 skills em português** no padrão [Agent Skills](https://agentskills.io/specification). Cada pasta traz o procedimento, as referências e o formato de saída de uma tarefa. Instale só as skills que fazem sentido para o seu projeto.
+O catálogo reúne **53 skills em português** no padrão [Agent Skills](https://agentskills.io/specification). Cada pasta traz o procedimento, as referências e o formato de saída de uma tarefa. Instale só as skills que fazem sentido para o seu projeto.
 
-Você também pode usar os **27 modelos** e **4 scripts** sem um agente. Explore o [modelo de decisão arquitetural](architecture-decision/templates/adr.md), o [runbook de operação](observability-design/templates/runbook.md) e o [verificador de compatibilidade Avro](kafka-avro-schema-evolution/scripts/check_avro_compat.py).
+Você também pode usar os **29 modelos** e **4 scripts** sem um agente. Explore o [modelo de decisão arquitetural](architecture-decision/templates/adr.md), o [runbook de operação](observability-design/templates/runbook.md) e o [verificador de compatibilidade Avro](kafka-avro-schema-evolution/scripts/check_avro_compat.py).
 
 ## Instalação
 
@@ -145,16 +145,25 @@ Abra uma área para ver as skills e o que pedir a cada uma. Os links levam ao `S
 </details>
 
 <details>
-<summary><strong>Arquitetura e APIs</strong> · 6 skills</summary>
+<summary><strong>Arquitetura e APIs</strong> · 8 skills</summary>
 
 | Skill | Tarefa |
 | --- | --- |
+| [`system-designer`](system-designer/SKILL.md) | Desenhar ou revisar um sistema de ponta a ponta, estimar capacidade e definir como validar escala e recuperação. |
+| [`microservices-patterns`](microservices-patterns/SKILL.md) | Escolher padrões para separar serviços, integrar dados e tratar falhas entre transações independentes. |
 | [`architecture-decision`](architecture-decision/SKILL.md) | Comparar alternativas, documentar a decisão em ADR e desenhar visões C4. |
 | [`architecture-guard`](architecture-guard/SKILL.md) | Verificar limites entre módulos e a direção das dependências. |
 | [`rest-api-contract`](rest-api-contract/SKILL.md) | Definir rotas, respostas de erro e regras de compatibilidade de uma API REST. |
 | [`http-idempotency`](http-idempotency/SKILL.md) | Tratar repetições e requisições simultâneas em operações de escrita. |
 | [`contract-testing`](contract-testing/SKILL.md) | Testar se produtores e consumidores respeitam o contrato de uma API ou evento. |
 | [`resilience-patterns`](resilience-patterns/SKILL.md) | Escolher limites de tempo, políticas de repetição e circuit breakers. |
+
+**Exemplos para um sistema de reservas**
+
+- [`system-designer`](system-designer/templates/design-brief.md) — “Desenhe o fluxo de reserva da última vaga. Compare confirmação imediata e processamento em fila. Que dados faltam para dimensionar o pico?”
+- [`microservices-patterns`](microservices-patterns/templates/interaction-review.md) — “A reserva foi gravada, mas a notificação se perdeu. Compare Outbox e Saga para esse caso e mostre como testar a recuperação sem duplicar o envio.”
+
+Para casos fora dos guias, as duas skills orientam o agente a consultar os [diagramas e exemplos da AWS](https://aws.amazon.com/architecture/) e o [catálogo de padrões da Microsoft](https://learn.microsoft.com/en-us/azure/architecture/patterns/). Para padrões de microsserviços, também adotam o [microservices.io de Chris Richardson](https://microservices.io/patterns/) como referência técnica confiável. Garantias de cada tecnologia exigem confirmação na documentação oficial ou na especificação aplicável.
 
 </details>
 
