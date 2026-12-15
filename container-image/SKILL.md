@@ -6,7 +6,8 @@ description: >-
   contêiner: multi-stage, base mínima com versão fixa, usuário não root, cache de
   build, .dockerignore, sem segredos, healthcheck, sinal de parada e varredura de
   vulnerabilidades. Use ao criar ou otimizar Dockerfile, reduzir imagem, acelerar
-  inicialização ou revisar segurança de contêiner. Não use para orquestração
+  inicialização, passar segredo no build (ARG, --secret) ou revisar segurança de
+  contêiner, inclusive dúvida pontual sobre uma instrução do Dockerfile. Não use para orquestração
   (Kubernetes, ECS) nem para ambiente local com compose.
 metadata:
   version: "1.0.0"
